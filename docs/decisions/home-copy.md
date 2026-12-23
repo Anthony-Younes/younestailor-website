@@ -2,7 +2,7 @@
 
 The owner saw this text in the concept (version 2) and approved it on 23 December 2026 at 14:02. It replaces the Home text of 26 October and 14 November 2026.
 Changed on 23 December 2026 at 15:56 on the owner's instruction: payment is cash or Whish; embroidery is whatever the customer can imagine, not only names and logos (`services.list.1`, `tool.note`, `visit.pay`, `faq.4.1`, `faq.7.1`).
-New with Decision 11 (waiting for the owner's approval): all rows `tool.*`, `team.again` and `say.again`.
+New with Decision 11, approved 23 December 2026, 19:02: all rows `tool.*`, `team.again`, `team.date`, `say.again`, `say.trousers`, `say.each`, and the Arabic `tailoring.title`.
 New on the real site, not in the concept: `services.list.*.pages` (links to the detail pages) and the Arabic and French picture descriptions (`*Alt`, `main`, `contactBar`, `fewer`, `more`, `piece`).
 Page title and description (`title`, `description`) are the ones that were live before; Decision 10 changes them in step 2.
 

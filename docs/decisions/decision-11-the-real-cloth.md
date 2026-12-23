@@ -1,6 +1,6 @@
 # Decision 11: the shop window becomes real cloth, and tools stand where customers land
 
-**Waiting for the owner's approval.** Asked for on 23 December 2026, 15:38 ("improve it. take it as far as it can go."). Built on branch `real-cloth`; the live site is unchanged until he approves.
+**Approved by the owner on 23 December 2026, 19:02** ("Yes, it's good now. I want you to publish it to the internet."), after trying it on his iPhone. Asked for the same day, 15:38 ("improve it. take it as far as it can go."). Built on branch `real-cloth`, pull request #7.
 Reviewed by GPT twice: the plan at 15:53, the finished preview at 18:06. Both times approve with changes; see "GPT's points" below. After the second look: "This is the strongest version of Younes Tailor so far", "No further redesign is necessary".
 Extends Decisions 09 and 10. Addresses, page titles, menu, facts and approved texts stay as they are. No library is added.
 
@@ -77,7 +77,7 @@ Contact block between 900 and 1,320 px (phone number and email broke in the midd
 Access, best practice, SEO and "agentic browsing": 100 on all five. The test computer has no graphics chip, so it measures the drawn window. On a phone with one, the piece (60 to 226 KB) comes after the page has loaded.
 
 ## Not tested, open
-- A real iPhone and a real Android phone; the speed of the cloth on their graphics chips.
+- A real Android phone. On the owner's iPhone the first screen was checked; the speed of the cloth there was not measured.
 - A really sewn "Maya" and «ليلى» beside the screen. The drape and colours are ours, not a photo of the shop's pieces.
 - A native reader for the new Arabic and French words.
 
