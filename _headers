@@ -19,5 +19,6 @@
 /css/*
   Cache-Control: public, max-age=86400
 
+# Scripts belong to the page of the same day: browsers ask each time whether they have the current ones.
 /js/*
-  Cache-Control: public, max-age=86400
+  Cache-Control: public, max-age=0, must-revalidate

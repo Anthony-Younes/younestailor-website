@@ -19,7 +19,7 @@ export const FACTS = {
   mapEmbed: 'https://www.google.com/maps?q=34.106411,35.664007&z=15&output=embed',
   mapPlace: 'https://www.google.com/maps/search/?api=1&query=34.106411,35.664007',
   // Extra closed days as '2026-12-25'. Only dates the owner has confirmed: they change the live hours and the data for Google.
-  closed: [],
+  closed: ['2026-12-25'],
   geo: { lat: 34.106411, lng: 35.664007 },
   site: 'https://younestailor.com',
 };

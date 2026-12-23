@@ -6,6 +6,12 @@ const root = document.documentElement, still = matchMedia('(prefers-reduced-moti
 const W = JSON.parse(document.getElementById('words').textContent);
 visit({ still, W, lang: root.lang }); press({ still });
 
+/* the tools, where a page has them */
+const chat = (a, text) => { a.href = `https://wa.me/9613128413?text=${encodeURIComponent(text)}`; }, phone = matchMedia('(max-width: 900px)'), box = (s) => document.querySelector(s), ways = { W, lang: root.lang, still, chat, phone: () => phone.matches };
+if (box('.tool')) import('./tool.js').then((m) => m.tool(box('.tool'), ways));
+if (box('#order')) import('./order.js').then((m) => m.order(box('#order'), ways));
+if (box('#cut')) import('./cut.js').then((m) => { const t = m.cut(box('#cut'), ways); let w = innerWidth; addEventListener('resize', () => { if (innerWidth !== w) { w = innerWidth; t.size(); } }); });
+
 /* phone menu: closes with Escape, with a tap outside, and after a choice */
 const menu = document.querySelector('[data-menu]');
 if (menu) {

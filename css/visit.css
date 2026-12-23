@@ -330,6 +330,13 @@
 [dir="rtl"] .ways small {
   text-align: right;
 }
+@media (max-width: 1320px) {
+  .ways {
+    grid-template-columns: repeat(2, auto);
+    justify-content: start;
+    column-gap: clamp(28px, 6vw, 76px);
+  }
+}
 .patch {
   position: relative;
   flex: none;

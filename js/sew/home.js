@@ -1,10 +1,13 @@
 // Home: the page sews. The logo on red cloth, the needle on scroll, the services in 3D thread, a name on a piece, a hem on the table.
 // The words are in the page (src/content-home.mjs); this file only adds what moves. Every scene is loaded when the visitor gets near it.
-import { digitise, cloth, sew } from './stitch.js';
+import { cloth, sew } from './stitch.js';
+import { away } from './away.js';
 import { fill } from './hours.js';
 import { visit } from './visit.js';
 import { press } from './press.js';
 import { order } from './order.js';
+import { tool } from './tool.js';
+import { cut } from './cut.js';
 
 const $ = (id) => document.getElementById(id), lang = document.documentElement.lang, rtl = lang === 'ar';
 const W = JSON.parse($('words').textContent), WA = 'https://wa.me/9613128413?text=', SEWN = '/assets/sewn/';
@@ -25,7 +28,9 @@ function hoop(canvas) {
       const r = canvas.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, phone.matches ? 2 : 1.5);
       const w = canvas.width = Math.round(r.width * d), h = canvas.height = Math.round(r.height * d), ground = layer(w, h);
       cloth(ground.getContext('2d'), w, h, colour, d); cx.drawImage(ground, 0, 0); await breathe();
-      H = { d, st: digitise(mask(w, h, (x) => draw(x, w, box[0] * d, box[1] * d, d)), { gap: 1.75 * d, maxLen: 26 * d }), ground, shade: layer(w, h), thread: layer(w, h) };
+      const y0 = Math.max(0, Math.floor(box[0] * d)), bh = Math.min(h, Math.ceil(box[1] * d)) - y0, px = mask(w, bh, (x) => { x.translate(0, -y0); draw(x, w, box[0] * d, box[1] * d, d); }).data, A = new Uint8Array(w * bh); for (let i = 0; i < A.length; i++) A[i] = px[i * 4 + 3];
+      const st = await away('satin', A, w, bh, { pitch: 1.7 * d, max: 46 * d, pull: 0.4 * d }); for (let i = 1; i < st.length; i += 2) st[i] += y0;
+      H = { d, st, ground, shade: layer(w, h), thread: layer(w, h) };
     },
     sew(col, ms) {
       const me = ++run, { st, d } = H, n = st.length / 4, t2 = H.thread.getContext('2d'), s2 = H.shade.getContext('2d'), w = 2.35 * d; let done = 0, t0 = 0;
@@ -39,9 +44,12 @@ function hoop(canvas) {
     },
   };
 }
-const front = hoop($('hero'));
+let front = null, living = null;
 
-async function openPage(ms) {
+async function openPage(ms) { // real cloth where the device can draw it, the drawn cloth elsewhere
+  if (living) { living.resize(); return; } const mark = document.querySelector('.mark img');
+  if (!front) { const { canDraw } = await import('./cloth.js'); if (canDraw()) { const { flag } = await import('./flag.js'); living = await flag($('hero'), { logo, mark, still, phone: () => phone.matches, ms }); if (living) return; } }
+  front ??= hoop($('hero')); mark.classList.add('sewn');
   const r = $('hero').getBoundingClientRect(), top = document.querySelector('.hero h1').getBoundingClientRect().bottom - r.top, bot = document.querySelector('.go').getBoundingClientRect().top - r.top;
   await front.set({ colour: '#6f1c24', box: [top, bot], draw: (x, w, a, b) => { const k = Math.min(w * (phone.matches ? 0.9 : 0.86) / 4811, (b - a) * 0.88 / 1590); x.drawImage(logo, (w - 4811 * k) / 2, (a + b) / 2 - 795 * k, 4811 * k, 1590 * k); } });
   front.sew('#f7f5f0', ms);
@@ -49,12 +57,12 @@ async function openPage(ms) {
 
 /* ── How a logo gets sewn: close enough to see thread, then back ────── */
 const sc = $('scene'), sx = sc.getContext('2d', { alpha: false }); let S = null, last = -1;
-function sceneBuild() {
+async function sceneBuild() {
   const r = sc.getBoundingClientRect(), small = phone.matches, d = Math.min(devicePixelRatio || 1, small ? 1.25 : 1.5), w0 = sc.width = Math.round(r.width * d), Hh = sc.height = Math.round(r.height * d);
   const w = Math.round(Math.min(w0 * (small ? 0.86 : 0.6), Hh * 1.9)), probe = layer(1, 1).getContext('2d'); probe.font = face(rtl, 100);
   const b = probe.measureText(W.word), q = w / (b.actualBoundingBoxLeft + b.actualBoundingBoxRight), up = b.actualBoundingBoxAscent * q, h = Math.round(up + b.actualBoundingBoxDescent * q) + 40, fw = w + 40;
   const write = (x) => { x.font = face(rtl, q * 100); x.textAlign = 'left'; x.direction = 'ltr'; x.fillStyle = '#fff'; x.fillText(W.word, 20 + b.actualBoundingBoxLeft * q, 20 + up); };
-  const near = small ? 3.2 : 5.2, k = small ? near : 1.7, st = digitise(mask(fw, h, write), { gap: 1.5 * d, maxLen: 24 * d, rtl });
+  const near = small ? 3.2 : 5.2, k = small ? near : 1.7, px = mask(fw, h, write).data, A = new Uint8Array(fw * h); for (let i = 0; i < A.length; i++) A[i] = px[i * 4 + 3]; let st = await away('satin', A, fw, h, { pitch: 1.55 * d, max: 46 * d, pull: 0.5 * d }); if (rtl) { const n = st.length / 4, o = new Float32Array(st.length); for (let i = 0; i < n; i++) o.set(st.subarray((n - 1 - i) * 4, (n - i) * 4), i * 4); st = o; } // across every stroke, like the machine
   const flat = layer(fw * 2, h * 2), f = flat.getContext('2d'); f.scale(2, 2); write(f);
   const tile = layer(384, 384); cloth(tile.getContext('2d'), 384, 384, '#1f1a1b', 4);
   const L = [layer(fw * k, h * k), layer(fw * k, h * k)], X = L.map((l) => { const c = l.getContext('2d'); c.scale(k, k); return c; });
@@ -133,42 +141,26 @@ const start3d = async () => {
 };
 once($('stage'), start3d, 0.2); addEventListener('scroll', start3d, { once: true, passive: true }); // not while the first screen is still loading
 
-/* ── The shop window: a piece, a name, a thread ─────────────────────── */
-const group = (id) => [...$(id).children], on = (id) => group(id).find((b) => b.getAttribute('aria-pressed') === 'true');
-let win = null, wait; const later = (f, ms) => { clearTimeout(wait); wait = setTimeout(f, ms); };
-const typed = () => $('name').value.trim(), state = () => ({ item: on('pieces').dataset.v, cloth: on('cloths').dataset.c, thread: on('threads').dataset.c, text: typed() || W.sample });
-function farLabel(f) { $('far').textContent = f ? W.near : W.far; $('far').dataset.far = f ? 1 : ''; }
-async function dressUp(move, ms) { if (isAr(typed())) await document.fonts.load('40px Lalezar', 'نور'); win?.show(state(), move, ms); farLabel(false); }
-function send() { chat($('send'), fill(typed() ? W.say.name : W.say.piece, { n: typed(), p: on('pieces').dataset.say, c: on('cloths').title, t: on('threads').title })); } // no name typed: the visitor finishes the sentence in WhatsApp
-for (const id of ['pieces', 'cloths', 'threads']) group(id).forEach((b, i, all) => b.addEventListener('click', () => {
-  const was = all.indexOf(on(id)); if (was === i) return; all.forEach((o) => o.setAttribute('aria-pressed', o === b));
-  dressUp(id === 'pieces' ? (i < was ? 'prev' : 'next') : 'none', id === 'cloths' ? 0 : 1000); send();
-}));
-const lean = () => { $('name').dir = (typed() ? isAr(typed()) : rtl) ? 'rtl' : 'ltr'; };
-$('name').addEventListener('input', () => { lean(); later(() => { dressUp('none', 1100); send(); }, 260); });
-$('try').addEventListener('submit', (e) => { e.preventDefault(); dressUp('none', 1300); });
-$('far').addEventListener('click', () => { const f = !$('far').dataset.far; win?.step(f); farLabel(f); });
-near($('win'), async () => { const { shopWindow } = await import('./window.js'); await Promise.all([document.fonts.load('700 40px Besley'), rtl || isAr(typed()) ? document.fonts.load('40px Lalezar', 'نور') : 0]); win = shopWindow($('win'), { still, phone: () => phone.matches }); win.first(state()); once($('win'), () => dressUp('in', 1500), 0.4); });
+/* ── The shop window: a piece, a word or a picture, a thread ────────── */
+let wait; const later = (f, ms) => { clearTimeout(wait); wait = setTimeout(f, ms); };
+tool($('tool'), { W, lang, still, phone: () => phone.matches, chat });
 
 /* ── An order for a team ── */
 order($('order'), { W, lang, chat });
 
-/* ── Trousers: the tape says how much, the table shows it ───────────── */
-let table = null; const cms = () => String(+$('cm').value).replace('.', lang === 'fr' ? ',' : '.');
-function length(move) { $('cmout').textContent = `${cms()} ${W.cm}`; $('cm').setAttribute('aria-valuetext', $('cmout').textContent); chat($('cut-send'), +$('cm').value ? fill(W.say.hem, { n: cms() }) : W.say.tailoring); if (move) table?.set(+$('cm').value); }
-$('cm').addEventListener('input', () => length(true)); $('cut').addEventListener('submit', (e) => e.preventDefault());
-near($('hem'), async () => { const { hemTable } = await import('./hem.js'); table = hemTable($('hem'), { still }); once($('hem'), () => table.demo(+$('cm').value), 0.5); });
+/* ── Trousers ── */
+const table = cut($('cut'), { W, lang, still, chat });
 if (!still) { $('jobs').classList.add('wait'); once($('jobs'), () => $('jobs').classList.remove('wait'), 0.3); }
 
 /* ── Film, resize, start ────────────────────────────────────────────── */
 const film = document.querySelector('.work video'); film.removeAttribute('controls'); near(film, () => { film.poster = film.dataset.poster; }, '900px 0px');
 if (!still) new IntersectionObserver(([e]) => e.isIntersecting ? film.play().catch(() => {}) : film.pause(), { threshold: 0.2 }).observe(film);
-let wide = innerWidth; addEventListener('resize', () => { if (innerWidth === wide) return; wide = innerWidth; later(() => { openPage(0); dressUp('none', 0); sceneBuild(); onScroll(); S3?.resize(); name(); table?.size(); }, 200); });
+let wide = innerWidth; addEventListener('resize', () => { if (innerWidth === wide) return; wide = innerWidth; later(() => { openPage(0); sceneBuild().then(() => { last = -1; onScroll(); }); S3?.resize(); name(); table.size(); }, 200); });
 
-visit({ still, W, lang }); press({ still }); lean(); length(); send();
+visit({ still, W, lang }); press({ still });
 serve(Math.max(0, rows.findIndex((l) => '#' + l.id === location.hash)));
 await Promise.all([logo.decode(), document.fonts.load('700 40px Besley'), rtl ? document.fonts.load('40px Lalezar', 'نور') : 0]);
 await openPage(2600);
-const prepare = () => { if (S) return; sceneBuild(); sceneDraw(still ? 1 : 0); onScroll(); }; // the second scene: once the logo is sewn, or at the first scroll
+let ready = false; const prepare = async () => { if (ready) return; ready = true; await sceneBuild(); sceneDraw(still ? 1 : 0); onScroll(); }; // the second scene: once the logo is sewn, or at the first scroll
 if (scrollY > 40 || still) prepare(); else { addEventListener('scroll', prepare, { once: true, passive: true }); setTimeout(prepare, 2900); }
-setTimeout(() => { import('./stage.js'); import('./window.js'); import('./hem.js'); }, 3200); // fetch the next scenes once the logo is sewn
+setTimeout(() => { import('./stage.js'); import('./hem.js'); import('./cloth.js'); import('./design.js'); }, 3200); // fetch the next scenes once the logo is sewn

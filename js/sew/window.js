@@ -3,7 +3,7 @@ import { digitise, sew } from './stitch.js';
 import { WEAR, dress } from './wear.js';
 
 const layer = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; }, ease = t => t * t * (3 - 2 * t), clamp = v => Math.min(1, Math.max(0, v));
-const isAr = s => /[\u0600-\u06ff]/.test(s), face = (ar, s) => ar ? `${s}px Lalezar` : `700 ${s}px Besley`;
+const isAr = s => /[\u0600-\u06ff]/.test(s), face = (ar, s) => `700 ${s}px "Sew 0"`;
 
 export function shopWindow(canvas, { still, phone }) {
   const cx = canvas.getContext('2d', { alpha: false }); let S = null, run = 0, cam = 0;
