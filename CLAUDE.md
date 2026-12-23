@@ -32,16 +32,25 @@ If the Claude Design handoff says anything that conflicts with 1–3 — facts, 
 - Copy is practical: what we do, how to ask (send a photo on WhatsApp), how it works, how to reach us. No anecdotes, no "what customers love", no filler about values.
 Short, specific, plain, dry. Sentence case. No AI filler: no "not just X, it's Y", "passion", "crafted", "elevate", "journey", "bespoke experience", "seamless", "we pride ourselves". No exclamation marks. Arabic and French must read as native, not translated word by word.
 
-## Brand (approved values; the handoff may refine exact hex/font files, but never overrides the rules in this file)
-- Decision 03 grounds (cream + navy bands). ink `#0B1120`, panel `#121A2C`, navy `#1F305D` / `#1B2B55`, cream `#EEE8DA`, body text `#A9B0BD`, gold `#CDB88A` (hairlines, numerals, small labels).
-- Every text colour pair ≥ 4.5:1 (large text ≥ 3:1). The mockup's dim grey labels fail on navy: lighten them.
-- Fonts self-hosted WOFF2 in `/assets/fonts/` (CSP is `font-src 'self'`): Playfair Display Italic (real headlines only) + Medium (card titles); Montserrat 400/600 (body ≥16px, never thin cuts for text); Arabic: Amiri (headings) + IBM Plex Sans Arabic (body). No uppercase or letter-spacing on Arabic. Load only what each language needs.
-- Icons: Phosphor, thin outline; controls always have text labels.
-- Logo: script "Younes" + يونس SVG from the handoff. Never retype it in a font. Footer lockup "TAILOR · BYBLOS".
+## Brand (Decisions 09 and 10, approved 23 Dec 2026: "the page sews")
+The full rules are in `docs/decisions/decision-09-10-the-page-sews.md`. In short:
+- Colours: red cloth `#6f1c24` (first screen, shop window), black `#1a1516`, navy `#1f305d`, unbleached cotton `#e6e3dc`, white. No cream with navy and gold.
+- Letters, self-hosted WOFF2 in `/assets/fonts/` (CSP is `font-src 'self'`): Besley (headlines) and Hanken Grotesk (text, 18px); Arabic: Lalezar (headlines) and IBM Plex Sans Arabic (text). No letter-spacing on Arabic.
+- A stitched underline means "press here" and is used for nothing else. Square buttons and photos. No small labels above headings, no pills, no arches, no slanted or coloured words in a headline, nothing fades in on scroll.
+- Photos: real work and the real shop only, true colours, never the same picture twice on a page.
+- Every text colour pair at least 4.5:1.
+- Logo: the SVG as it is (`assets/sewn/logo*.svg`, `assets/logo/`). Never retype it, never add Arabic to it. Slogan "Tailoring · Embroidery · Uniforms".
+
+## How the site is made
+- `node src/build.mjs` writes all pages, `sitemap.xml`, `404.html` and `llms.txt`. `node src/check.mjs` must pass before every commit. Never edit the written files by hand.
+- Words: `src/content-home.mjs` (Home, visit scene, WhatsApp messages; approved text in `docs/decisions/home-copy.md`), `src/content-pages.mjs` and `src/content-launch2.mjs` (other pages), `src/content-ui.mjs` (facts, form).
+- Looks: `css/fonts.css`, `css/site.css` (all pages), `css/home.css`, `css/visit.css`. Movement: `js/shop/`. No library, no inline scripts (the CSP blocks them).
+- Browsers keep `/js/` for a day and `/assets/` for a month: give a changed picture or film a new file name.
 
 ## Technical guardrails
 - Keep `_headers` (CSP etc.) and every existing redirect in `_redirects`. Self-hosted media only (CSP has no external img/media sources; map iframe from google.com is allowed).
 - Every page: unique title + meta description, one H1, canonical to itself, reciprocal hreflang (en, ar, fr, x-default=en), language switcher that keeps the current page.
 - Structured data: keep `@type ["LocalBusiness","ProfessionalService"]`, one business identity on every page, exact facts above, `Service` entries for each live service. No ratings/reviews/prices.
 - Images/video: reserved width/height, poster frames, `loading="lazy"` below the fold, hero image eager. Videos muted, `playsinline`, pause control, no autoplay when `prefers-reduced-motion`.
-- Mobile first. Sticky bar on phones (WhatsApp · Call · Directions) must never cover focused fields or content.
+- Mobile first. The bar on phones (WhatsApp, Call, Directions) leaves while someone types.
+- Every WhatsApp link carries the first line of the message in the page's language.

@@ -1,173 +1,215 @@
-# Home page text — EN · AR · FR (APPROVED)
+# Home page text, approved
 
-> Amended 14 Nov 2026 (Decision 06, owner approved): titles, descriptions, H1, opening line and the "from scratch" answer now name uniforms; Home gains a Uniforms button and panel and the slogan line (text in src/content-launch2.mjs). AR/FR wording of the amended cells: owner check pending.
+The owner saw this text in the concept (version 2) and approved it on 23 December 2026 at 14:02. It replaces the Home text of 26 October and 14 November 2026.
+New on the real site, not in the concept: `services.list.*.pages` (links to the detail pages) and the Arabic and French picture descriptions (`*Alt`, `main`, `contactBar`, `fewer`, `more`, `piece`).
+Page title and description (`title`, `description`) are the ones that were live before; Decision 10 changes them in step 2.
 
-Source: owner-edited Docs artifact https://claude.ai/artifact/JnuSijUiUpo1ZiJjHMhG2A · GPT approved (R2, 26 Oct 2026) · owner approved 26 Oct 2026.
-Paste verbatim into the Home page content source. Italic "Builder:" lines are notes, not page text. If text does not fit the layout, stop and ask — never shorten silently.
+`src/content-home.mjs` holds the same text. `src/check.mjs` fails when the two differ: change a word here only with the owner's yes, then in the content file.
+Words in curly brackets are filled in by the page: {n} number or name, {d} date or day, {t} time or thread, {k} pieces, {p} piece, {c} cloth, {j} job.
 
-## Confirmed facts (the only facts the page may use)
-
-|Fact  |Value  |
-|---|---|
-|Name  |Younes Tailor, run by the Younes family  |
-|Address  |Blat, Jbeil (Byblos) District, Mount Lebanon, Lebanon  |
-|Phone and WhatsApp  |+961 3 128 413  |
-|Email  |info@younestailor.com  |
-|Hours  |Mon–Sat 09:00–19:00, Sunday closed  |
-|Embroidery  |No minimum order. One all-in price, no separate design or digitising charge. Preview before stitching on request. Blanks supplied, or bring your own. Caps stitched in-house.  |
-|Alterations  |Most ready in 2–3 days (stated once, on the Alterations page only)  |
-|Landmark  |Near Best Buy Market  |
-Also confirmed (25 Oct): **parking available**, **payment cash only**.
-
-## 1. Search result and first screen
-The first screen says what you do and where in one line, then splits visitors into tailoring or embroidery.
-
-|Element  |English  |العربية  |Français  |
+| Where | English | العربية | Français |
 |---|---|---|---|
-|Page title (Google)  |Younes Tailor — Uniforms, embroidery and tailoring in Blat, Byblos  |خياطة يونس — زيّ موحّد وتطريز وخياطة في بلاط، جبيل  |Younes Tailor — Uniformes, broderie et couture à Blat, Byblos  |
-|Description (Google)  |Uniforms supplied and embroidered with your logo, custom embroidery, alterations and repairs in Blat, Byblos. No minimum order. Open Mon–Sat 9:00–19:00.  |زيّ موحّد نؤمّنه ونطرّز شعاركم عليه، وتطريز حسب الطلب، وتعديل الملابس وتصليحها في بلاط، جبيل. من دون حدّ أدنى للطلب. مفتوح من الاثنين إلى السبت، ٩:٠٠–١٩:٠٠.  |Uniformes fournis et brodés avec votre logo, broderie personnalisée, retouches et réparations à Blat, Byblos. Sans minimum de commande. Ouvert du lundi au samedi, 9 h–19 h.  |
-|Headline  |Uniforms, embroidery and tailoring in Blat, Byblos  |زيّ موحّد وتطريز وخياطة في بلاط، جبيل  |Uniformes, broderie et couture à Blat, Byblos  |
-|Line under it  |We supply uniforms and stitch your logo on them, embroider names and designs on tees, hoodies, caps and towels, and alter and repair the clothes you already own. Walk in, or send a photo first.  |نؤمّن الزيّ الموحّد ونطرّز شعاركم عليه، ونطرّز الأسماء والتصاميم على التيشيرتات والهوديات والقبّعات والمناشف، ونعدّل ملابسكم ونصلّحها. زورونا مباشرة، أو أرسلوا لنا صورة أولاً.  |Nous fournissons des uniformes brodés avec votre logo, brodons noms et motifs sur t-shirts, sweats, casquettes et serviettes, et retouchons et réparons les vêtements que vous avez déjà. Passez à l’atelier, ou envoyez d’abord une photo.  |
-|Button 1  |Tailoring  |الخياطة  |Couture  |
-|Button 2  |Embroidery  |التطريز  |Broderie  |
-|Hours line  |Mon–Sat 09:00–19:00 · Sunday closed  |الاثنين–السبت ٩:٠٠–١٩:٠٠ · الأحد مغلق  |Lun–sam 9 h–19 h · fermé le dimanche  |
-*Builder: the hand-drawn note is decoration; the same message also appears as normal text in **the questions (section 4). Arabic throughout: simple formal Arabic with a warm tone (owner’s choice)**.*
-
-## 2. What we do
-Two big panels replace the four cards; each links to its pages.
-
-|Element  |English  |العربية  |Français  |
-|---|---|---|---|
-|Section heading  |What we do  |ما نقوم به  |Ce que nous faisons  |
-|Tailoring panel: title  |Tailoring  |الخياطة  |Couture  |
-|Tailoring panel: line  |Hems, take-ins, zips, linings and tears. Fitted on you when needed.  |تقصير وتضييق، وتبديل السحّابات والبطانات، وإصلاح التمزّقات. نقيسها عليكم عند الحاجة.  |Ourlets, ajustements, fermetures éclair, doublures et accrocs. Essayage si nécessaire.  |
-|Tailoring pills (links)  |Alterations & fitting · Repairs & mending  |تعديل وقياس · تصليح ورتق  |Retouches et essayage · Réparations  |
-|Tailoring button  |Tailoring  |الخياطة  |Couture  |
-|Embroidery panel: title  |Embroidery  |التطريز  |Broderie  |
-|Embroidery panel: line  |Names, initials, text and logos, stitched on our own machine. Bring your piece or we supply it.  |أسماء وأحرف ونصوص وشعارات، نطرّزها على ماكينتنا. أحضروا قطعتكم أو نؤمّنها لكم.  |Noms, initiales, textes et logos, brodés sur notre propre machine. Apportez votre article ou choisissez-en un fourni par l’atelier.  |
-|Uniforms button and panel title  |Uniforms  |الزيّ الموحّد  |Uniformes  |
-|Uniforms panel line  |Polos, shirts, aprons, chef jackets and caps, supplied by us and stitched with your logo. For restaurants, schools, clubs and companies.  |قمصان بولو وقمصان ومراييل وسترات طهاة وقبّعات، نؤمّنها ونطرّز شعاركم عليها. للمطاعم والمدارس والنوادي والشركات.  |Polos, chemises, tabliers, vestes de cuisine et casquettes, fournis par l’atelier et brodés avec votre logo. Pour restaurants, écoles, clubs et entreprises.  |
-|Slogan line  |Tailoring · Embroidery · Uniforms  |خياطة · تطريز · زيّ موحّد  |Couture · Broderie · Uniformes  |
-|Embroidery button  |Embroidery  |التطريز  |Broderie  |
-|"What we stitch on" label  |What we stitch on  |ما نطرّز عليه  |Sur quoi on brode  |
-|Strip items  |Tees · Polos · Hoodies · Sweaters · Caps · Towels · Uniforms · Bags  |تيشيرتات · بولو · هوديات · كنزات · قبّعات · مناشف · زيّ موحّد · حقائب  |T-shirts · Polos · Sweats à capuche · Pulls · Casquettes · Serviettes · Uniformes · Sacs  |
-|Moving line  |hems · zips · linings · names · logos · caps · towels ·  |تقصير · سحّابات · بطانات · أسماء · شعارات · قبّعات · مناشف ·  |ourlets · fermetures · doublures · noms · logos · casquettes · serviettes ·  |
-|Embroidery promises (next to the Embroidery button)  |No minimum order · One price, design and setup included · See the design before we stitch, on request  |من دون حدّ أدنى للطلب · سعر واحد يشمل التصميم والتجهيز · معاينة التصميم قبل التطريز عند الطلب  |Sans minimum de commande · Un seul prix, création et préparation comprises · Aperçu du motif avant broderie, sur demande  |
-.
-*Builder: "design charge" covers design and digitising; keep the wording short as written.*
-
-## 3. How it works
-Four stops each along the drawn thread, one short line per stop.
-**Tailoring**
-
-|Step  |English  |العربية  |Français  |
-|---|---|---|---|
-|Heading  |How tailoring works  |كيف نعمل في الخياطة  |La couture, étape par étape  |
-|1  |**Bring it in.** No appointment needed for most jobs.  |**أحضروا القطعة.** معظم الأعمال لا تحتاج إلى موعد.  |**Apportez-le.** Sans rendez-vous pour la plupart des travaux.  |
-|2  |**We check the fit** if needed and agree the price before we start.  |**نضبط القياس** عند الحاجة ونتّفق معكم على السعر قبل البدء.  |**Essayage** si nécessaire, puis accord sur le prix avant de commencer.  |
-|3  |**We sew it** in the shop, by hand or machine.  |**نخيطها** في المحل، باليد أو على الماكينة.  |**On coud** à l’atelier, à la main ou à la machine.  |
-|4  |**Pick it up** pressed. We message you when it’s ready.  |**استلموها** مكويّة. نراسلكم عندما تجهز.  |**Récupérez-le** repassé. On vous écrit quand c’est prêt.  |
-**Embroidery**
-
-|Step  |English  |العربية  |Français  |
-|---|---|---|---|
-|Heading  |How embroidery works  |كيف نعمل في التطريز  |La broderie, étape par étape  |
-|1  |**Tell us what you want:** the item, how many, and what to stitch. No design yet? We help with that.  |**أخبرونا بما تريدون:** القطعة، العدد، وما نطرّزه. ليس لديكم تصميم؟ نساعدكم فيه.  |**Dites-nous ce que vous voulez :** l’article, la quantité et ce qu’on brode. Pas encore de visuel ? On vous aide.  |
-|2  |**Get one price** and a date. Want to see the design first? Just ask.  |**تحصلون على سعر واحد** وموعد. تريدون رؤية التصميم أولاً؟ اطلبوا ذلك فقط.  |**Un seul prix** et une date. Vous voulez voir le motif avant ? Demandez.  |
-|3  |**We stitch it** on our own machine.  |**نطرّزها** على ماكينتنا.  |**On brode** sur notre propre machine.  |
-|4  |**Pick it up.** We message you when it’s ready.  |**استلموها.** نراسلكم عندما تجهز.  |**Récupérez-le.** On vous écrit quand c’est prêt.  |
-*Builder: steps are an ordered HTML list; the thread only decorates them.*
-
-## 4. Visit and questions
-Address, hours and phone are copied exactly from the confirmed facts.
-
-|Element  |English  |العربية  |Français  |
-|---|---|---|---|
-|Section heading  |Come by the shop  |زورونا في المحل  |Passez à l’atelier  |
-|Line  |In Blat, near Best Buy Market, a few minutes from Byblos old town. Walk in during opening hours, or message us first for a bigger job.  |في بلاط، قرب Best Buy Market، على بُعد دقائق من جبيل القديمة. زورونا خلال ساعات العمل، أو راسلونا مسبقاً إن كان العمل كبيراً.  |À Blat, près de Best Buy Market, à quelques minutes du vieux Byblos. Passez aux heures d’ouverture, ou écrivez-nous d’abord pour un gros travail.  |
-|Address  |Blat, Jbeil (Byblos) District, Mount Lebanon, Lebanon  |بلاط، قضاء جبيل، جبل لبنان، لبنان  |Blat, caza de Jbeil (Byblos), Mont-Liban, Liban  |
-|Phone / WhatsApp  |+961 3 128 413  |+961 3 128 413  |+961 3 128 413  |
-|Buttons  |Get directions · WhatsApp us · Call  |الاتجاهات · واتساب · اتّصل  |Itinéraire · WhatsApp · Appeler  |
-
-|Element  |English  |العربية  |Français  |
-|---|---|---|---|
-|Parking  |Parking available.  |يتوفّر موقف للسيارات.  |Parking disponible.  |
-|Payment  |Cash only.  |الدفع نقداً فقط.  |Paiement en espèces uniquement.  |
-**Questions** (short answers; each also feeds Google’s FAQ data)
-
-| |English  |العربية  |Français  |
-|---|---|---|---|
-|Q  |Do I need an appointment?  |هل أحتاج إلى موعد؟  |Faut-il prendre rendez-vous ?  |
-|A  |No. Walk in during opening hours. For a wedding outfit or a big order, message us first so we set time aside.  |لا. تفضّلوا خلال ساعات العمل. لملابس العرس أو الطلبيات الكبيرة، راسلونا مسبقاً لنخصّص لكم الوقت.  |Non. Passez aux heures d’ouverture. Pour une tenue de mariage ou une grosse commande, écrivez-nous avant pour qu’on réserve du temps.  |
-|Q  |How do I get a price?  |كيف أعرف السعر؟  |Comment obtenir un prix ?  |
-|A  |Send a photo on WhatsApp with what you need. You get the price before any work starts.  |أرسلوا صورة على واتساب مع ما تحتاجونه. تعرفون السعر قبل أن نبدأ العمل.  |Envoyez une photo sur WhatsApp avec ce qu’il vous faut. Vous avez le prix avant qu’on commence.  |
-|Q  |How long does it take?  |كم يستغرق العمل؟  |Quels sont les délais ?  |
-|A  |It depends on the job. We give you a date when you bring it in, or with the quote.  |يعتمد على العمل. نعطيكم موعداً عندما تحضرون القطعة، أو مع السعر.  |Cela dépend du travail. On vous donne une date au dépôt, ou avec le devis.  |
-|Q  |Do you make clothes from scratch?  |هل تفصّلون ملابس جديدة؟  |Confectionnez-vous des vêtements ?  |
-|A  |No, we work on clothes you already own. For embroidery and uniforms we supply ready-made items: polos, shirts, aprons, chef jackets, tees, hoodies, caps and towels.  |لا، نعمل على الملابس التي عندكم. للتطريز والزيّ الموحّد نؤمّن قطعاً جاهزة: قمصان بولو وقمصان ومراييل وسترات طهاة وتيشيرتات وهوديات وقبّعات ومناشف.  |Non, nous travaillons sur les vêtements que vous avez déjà. Pour la broderie et les uniformes, nous fournissons des articles prêts à porter : polos, chemises, tabliers, vestes de cuisine, t-shirts, sweats, casquettes et serviettes.  |
-|Q  |Is there a minimum order for embroidery?  |هل هناك حدّ أدنى لطلب التطريز؟  |Y a-t-il un minimum de commande pour la broderie ?  |
-|A  |No. One piece is fine.  |لا. قطعة واحدة تكفي.  |Non. Une seule pièce suffit.  |
-|Q  |How do I pay?  |ما طرق الدفع؟  |Quels moyens de paiement acceptez-vous ?  |
-|A  |Cash only.  |الدفع نقداً فقط.  |En espèces uniquement.  |
-*Builder: "a few minutes from Byblos old town" comes from the owner’s previous live site. The 2–3 days line is NOT on Home — only on the Alterations page.*
-
-## 5. Buttons, form and WhatsApp message
-The form fills a WhatsApp message; the customer still presses Send.
-
-|Element  |English  |العربية  |Français  |
-|---|---|---|---|
-|Main button (header)  |Tell us what you need  |أخبرونا بما تحتاجون  |Dites-nous ce qu’il vous faut  |
-|Phone bar (sticky)  |WhatsApp · Call · Directions  |واتساب · اتّصل · الاتجاهات  |WhatsApp · Appeler · Itinéraire  |
-|Form heading  |Tell us what you need  |أخبرونا بما تحتاجون  |Dites-nous ce qu’il vous faut  |
-|Form intro  |Fill in what you know. It opens WhatsApp with your message ready to send.  |املأوا ما تعرفونه. يفتح النموذج واتساب ورسالتكم جاهزة للإرسال.  |Renseignez ce que vous savez. Le formulaire ouvre WhatsApp avec votre message prêt à envoyer.  |
-|Field: service  |What is it for? Alterations · Repairs · Embroidery · Uniforms · Something else  |ما الخدمة؟ تعديل · تصليح · تطريز · الزيّ الموحّد · شيء آخر  |Quel service souhaitez-vous ? Retouches · Réparation · Broderie · Uniformes · Autre chose  |
-|Field: item  |The item (e.g. trousers, hoodie, cap)  |القطعة (مثلاً بنطلون، هودي، قبّعة)  |L’article (ex. pantalon, sweat, casquette)  |
-|Field: what to do  |What should we do? (e.g. shorten 3 cm, name on the chest)  |ما المطلوب؟ (مثلاً تقصير ٣ سم، اسم على الصدر)  |Que faut-il faire ? (ex. raccourcir de 3 cm, un nom sur la poitrine)  |
-|Field: quantity (embroidery)  |How many? · Not sure yet  |كم قطعة؟ · لست متأكّداً بعد  |Combien ? · Je ne sais pas encore  |
-|Field: the garment (embroidery)  |I’ll bring mine · Please supply it  |سأحضر قطعتي · أمّنوها لي  |J’apporte mon article · Article fourni par l’atelier  |
-|Field: design (embroidery)  |I have a design · I need help with it  |لديّ تصميم · أحتاج مساعدة فيه  |J’ai un visuel · J’ai besoin d’aide  |
-|Field: date  |Needed by (optional)  |الموعد المطلوب (اختياري)  |Pour quand ? (facultatif)  |
-|Photo note  |Send a photo of the item or your design in the chat after it opens.  |أرسلوا صورة القطعة أو التصميم في المحادثة بعد فتحها.  |Envoyez une photo de l’article ou du visuel dans la discussion une fois ouverte.  |
-|Send button  |Open WhatsApp  |افتحوا واتساب  |Ouvrir WhatsApp  |
-|If it didn’t open  |WhatsApp didn’t open? Open the chat  |لم يُفتح واتساب؟ افتحوا المحادثة  |WhatsApp ne s’est pas ouvert ? Ouvrir la discussion  |
-|No form needed  |Rather call? +961 3 128 413  |تفضّلون الاتّصال؟ +961 3 128 413  |Vous préférez appeler ? +961 3 128 413  |
-**The WhatsApp message the form fills** (one line per field; lines the customer left empty are skipped; values are what the customer typed or picked)
-
-English:
-```
-Hello Younes Tailor
-Service: {service}
-Item: {item}
-What to do: {what to do}
-How many: {quantity}
-Garment: {I'll bring mine | Please supply it}
-Design: {I have a design | I need help with it}
-Needed by: {date}
-```
-
-العربية:
-```
-مرحباً خياطة يونس
-الخدمة: {service}
-القطعة: {item}
-المطلوب: {what to do}
-العدد: {quantity}
-القطعة الأساسية: {سأحضر قطعتي | أمّنوها لي}
-التصميم: {لديّ تصميم | أحتاج مساعدة فيه}
-الموعد المطلوب: {date}
-```
-
-Français :
-```
-Bonjour Younes Tailor
-Service : {service}
-Article : {item}
-À faire : {what to do}
-Quantité : {quantity}
-Article à broder : {J’apporte mon article | Article fourni par l’atelier}
-Visuel : {J’ai un visuel | J’ai besoin d’aide}
-Pour le : {date}
-```
-
-Example (English): Hello Younes Tailor / Service: Embroidery / Item: Hoodie / What to do: Name on the chest / How many: 5 / Garment: Please supply it / Design: I need help with it / Needed by: 12 Nov.
-*Builder: the first line is exactly "Hello Younes Tailor" / "مرحباً خياطة يونس" / "Bonjour Younes Tailor" in all three languages. Tailoring requests skip the quantity, garment and design lines.*
+| `title` | Younes Tailor — Uniforms, embroidery and tailoring in Blat, Byblos | خياطة يونس — زيّ موحّد وتطريز وخياطة في بلاط، جبيل | Younes Tailor — Uniformes, broderie et couture à Blat, Byblos |
+| `description` | Uniforms supplied and embroidered with your logo, custom embroidery, alterations and repairs in Blat, Byblos. No minimum order. Open Mon–Sat 9:00–19:00. | زيّ موحّد نؤمّنه ونطرّز شعاركم عليه، وتطريز حسب الطلب، وتعديل الملابس وتصليحها في بلاط، جبيل. من دون حدّ أدنى للطلب. مفتوح من الاثنين إلى السبت، ٩:٠٠–١٩:٠٠. | Uniformes fournis et brodés avec votre logo, broderie personnalisée, retouches et réparations à Blat, Byblos. Sans minimum de commande. Ouvert du lundi au samedi, 9 h–19 h. |
+| `line` | Mon to Sat, 09:00 to 19:00 | الاثنين إلى السبت، 09:00–19:00 | Lun. au sam., 9 h à 19 h |
+| `whatsapp` | WhatsApp us | راسلونا على واتساب | Écrire sur WhatsApp |
+| `call` | Call | اتّصل | Appeler |
+| `directions` | Directions | الاتجاهات | Itinéraire |
+| `ask` | Ask on WhatsApp | اسألونا على واتساب | Demander sur WhatsApp |
+| `h1` | Tailor and embroidery shop in Blat, Byblos | خيّاط ومحلّ تطريز في بلاط، جبيل | Tailleur et atelier de broderie à Blat, Byblos |
+| `heroAlt` | Younes Tailor, the shop's logo, sewn in white thread on red cloth | شعار Younes Tailor مطرّز بخيط أبيض على قماش أحمر | Le logo Younes Tailor, brodé en fil blanc sur un tissu rouge |
+| `main` | Main | القائمة الرئيسية | Principal |
+| `contactBar` | Contact | تواصل | Contact |
+| `services.title` | What can we sew for you? | ماذا تحتاجون؟ | Que vous faut-il ? |
+| `services.list.0.key` | uniforms | uniforms | uniforms |
+| `services.list.0.name` | Uniforms | الزيّ الموحّد | Uniformes |
+| `services.list.0.short` | Your logo on polos, shirts, aprons and caps | شعاركم على البولو والقمصان والمراييل والقبّعات | Votre logo sur polos, chemises, tabliers et casquettes |
+| `services.list.0.text` | Polos, shirts, aprons, chef jackets and caps with your logo. We supply them. You can add pieces later, even one at a time. | بولو وقمصان ومراييل وسترات طهاة وقبّعات مع شعاركم. نؤمّنها لكم، ويمكنكم إضافة قطع لاحقاً، ولو قطعة واحدة في كل مرة. | Polos, chemises, tabliers, vestes de cuisine et casquettes avec votre logo. Nous les fournissons. Vous pouvez ajouter des pièces plus tard, même une seule à la fois. |
+| `services.list.0.link.0` | #team | #team | #team |
+| `services.list.0.link.1` | Order for a team | اطلبوا لفريقكم | Commander pour une équipe |
+| `services.list.0.pages.0.0` | uniforms | uniforms | uniforms |
+| `services.list.0.pages.0.1` | More about uniforms | المزيد عن الزيّ الموحّد | Les uniformes en détail |
+| `services.list.1.key` | embroidery | embroidery | embroidery |
+| `services.list.1.name` | Embroidery | التطريز | Broderie |
+| `services.list.1.short` | Names, initials and logos | أسماء وأحرف أولى وشعارات | Noms, initiales et logos |
+| `services.list.1.text` | Names, initials and logos on tees, hoodies, caps and towels. Bring your own piece or we supply it. One piece is enough. | أسماء وأحرف أولى وشعارات على التيشيرت والهودي والقبّعات والمناشف. أحضروا قطعتكم أو نؤمّنها لكم. قطعة واحدة تكفي. | Noms, initiales et logos sur t-shirts, sweats, casquettes et serviettes. Apportez votre pièce ou nous la fournissons. Une seule suffit. |
+| `services.list.1.link.0` | #tool | #tool | #tool |
+| `services.list.1.link.1` | Try a name | جرّبوا اسماً | Essayer un nom |
+| `services.list.1.pages.0.0` | embroidery | embroidery | embroidery |
+| `services.list.1.pages.0.1` | More about embroidery | المزيد عن التطريز | La broderie en détail |
+| `services.list.2.key` | alterations | alterations | alterations |
+| `services.list.2.name` | Tailoring | الخياطة | Couture |
+| `services.list.2.short` | Hems, zips, linings and repairs | تقصير وسحّابات وبطانات وتصليح | Ourlets, fermetures, doublures et réparations |
+| `services.list.2.text` | Hems, take-ins, zips, linings and tears on the clothes you already own. You get the price before we start. | تقصير وتضييق وسحّابات وبطانات وتصليح تمزّقات للملابس التي تملكونها. تعرفون السعر قبل أن نبدأ. | Ourlets, ajustements, fermetures, doublures et accrocs sur les vêtements que vous avez déjà. Vous avez le prix avant que nous commencions. |
+| `services.list.2.link.0` | #tailoring | #tailoring | #tailoring |
+| `services.list.2.link.1` | Shorten trousers | جرّبوا التقصير | Essayer un ourlet |
+| `services.list.2.pages.0.0` | alterations | alterations | alterations |
+| `services.list.2.pages.0.1` | More about alterations | المزيد عن تعديل الملابس | Les retouches en détail |
+| `services.list.2.pages.1.0` | repairs | repairs | repairs |
+| `services.list.2.pages.1.1` | More about repairs | المزيد عن تصليح الملابس | Les réparations en détail |
+| `logo.title` | How your logo gets sewn | كيف يُطرَّز شعاركم | Comment votre logo est brodé |
+| `logo.steps.0.0` | Send us your logo | أرسلوا لنا شعاركم | Envoyez votre logo |
+| `logo.steps.0.1` | A picture on WhatsApp is enough to start. | صورة على واتساب تكفي للبدء. | Une photo sur WhatsApp suffit pour commencer. |
+| `logo.steps.1.0` | We turn it into stitches | نحوّله إلى غرز | Nous le traduisons en points |
+| `logo.steps.1.1` | The design is prepared for the machine in our own shop. | نحضّر التصميم للماكينة في محلّنا. | Le motif est préparé pour la machine dans notre atelier. |
+| `logo.steps.2.0` | The machine sews it | والماكينة تطرّزه | La machine le brode |
+| `logo.steps.2.1` | On our own machine, here in Blat. | على ماكينتنا الخاصة، هنا في بلاط. | Sur notre propre machine, ici à Blat. |
+| `logo.steps.3.0` | Then it goes on your shirts | ثم يصبح على قمصانكم | Il rejoint vos vêtements |
+| `logo.steps.3.1` | Polos, shirts, aprons, chef jackets and caps. No minimum order. | بولو وقمصان ومراييل وسترات طهاة وقبّعات. من دون حدّ أدنى للطلب. | Polos, chemises, tabliers, vestes de cuisine et casquettes. Sans minimum de commande. |
+| `logo.skip` | Skip this | تخطّي | Passer |
+| `logo.word` | Your logo | شعاركم | Votre logo |
+| `team.title` | Uniforms for your team | زيّ موحّد لفريقكم | Des uniformes pour votre équipe |
+| `team.text` | We supply the garments and embroider your logo on them. One price, design and setup included. No minimum order. | نؤمّن القطع ونطرّز شعاركم عليها. سعر واحد يشمل التصميم والتجهيز. من دون حدّ أدنى للطلب. | Nous fournissons les vêtements et y brodons votre logo. Un seul prix, création et préparation comprises. Sans minimum de commande. |
+| `team.pieces` | Which pieces? | أيّ قطع؟ | Quelles pièces ? |
+| `team.many` | How many? | كم قطعة؟ | Combien ? |
+| `team.by` | Needed by | التاريخ المطلوب | Pour le |
+| `team.send` | Ask for a team price | اطلبوا سعراً لفريقكم | Demander un prix pour l’équipe |
+| `team.note` | WhatsApp opens with your request already written. You get the price and a date before we start. | يُفتح واتساب وطلبكم مكتوب. تعرفون السعر والموعد قبل أن نبدأ. | WhatsApp s’ouvre avec votre demande déjà écrite. Vous avez le prix et une date avant que nous commencions. |
+| `team.fewer` | Fewer | أقلّ | Moins |
+| `team.more` | More | أكثر | Plus |
+| `team.kinds.0.0` | polos | polos | polos |
+| `team.kinds.0.1` | Polos | بولو | Polos |
+| `team.kinds.1.0` | shirts | shirts | shirts |
+| `team.kinds.1.1` | Shirts | قمصان | Chemises |
+| `team.kinds.2.0` | tees | tees | tees |
+| `team.kinds.2.1` | T-shirts | تيشيرت | T-shirts |
+| `team.kinds.3.0` | hoodies | hoodies | hoodies |
+| `team.kinds.3.1` | Hoodies | هودي | Sweats |
+| `team.kinds.4.0` | aprons | aprons | aprons |
+| `team.kinds.4.1` | Aprons | مراييل | Tabliers |
+| `team.kinds.5.0` | jackets | jackets | jackets |
+| `team.kinds.5.1` | Chef jackets | سترات طهاة | Vestes de cuisine |
+| `team.kinds.6.0` | caps | caps | caps |
+| `team.kinds.6.1` | Caps | قبّعات | Casquettes |
+| `work.title` | From artwork to embroidery | من الرسم إلى التطريز | Du dessin à la broderie |
+| `work.text` | We prepare your drawing for the machine here in the shop, and we sew it here too. | نحضّر رسمكم للماكينة هنا في المحلّ، ونطرّزه هنا أيضاً. | Nous préparons votre dessin pour la machine ici, dans l’atelier, et nous le brodons ici aussi. |
+| `work.send` | Send us your logo | أرسلوا لنا شعاركم | Envoyez votre logo |
+| `work.film` | Under the needle | تحت الإبرة | Sous l’aiguille |
+| `work.filmAlt` | The embroidery machine in the shop sewing coloured letters on a striped shirt | ماكينة التطريز في المحلّ تطرّز أحرفاً ملوّنة على قميص مخطّط | La machine à broder de l’atelier brode des lettres de couleur sur une chemise rayée |
+| `work.caps` | One cap with a name, or a shelf full with your logo. We supply them, or you bring your own. | قبّعة واحدة باسم، أو رفّ كامل بشعاركم. نؤمّنها لكم أو تحضرونها معكم. | Une casquette avec un nom ou toute une série avec votre logo. Nous les fournissons, ou vous apportez les vôtres. |
+| `work.capsLink` | Try a name on a cap | جرّبوا اسماً على قبّعة | Essayer un nom sur une casquette |
+| `work.capsAlt` | Green caps with an embroidered letter D on a shelf in the shop, above cones of thread | قبّعات خضراء مطرّزة بحرف D على رفّ في المحلّ، فوق بكرات الخيط | Casquettes vertes avec la lettre D brodée sur une étagère de l’atelier, au-dessus de cônes de fil |
+| `tool.title` | Your name or logo, on the piece you choose | اسمكم أو شعاركم على القطعة التي تختارونها | Votre nom ou votre logo, sur la pièce de votre choix |
+| `tool.piece` | Piece | القطعة | Pièce |
+| `tool.type` | Type a name | اكتبوا اسماً | Écrivez un nom |
+| `tool.sample` | Maya | ليلى | Élodie |
+| `tool.cloth` | Cloth | القماش | Tissu |
+| `tool.thread` | Thread | الخيط | Fil |
+| `tool.send` | Ask for this on WhatsApp | اطلبوه على واتساب | Demander sur WhatsApp |
+| `tool.note` | A sketch, not the final design. We supply these pieces, or you bring your own. We confirm the size with you before stitching. | هذا رسم تقريبي وليس التصميم النهائي. نؤمّن هذه القطع لكم أو تحضرون قطعتكم. نؤكّد معكم المقاس قبل التطريز. | Un croquis, pas le motif final. Nous fournissons ces pièces, ou vous apportez la vôtre. Nous confirmons la taille avec vous avant de broder. |
+| `tool.far` | See the whole piece | شاهدوا القطعة كاملة | Voir la pièce entière |
+| `tool.near` | Come closer | اقتربوا | Se rapprocher |
+| `tool.pieces.0.0` | cap | cap | cap |
+| `tool.pieces.0.1` | Cap | قبّعة | Casquette |
+| `tool.pieces.0.2` | a cap | قبّعة | une casquette |
+| `tool.pieces.1.0` | polo | polo | polo |
+| `tool.pieces.1.1` | Polo | بولو | Polo |
+| `tool.pieces.1.2` | a polo | بولو | un polo |
+| `tool.pieces.2.0` | hoodie | hoodie | hoodie |
+| `tool.pieces.2.1` | Hoodie | هودي | Sweat |
+| `tool.pieces.2.2` | a hoodie | هودي | un sweat |
+| `tool.pieces.3.0` | towel | towel | towel |
+| `tool.pieces.3.1` | Towel | منشفة | Serviette |
+| `tool.pieces.3.2` | a towel | منشفة | une serviette |
+| `tool.pieces.4.0` | apron | apron | apron |
+| `tool.pieces.4.1` | Apron | مريول | Tablier |
+| `tool.pieces.4.2` | an apron | مريول | un tablier |
+| `tool.cloths.0.0` | #1c2b52 | #1c2b52 | #1c2b52 |
+| `tool.cloths.0.1` | Navy | كحلي | bleu marine |
+| `tool.cloths.1.0` | #223526 | #223526 | #223526 |
+| `tool.cloths.1.1` | Green | أخضر | vert |
+| `tool.cloths.2.0` | #6f1c24 | #6f1c24 | #6f1c24 |
+| `tool.cloths.2.1` | Red | أحمر | rouge |
+| `tool.cloths.3.0` | #262123 | #262123 | #262123 |
+| `tool.cloths.3.1` | Black | أسود | noir |
+| `tool.cloths.4.0` | #dedcd7 | #dedcd7 | #dedcd7 |
+| `tool.cloths.4.1` | White | أبيض | blanc |
+| `tool.threads.0.0` | #f7f5f0 | #f7f5f0 | #f7f5f0 |
+| `tool.threads.0.1` | White | أبيض | blanc |
+| `tool.threads.1.0` | #d49a2f | #d49a2f | #d49a2f |
+| `tool.threads.1.1` | Gold | ذهبي | doré |
+| `tool.threads.2.0` | #b3202c | #b3202c | #b3202c |
+| `tool.threads.2.1` | Red | أحمر | rouge |
+| `tool.threads.3.0` | #2f62b8 | #2f62b8 | #2f62b8 |
+| `tool.threads.3.1` | Blue | أزرق | bleu |
+| `tool.threads.4.0` | #201c1d | #201c1d | #201c1d |
+| `tool.threads.4.1` | Black | أسود | noir |
+| `tailoring.title` | Clothes you already own | ملابسكم التي تملكونها | Les vêtements que vous avez déjà |
+| `tailoring.text` | Bring the piece as it is. We check the fit on you when it needs it, and agree the price before we start. | أحضروا القطعة كما هي. نقيسها عليكم عند الحاجة، ونتّفق على السعر قبل أن نبدأ. | Apportez la pièce telle quelle. Essayage si nécessaire, puis accord sur le prix avant de commencer. |
+| `tailoring.label` | How much shorter? | كم نقصّره؟ | De combien raccourcir ? |
+| `tailoring.cm` | cm | سم | cm |
+| `tailoring.send` | Ask for this on WhatsApp | اسألونا على واتساب | Demander sur WhatsApp |
+| `tailoring.note` | Not sure how much? We check the length on you in the shop. | غير متأكّدين كم؟ نتأكّد من الطول عليكم في المحلّ. | Vous hésitez ? Nous vérifions la longueur sur vous à l’atelier. |
+| `tailoring.jobs.0` | Hems | تقصير | Ourlets |
+| `tailoring.jobs.1` | Take-ins | تضييق | Ajustements |
+| `tailoring.jobs.2` | Zips | سحّابات | Fermetures |
+| `tailoring.jobs.3` | Linings | بطانات | Doublures |
+| `tailoring.jobs.4` | Tears | تمزّقات | Accrocs |
+| `tailoring.photoAlt` | Hands guiding denim under the sewing machine in the shop | يدان توجّهان قماش الجينز تحت ماكينة الخياطة في المحلّ | Des mains guident un jean sous la machine à coudre de l’atelier |
+| `visit.title` | Come by the shop | زورونا في المحلّ | Passez à l’atelier |
+| `visit.nav` | Visit | زورونا | Nous trouver |
+| `visit.open` | Open six days a week | مفتوح ستّة أيام في الأسبوع | Ouvert six jours sur sept |
+| `visit.hours` | Monday to Saturday, 09:00 to 19:00. Closed Sunday. | من الاثنين إلى السبت، 09:00 حتى 19:00. الأحد مغلق. | Du lundi au samedi, 9 h à 19 h. Fermé le dimanche. |
+| `visit.near` | Blat, near Best Buy Market | بلاط، قرب Best Buy Market | Blat, près de Best Buy Market |
+| `visit.address` | Blat, Jbeil (Byblos) District, Mount Lebanon, Lebanon | بلاط، قضاء جبيل، جبل لبنان، لبنان | Blat, caza de Jbeil (Byblos), Mont-Liban, Liban |
+| `visit.pay` | Parking available. Cash only. | يتوفّر موقف للسيارات. الدفع نقداً فقط. | Parking disponible. Paiement en espèces uniquement. |
+| `visit.go` | Get directions | افتحوا الاتجاهات | Ouvrir l’itinéraire |
+| `visit.copy` | Copy the address | انسخوا العنوان | Copier l’adresse |
+| `visit.google` | See it on Google Maps | شاهدوه على خرائط Google | Voir sur Google Maps |
+| `visit.town` | Byblos old town | جبيل القديمة | Vieux Byblos |
+| `visit.shop` | Younes Tailor | خياطة يونس | Younes Tailor |
+| `visit.sea` | Mediterranean | البحر المتوسّط | Méditerranée |
+| `visit.credit` | Map data: OpenStreetMap contributors | بيانات الخريطة: مساهمو OpenStreetMap | Données de la carte : contributeurs OpenStreetMap |
+| `visit.mapAlt` | Map of the way from Byblos old town to the shop in Blat, 3.4 km by road | خريطة الطريق من جبيل القديمة إلى المحلّ في بلاط، 3.4 كم | Plan du trajet du vieux Byblos à l’atelier de Blat, 3,4 km par la route |
+| `contact.title` | Message us, or follow us | راسلونا أو تابعونا | Écrivez-nous ou suivez-nous |
+| `contact.phone` | Phone | الهاتف | Téléphone |
+| `contact.email` | Email | البريد الإلكتروني | E-mail |
+| `contact.signAlt` | The shop sign in Blat, in Arabic and English | لافتة المحلّ في بلاط بالعربية والإنكليزية | L’enseigne de l’atelier à Blat, en arabe et en anglais |
+| `questions` | Questions people ask | أسئلة يطرحها الناس | Les questions qu’on nous pose |
+| `faq.0.0` | Where is the shop? | أين يقع المحلّ؟ | Où se trouve l’atelier ? |
+| `faq.0.1` | In Blat, near Best Buy Market, a few minutes from Byblos old town. Parking is available. | في بلاط، قرب Best Buy Market، على بعد دقائق من جبيل القديمة. يتوفّر موقف للسيارات. | À Blat, près de Best Buy Market, à quelques minutes du vieux Byblos. Parking disponible. |
+| `faq.1.0` | Do I need an appointment? | هل أحتاج إلى موعد؟ | Faut-il prendre rendez-vous ? |
+| `faq.1.1` | No. Walk in during opening hours. For a wedding outfit or a big order, message us first so we set time aside. | لا. تفضّلوا خلال ساعات العمل. لملابس العرس أو الطلبيات الكبيرة، راسلونا مسبقاً لنخصّص لكم الوقت. | Non. Passez aux heures d’ouverture. Pour une tenue de mariage ou une grosse commande, écrivez-nous avant pour qu’on réserve du temps. |
+| `faq.2.0` | How do I get a price? | كيف أعرف السعر؟ | Comment obtenir un prix ? |
+| `faq.2.1` | Send a photo on WhatsApp with what you need. You get the price before any work starts. | أرسلوا صورة على واتساب مع ما تحتاجونه. تعرفون السعر قبل أن نبدأ العمل. | Envoyez une photo sur WhatsApp avec ce qu’il vous faut. Vous avez le prix avant qu’on commence. |
+| `faq.3.0` | How long does it take? | كم يستغرق العمل؟ | Quels sont les délais ? |
+| `faq.3.1` | It depends on the job. We give you a date when you bring it in, or with the quote. | يعتمد على العمل. نعطيكم موعداً عندما تحضرون القطعة، أو مع السعر. | Cela dépend du travail. On vous donne une date au dépôt, ou avec le devis. |
+| `faq.4.0` | What can you embroider? | ماذا يمكنكم أن تطرّزوا؟ | Que pouvez-vous broder ? |
+| `faq.4.1` | Names, initials, text and logos, in Arabic too, on tees, polos, hoodies, caps, towels and uniforms. | أسماء وأحرف أولى ونصوص وشعارات، بالعربية أيضاً، على التيشيرت والبولو والهودي والقبّعات والمناشف والزيّ الموحّد. | Des noms, initiales, textes et logos, en arabe aussi, sur t-shirts, polos, sweats, casquettes, serviettes et uniformes. |
+| `faq.5.0` | Is there a minimum order for embroidery? | هل هناك حدّ أدنى لطلب التطريز؟ | Y a-t-il un minimum de commande pour la broderie ? |
+| `faq.5.1` | No. One piece is fine. | لا. قطعة واحدة تكفي. | Non. Une seule pièce suffit. |
+| `faq.6.0` | Do you make clothes from scratch? | هل تفصّلون ملابس جديدة؟ | Confectionnez-vous des vêtements ? |
+| `faq.6.1` | No, we work on clothes you already own. For embroidery and uniforms we supply ready-made items: polos, shirts, aprons, chef jackets, tees, hoodies, caps and towels. | لا، نعمل على الملابس التي عندكم. للتطريز والزيّ الموحّد نؤمّن قطعاً جاهزة: قمصان بولو وقمصان ومراييل وسترات طهاة وتيشيرتات وهوديات وقبّعات ومناشف. | Non, nous travaillons sur les vêtements que vous avez déjà. Pour la broderie et les uniformes, nous fournissons des articles prêts à porter : polos, chemises, tabliers, vestes de cuisine, t-shirts, sweats, casquettes et serviettes. |
+| `faq.7.0` | How do I pay? | ما طرق الدفع؟ | Quels moyens de paiement acceptez-vous ? |
+| `faq.7.1` | Cash only. | الدفع نقداً فقط. | En espèces uniquement. |
+| `slogan` | Tailoring · Embroidery · Uniforms | خياطة · تطريز · زيّ موحّد | Couture · Broderie · Uniformes |
+| `days.0` | Monday | الاثنين | Lundi |
+| `days.1` | Tuesday | الثلاثاء | Mardi |
+| `days.2` | Wednesday | الأربعاء | Mercredi |
+| `days.3` | Thursday | الخميس | Jeudi |
+| `days.4` | Friday | الجمعة | Vendredi |
+| `days.5` | Saturday | السبت | Samedi |
+| `days.6` | Sunday | الأحد | Dimanche |
+| `now.open` | Open now | مفتوح الآن | Ouvert |
+| `now.shut` | Closed now | مغلق الآن | Fermé |
+| `now.closed` | Closed | مغلق | Fermé |
+| `now.range` | {a} to {b} | {a} حتى {b} | {a} à {b} |
+| `now.until` | Closes at {t} | نغلق عند {t} | Ferme à {t} |
+| `now.soon.one` | Closes in {n} minute | نغلق بعد دقيقة | Ferme dans {n} minute |
+| `now.soon.other` | Closes in {n} minutes | نغلق بعد {n} دقيقة | Ferme dans {n} minutes |
+| `now.today` | Opens today at {t} | نفتح اليوم عند {t} | Ouvre aujourd’hui à {t} |
+| `now.tomorrow` | Opens tomorrow at {t} | نفتح غداً عند {t} | Ouvre demain à {t} |
+| `now.on` | Opens {d} at {t} | نفتح {d} عند {t} | Ouvre {d} à {t} |
+| `now.copied` | Address copied | تمّ نسخ العنوان | Adresse copiée |
+| `say.hello` | Hello Younes Tailor, I have a question. | مرحباً خياطة يونس، عندي سؤال. | Bonjour Younes Tailor, j’ai une question. |
+| `say.uniforms` | Hello, I need uniforms with our logo. We are about __ people. | مرحباً، نحتاج إلى زيّ موحّد مع شعارنا. عددنا تقريباً __. | Bonjour, nous avons besoin d’uniformes avec notre logo. Nous sommes environ __. |
+| `say.embroidery` | Hello, I would like something embroidered. Here is a photo: | مرحباً، أريد تطريز قطعة. هذه صورتها: | Bonjour, je voudrais faire broder une pièce. Voici une photo : |
+| `say.tailoring` | Hello, I have a piece to alter or repair. Here is a photo: | مرحباً، عندي قطعة للتعديل أو التصليح. هذه صورتها: | Bonjour, j’ai une pièce à retoucher ou à réparer. Voici une photo : |
+| `say.logo` | Hello, here is my logo. How much is it to embroider? | مرحباً، هذا شعاري. كم يكلّف تطريزه؟ | Bonjour, voici mon logo. Combien coûte la broderie ? |
+| `say.hem` | Hello, I have trousers to shorten by about {n} cm. Here is a photo: | مرحباً، عندي بنطال أريد تقصيره حوالي {n} سم. هذه صورته: | Bonjour, j’ai un pantalon à raccourcir d’environ {n} cm. Voici une photo : |
+| `say.job` | Hello, I have a piece for this: {j}. Here is a photo: | مرحباً، عندي قطعة تحتاج إلى: {j}. هذه صورتها: | Bonjour, j’ai une pièce pour ceci : {j}. Voici une photo : |
+| `say.name` | Hello, I'd like {p} with the name "{n}" embroidered. Cloth: {c}. Thread: {t}. How much is it? | مرحباً، أريد {p} مع تطريز الاسم «{n}». القماش: {c}. الخيط: {t}. كم السعر؟ | Bonjour, je voudrais {p} avec le nom « {n} » brodé. Tissu : {c}. Fil : {t}. Combien cela coûte-t-il ? |
+| `say.team` | Hello, we need uniforms with our logo. Pieces: {k}. How many: {n}. {by}Can you confirm the price and the date? I will send our logo here. | مرحباً، نحتاج إلى زيّ موحّد مع شعارنا. القطع: {k}. العدد: {n}. {by}هل يمكنكم تأكيد السعر والموعد؟ سأرسل شعارنا هنا. | Bonjour, nous avons besoin d’uniformes avec notre logo. Pièces : {k}. Nombre : {n}. Pou{by}vez-vous confirmer le prix et le délai ? J’envoie notre logo ici. |
+| `say.by` | Needed by: {d}.  | التاريخ المطلوب: {d}.  | r le : {d}. Pou |
+| `now.soon.two` |  | نغلق بعد دقيقتين |  |
+| `now.soon.few` |  | نغلق بعد {n} دقائق |  |

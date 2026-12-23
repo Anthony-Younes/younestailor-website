@@ -1,4 +1,4 @@
-// Shared interface strings and facts for each language.
+// Facts, and the words shared by the pages other than Home.
 // Facts come from CLAUDE.md. Do not add new ones here without an approved decision.
 
 export const FACTS = {
@@ -17,6 +17,9 @@ export const FACTS = {
   gbp: 'https://share.google/dWoveO4JQwfjGxZGy',
   directions: 'https://www.google.com/maps/dir/?api=1&destination=34.106411,35.664007',
   mapEmbed: 'https://www.google.com/maps?q=34.106411,35.664007&z=15&output=embed',
+  mapPlace: 'https://www.google.com/maps/search/?api=1&query=34.106411,35.664007',
+  // Extra closed days as '2026-12-25'. Only dates the owner has confirmed: they change the live hours and the data for Google.
+  closed: [],
   geo: { lat: 34.106411, lng: 35.664007 },
   site: 'https://younestailor.com',
 };
