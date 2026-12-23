@@ -1,4 +1,4 @@
-The letters on this site. Files marked "ar", Aref Ruqaa and Amiri were cut down to the letters used in Lebanon; nothing else was changed.
+The letters on this site. Files marked "ar" or "b" were cut down to the letters used in Lebanon; nothing else was changed.
 
 Besley: Copyright 2020 The Besley Project Authors (https://github.com/indestructible-type/Besley)
 Hanken Grotesk: Copyright 2021 The Hanken Grotesk Project Authors (https://github.com/marcologous/hanken-grotesk)

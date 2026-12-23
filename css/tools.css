@@ -1,33 +1,61 @@
 /* The tools: the shop window and the order for a team. On Home and on the service pages. */
+/* The letterings of the shop window: each one is a pair, Latin and Arabic, so that "Maya مايا" and "يونس 2027" are sewn in one hand.
+   A browser fetches only the files whose letters are used. */
 @font-face {
-  font-family: "Oleo Script";
+  font-family: "Sew 0";
+  src: url(/assets/fonts/besley-latin-var.woff2) format("woff2");
+  font-weight: 700;
+  font-display: swap;
+  unicode-range: U+0000-05FF, U+0700-200B, U+2010-FFFF;
+}
+@font-face {
+  font-family: "Sew 0";
+  src: url(/assets/fonts/lalezar-ar-400.woff2) format("woff2");
+  font-weight: 700;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+200C-200F;
+}
+@font-face {
+  font-family: "Sew 1";
   src: url(/assets/fonts/oleo-script-700.woff2) format("woff2");
   font-weight: 700;
   font-display: swap;
+  unicode-range: U+0000-05FF, U+0700-200B, U+2010-FFFF;
 }
 @font-face {
-  font-family: Graduate;
-  src: url(/assets/fonts/graduate-400.woff2) format("woff2");
-  font-weight: 400;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Aref Ruqaa";
-  src: url(/assets/fonts/aref-ruqaa-700.woff2) format("woff2");
+  font-family: "Sew 1";
+  src: url(/assets/fonts/aref-ruqaa-b-700.woff2) format("woff2");
   font-weight: 700;
   font-display: swap;
+  unicode-range: U+0600-06FF, U+200C-200F;
 }
 @font-face {
-  font-family: "Reem Kufi";
+  font-family: "Sew 2";
+  src: url(/assets/fonts/graduate-400.woff2) format("woff2");
+  font-weight: 700;
+  font-display: swap;
+  unicode-range: U+0000-05FF, U+0700-200B, U+2010-FFFF;
+}
+@font-face {
+  font-family: "Sew 2";
   src: url(/assets/fonts/reem-kufi-700.woff2) format("woff2");
   font-weight: 700;
   font-display: swap;
+  unicode-range: U+0600-06FF, U+200C-200F;
 }
 @font-face {
-  font-family: Amiri;
-  src: url(/assets/fonts/amiri-700.woff2) format("woff2");
-  font-weight: 700;
+  font-family: "Sew 3";
+  src: url(/assets/fonts/hanken-latin-var.woff2) format("woff2");
+  font-weight: 800;
   font-display: swap;
+  unicode-range: U+0000-05FF, U+0700-200B, U+2010-FFFF;
+}
+@font-face {
+  font-family: "Sew 3";
+  src: url(/assets/fonts/amiri-b-700.woff2) format("woff2");
+  font-weight: 800;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+200C-200F;
 }
 
 /* uniforms for a team */
@@ -421,26 +449,25 @@
   font: 600 15px/1.2 var(--body);
 }
 .live .looks [data-ar="0"][data-v="1"] b {
-  font-family: "Oleo Script";
+  font-family: "Sew 1";
 }
 .live .looks [data-ar="0"][data-v="2"] b {
-  font-family: Graduate;
-  font-weight: 400;
+  font-family: "Sew 2";
 }
 .live .looks [data-ar="0"][data-v="3"] b {
-  font: 800 26px/1.3 var(--body);
+  font: 800 26px/1.3 "Sew 3";
 }
 .live .looks [data-ar="1"][data-v="0"] b {
-  font: 400 27px/1.25 Lalezar;
+  font: 700 27px/1.25 "Sew 0";
 }
 .live .looks [data-ar="1"][data-v="1"] b {
-  font: 700 25px/1.1 "Aref Ruqaa";
+  font: 700 25px/1.1 "Sew 1";
 }
 .live .looks [data-ar="1"][data-v="2"] b {
-  font: 700 24px/1.4 "Reem Kufi";
+  font: 700 24px/1.4 "Sew 2";
 }
 .live .looks [data-ar="1"][data-v="3"] b {
-  font: 700 23px/1.3 Amiri;
+  font: 800 23px/1.3 "Sew 3";
 }
 .try [data-for="picture"] {
   display: flex;

@@ -64,9 +64,11 @@ export function satin(A, w, h, { pitch, max, keep = 0.9, pull = 0.4 }) {
   for (const [n, l] of at) {
     if (l.length !== 3) continue; const leaf = l.filter((b) => b.from !== b.to && deg(b.from === n ? b.to : b.from) === 1), main = l.filter((b) => !leaf.includes(b)); if (leaf.length !== 2 || main.length !== 1) continue;
     const m = main[0], e = (m.to === n ? m : flip(m)).c.at(-1), r = dist(e[0], e[1]) / 2; if (leaf.some((b) => b.c.length > r * 2.6 + 6)) continue;
-    const tip = (b) => { const q = (b.from === n ? b : flip(b)).c.at(-1); return ringOf[q[0]] === ringOf[q[1]] ? q[0] + half(q[0], q[1]) : q[0]; }; const s0 = ringOf[e[0]]; const t = leaf.map((b) => wrap(tip(b), s0)); // two corners of the end
-    const go = (a) => t.map((q) => gap(a, q)); const [a0, a1] = go(e[0]), [b0, b1] = go(e[1]); ends.set(n + ':' + key(m, n), a0 + b1 <= a1 + b0 ? [t[0], t[1]] : [t[1], t[0]]); leaf.forEach((b) => gone.add(b));
+    const t = leaf.map((b) => { const q = (b.from === n ? b : flip(b)).c.at(-1); return pinch(q[0], q[1]) ? q : [wrap(q[0] + half(q[0], q[1]), ringOf[q[0]])]; }); // the two corners of the end
+    const best = (a, T) => T.reduce((c, q) => (gap(a, q) < gap(a, c) ? q : c)), way = [[t[0], t[1]], [t[1], t[0]]].map(([x, y]) => [best(e[0], x), best(e[1], y)]), far = way.map(([x, y]) => gap(e[0], x) + gap(e[1], y)), k = far[0] <= far[1] ? 0 : 1;
+    if (far[k] > r * 12 + 60) continue; ends.set(n + ':' + key(m, n), way[k]); leaf.forEach((b) => gone.add(b));
   }
+  function pinch(a, b) { return ringOf[a] !== ringOf[b] || gap(a, b) > dist(a, b) * 3 + 10; } // two letters touch here: near each other, but far apart along the outline
   function key(b, n) { return b.from === n ? 'f' + b.to : 't' + b.from; }
   function wrap(k, r) { const s = start[r], L = size[r]; return s + (((k - s) % L) + L) % L; }
   function half(a, b) { const L = size[ringOf[a]]; let d = b - a; if (d > L / 2) d -= L; if (d < -L / 2) d += L; return Math.round(d / 2); }
@@ -80,7 +82,15 @@ export function satin(A, w, h, { pitch, max, keep = 0.9, pull = 0.4 }) {
   const lay = (R) => { let acc = pitch / 2; for (let i = 1; i < R.length; i++) { const [a0, b0] = R[i - 1], [a1, b1] = R[i], da = Math.hypot(a1[0] - a0[0], a1[1] - a0[1]), db = Math.hypot(b1[0] - b0[0], b1[1] - b0[1]), d = Math.max((da + db) / 2, Math.max(da, db) * 0.72); if (d < 1e-6) continue; let s = pitch - acc; while (s <= d) { const t = s / d; stitch([a0[0] + (a1[0] - a0[0]) * t, a0[1] + (a1[1] - a0[1]) * t], [b0[0] + (b1[0] - b0[0]) * t, b0[1] + (b1[1] - b0[1]) * t]); s += pitch; } acc = d - (s - pitch); } };
   const smooth = (R, k) => { for (let q = 0; q < k; q++) R = R.map((r, i) => { if (!i || i === R.length - 1) return r; const a = R[i - 1], b = R[i + 1]; return [0, 1].map((s) => [(a[s][0] + 2 * r[s][0] + b[s][0]) / 4, (a[s][1] + 2 * r[s][1] + b[s][1]) / 4]); }); return R; };
   // the end of a stroke: both edges run on to the corner, or to the tip
-  const close = (e, c) => { const R = [], r0 = ringOf[e[0]]; if (ringOf[e[0]] !== ringOf[e[1]]) return R; const L = size[r0], sh = (a, b) => { let d = b - a; if (d > L / 2) d -= L; if (d < -L / 2) d += L; return d; }; const full = sh(e[0], e[1]); if (Math.abs(full) < 3) return R; const da = c ? sh(e[0], c[0]) : full / 2, db = c ? sh(e[1], c[1]) : -full / 2; const n = Math.max(2, Math.ceil(Math.max(Math.abs(da), Math.abs(db)))); for (let i = 1; i <= n; i++) R.push([point(e[0] + da * i / n, r0), point(e[1] + db * i / n, r0)]); return R; };
+  const along = (a, b) => { const L = size[ringOf[a]]; let d = b - a; if (d > L / 2) d -= L; if (d < -L / 2) d += L; return d; };
+  const close = (e, c) => { const R = [], r0 = ringOf[e[0]], sh = along; if (ringOf[e[0]] !== ringOf[e[1]] || (!c && pinch(e[0], e[1]))) return R; const full = sh(e[0], e[1]); if (Math.abs(full) < 3) return R; const da = c ? sh(e[0], c[0]) : full / 2, db = c ? sh(e[1], c[1]) : -full / 2; const n = Math.max(2, Math.ceil(Math.max(Math.abs(da), Math.abs(db)))); for (let i = 1; i <= n; i++) R.push([point(e[0] + da * i / n, r0), point(e[1] + db * i / n, r0)]); return R; };
+  // what bulges out beyond the two corners of an end: rows along that edge
+  const cap = (e, c, back) => {
+    const a = P[c[0]], b = P[c[1]], L = Math.hypot(b[0] - a[0], b[1] - a[1]), d = along(c[0], c[1]), m = [(P[e[0]][0] + P[e[1]][0]) / 2, (P[e[0]][1] + P[e[1]][1]) / 2]; if (ringOf[c[0]] !== ringOf[c[1]] || L < pitch || Math.abs(d) > L * 4 + 20) return;
+    const ux = (b[0] - a[0]) / L, uy = (b[1] - a[1]) / L, to = ([x, y]) => [(x - a[0]) * ux + (y - a[1]) * uy, (y - a[1]) * ux - (x - a[0]) * uy], s = to(m)[1] > 0 ? -1 : 1, U = []; for (let i = 0; i <= Math.abs(d); i++) { const u = to(point(c[0] + i * Math.sign(d), ringOf[c[0]])); U.push([u[0], u[1] * s]); }
+    const H = Math.max(...U.map((u) => u[1])), V = []; for (let v = pitch * 0.55; v < H; v += pitch) V.push(v); if (back) V.reverse();
+    for (const v of V) { const X = []; for (let i = 0; i + 1 < U.length; i++) { const p = U[i], q = U[i + 1]; if ((p[1] > v) !== (q[1] > v)) X.push(p[0] + (q[0] - p[0]) * (v - p[1]) / (q[1] - p[1])); } X.sort((p, q) => p - q); for (let i = 0; i + 1 < X.length; i += 2) { const f = (x) => [a[0] + x * ux - v * s * uy, a[1] + x * uy + v * s * ux]; stitch(f(X[i]), f(X[i + 1])); } }
+  };
   const group = new Map(), find = (n) => { while (group.get(n) !== n) n = group.get(n); return n; }; for (const n of node.keys()) group.set(n, n); for (const b of B) group.set(find(b.from), find(b.to));
   const parts = new Map(); for (const b of B) { const g = find(b.from); if (!parts.has(g)) parts.set(g, []); parts.get(g).push(b); }
   const inside2 = ([x, y], Q) => { let k = false; for (let i = 0, j = Q.length - 1; i < Q.length; j = i++) if ((Q[i][1] > y) !== (Q[j][1] > y) && x < (Q[j][0] - Q[i][0]) * (y - Q[i][1]) / (Q[j][1] - Q[i][1]) + Q[i][0]) k = !k; return k; };
@@ -100,13 +110,23 @@ export function satin(A, w, h, { pitch, max, keep = 0.9, pull = 0.4 }) {
     if (used.has(b0)) return; used.add(b0); let b = b0; if (!b.loop) { const f = b.c[0], t = b.c.at(-1); if ((P[f[0]][0] + P[f[1]][0]) > (P[t[0]][0] + P[t[1]][0])) b = flip(b); }
     let R = smooth(rungs(b), 3); if (b.loop) { lay(R); return; }
     const ending = (x, n) => { const c = ends.get(n + ':' + key(b0, n)), e = x.c.at(-1); if (c) return close(e, c); if (deg(n) === 1) return close(e); return []; };
-    const tail = ending(b, b.to), head = ending(flip(b), b.from).map(([p, q]) => [q, p]).reverse(); R = [...head, ...R, ...tail]; lay(R);
+    const tail = ending(b, b.to), head = ending(flip(b), b.from).map(([p, q]) => [q, p]).reverse(), c0 = ends.get(b.from + ':' + key(b0, b.from)), c1 = ends.get(b.to + ':' + key(b0, b.to)); R = [...head, ...R, ...tail];
+    if (c0) cap(flip(b).c.at(-1), c0, true); lay(R); if (c1) cap(b.c.at(-1), c1, false);
   });
   for (const [n, l0] of at) { const l = l0.filter((b) => !gone.has(b)); if (l.length !== 4) continue; const q = xy(n), k = [...new Set(l.flatMap((b) => { const c = (b.from === n ? b : flip(b)).c[0]; return c; }))].map((i) => P[i]).sort((a, b) => Math.atan2(a[1] - q[1], a[0] - q[0]) - Math.atan2(b[1] - q[1], b[0] - q[0])); const u = []; for (const a of k) if (!u.some((b) => Math.hypot(a[0] - b[0], a[1] - b[1]) < 4)) u.push(a); if (u.length === 4) group1(() => lay([[u[0], u[1]], [u[3], u[2]]])); }
   for (const [n, [e1, e2]] of joinAt) { // the triangle in the middle of a crossing
     const a = e1.c[0], b = e2.c[0]; let s = null; for (const i of [0, 1]) for (const j of [0, 1]) { const d = dist(a[i], b[j]); if (!s || d < s.d) s = { d, i, j }; } const p = P[a[s.i]], q = P[a[1 - s.i]], r = P[b[1 - s.j]]; group1(() => lay([[p, q], [P[b[s.j]], r]]));
   }
-  dots.forEach((d) => group1(d[1])); groups.sort((a, b) => a[0] - b[0]); const O = new Float32Array(out.length); let n = 0; for (const [, a, b] of groups) for (let i = a; i < b; i++) O[n++] = out[i];
+  dots.forEach((d) => group1(d[1]));
+  // last look: a spot inside the shape that stayed bare gets its own short rows, across its narrow side
+  const full = new Uint8Array(w * h), rad = Math.max(1, pitch * 0.62); for (let i = 0; i < out.length; i += 4) { const [ax, ay, bx, by] = out.slice(i, i + 4), n = Math.ceil(Math.hypot(bx - ax, by - ay)) || 1; for (let k = 0; k <= n; k++) { const x = ax + (bx - ax) * k / n, y = ay + (by - ay) * k / n; for (let Y = Math.max(0, Math.ceil(y - rad)); Y <= y + rad && Y < h; Y++) for (let X = Math.max(0, Math.ceil(x - rad)); X <= x + rad && X < w; X++) if ((X - x) ** 2 + (Y - y) ** 2 <= rad * rad) full[Y * w + X] = 1; } }
+  for (let i = 0; i < w * h; i++) {
+    if (!inside[i] || full[i] || D[i] < 1.4) continue; const q = [i]; full[i] = 1; for (let k = 0; k < q.length; k++) for (const j of [q[k] - 1, q[k] + 1, q[k] - w, q[k] + w]) if (j >= 0 && j < w * h && inside[j] && !full[j]) { full[j] = 1; q.push(j); }
+    if (q.length < pitch * pitch * 2.2) continue; let mx = 0, my = 0, xx = 0, yy = 0, xy2 = 0; for (const j of q) { mx += j % w; my += Math.floor(j / w); } mx /= q.length; my /= q.length; for (const j of q) { const x = j % w - mx, y = Math.floor(j / w) - my; xx += x * x; yy += y * y; xy2 += x * y; }
+    const an = Math.atan2(2 * xy2, xx - yy) / 2, c = Math.cos(an), t = Math.sin(an), row2 = new Map(); for (const j of q) { const x = j % w - mx, y = Math.floor(j / w) - my, v = Math.round((x * c + y * t) / pitch), u = y * c - x * t, r = row2.get(v) ?? [u, u]; row2.set(v, [Math.min(r[0], u), Math.max(r[1], u)]); }
+    group1(() => { for (const [v, [a, b]] of [...row2].sort((m, n) => m[0] - n[0])) stitch([mx + v * pitch * c - (a - 0.8) * t, my + v * pitch * t + (a - 0.8) * c], [mx + v * pitch * c - (b + 0.8) * t, my + v * pitch * t + (b + 0.8) * c]); });
+  }
+  groups.sort((a, b) => a[0] - b[0]); const O = new Float32Array(out.length); let n = 0; for (const [, a, b] of groups) for (let i = a; i < b; i++) O[n++] = out[i];
   return O;
 }
 

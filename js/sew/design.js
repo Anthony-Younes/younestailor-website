@@ -2,8 +2,8 @@
 import { away } from './away.js';
 
 export const isAr = (s) => /[\u0600-\u06ff]/.test(s);
-/** Lettering: Latin first, Arabic second. [font, weight, letter spacing] */
-export const LOOKS = [[['Besley', 700], ['Oleo Script', 700], ['Graduate', 400, 0.02], ['Hanken Grotesk', 800]], [['Lalezar', 400], ['Aref Ruqaa', 700], ['Reem Kufi', 700], ['Amiri', 700]]];
+/** Lettering: a Latin and an Arabic font under one name (css/tools.css). [font, weight, letter spacing of Latin] */
+export const LOOKS = [['Sew 0', 700], ['Sew 1', 700], ['Sew 2', 700, 0.02], ['Sew 3', 800]];
 const lin = (h) => [1, 3, 5].map((i) => { const c = parseInt(h.slice(i, i + 2), 16) / 255; return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; });
 const paper = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c.getContext('2d', { willReadFrequently: true }); };
 const breathe = () => new Promise((r) => setTimeout(r));
@@ -17,8 +17,8 @@ function pack(list, w, h) { // list: [stitches in cm, rgb, kind]
 }
 
 export async function word(text, { look = 0, W, H, color }) {
-  const ar = isAr(text), [name, weight, sp = 0] = LOOKS[+ar][look] ?? LOOKS[+ar][0], font = (s) => `${weight} ${s}px "${name}"`;
-  await document.fonts.load(font(40), ar ? 'نور' : 'Aé'); const m = paper(8, 8), R = 200; m.font = font(R); if (sp && !ar) m.letterSpacing = `${sp * R}px`; m.direction = ar ? 'rtl' : 'ltr'; m.textAlign = 'center';
+  const ar = isAr(text), [name, weight, sp = 0] = LOOKS[look] ?? LOOKS[0], font = (s) => `${weight} ${s}px "${name}"`;
+  await document.fonts.load(font(40), text); const m = paper(8, 8), R = 200; m.font = font(R); if (sp && !ar) m.letterSpacing = `${sp * R}px`; m.direction = ar ? 'rtl' : 'ltr'; m.textAlign = 'center';
   const b = m.measureText(text), tw = b.actualBoundingBoxLeft + b.actualBoundingBoxRight, th = b.actualBoundingBoxAscent + b.actualBoundingBoxDescent; if (!(tw > 1)) return null;
   const k = Math.min(W / tw, H / th), w = tw * k, h = th * k, pitch = thread(w), q = Math.min(Math.max(1.75 / pitch, 26), 760 / w), cw = Math.ceil(w * q) + 14, ch = Math.ceil(h * q) + 14, x = paper(cw, ch), px = R * k * q;
   x.font = font(px); if (sp && !ar) x.letterSpacing = `${sp * px}px`; x.direction = m.direction; x.textAlign = 'center'; const e = x.measureText(text); x.fillText(text, cw / 2 + (e.actualBoundingBoxLeft - e.actualBoundingBoxRight) / 2, ch / 2 + (e.actualBoundingBoxAscent - e.actualBoundingBoxDescent) / 2);
