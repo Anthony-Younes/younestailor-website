@@ -33,6 +33,7 @@ body {
 /* and nothing inside may either: Safari on an iPhone shrinks the whole page to show what sticks out */
 main,
 footer {
+  position: relative;
   overflow-x: clip;
 }
 h1,
@@ -827,7 +828,9 @@ h4 {
 .form fieldset.field > :is(textarea, .hint, label:not(.check)) {
   flex: 1 0 100%;
 }
-.form legend {
+.form legend:not(.vh) {
+  float: inline-start;
+  width: 100%;
   margin-bottom: 6px;
 }
 .hint {

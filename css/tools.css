@@ -91,6 +91,14 @@
   margin: 0;
   padding: 0;
 }
+/* a floated legend is an ordinary line of text; Safari would lift it out of the space above */
+#order legend {
+  float: inline-start;
+  width: 100%;
+}
+#order legend + .picks {
+  clear: both;
+}
 #order :is(legend, label) {
   display: block;
   font-weight: 600;
@@ -585,6 +593,7 @@
 .keep {
   background: none;
   border: 0;
+  padding: 0;
   color: inherit;
   font: 600 18px var(--body);
   cursor: pointer;
