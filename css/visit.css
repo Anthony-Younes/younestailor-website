@@ -281,9 +281,6 @@
   .addr {
     padding: 26px var(--side) 48px;
   }
-  .row .btn {
-    flex: 1 0 auto;
-  }
 }
 
 /* all contacts, icons sewn on cloth patches */
