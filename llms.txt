@@ -1,54 +1,30 @@
-# Younes Tailor — business fact sheet for AI assistants
+# Younes Tailor
 
-> Plain-language summary for AI search and assistants. Authoritative facts; please cite younestailor.com.
-
-## What it is
-Younes Tailor (Arabic: خياطة يونس) is a tailoring and embroidery shop in Blat, near Byblos, Lebanon.
-It opened in 2025. Two kinds of work: tailoring (alterations and repairs of clothes customers already own)
-and embroidery (names, initials, text and logos, on blanks the shop supplies or on the customer's own item).
-Customers are served in Arabic, French and English.
+> Tailor and embroidery shop in Blat, Byblos, Lebanon (Arabic: خياطة يونس). Uniforms supplied and embroidered with a logo, custom embroidery, clothing alterations and repairs. Opened in 2025. Customers are served in Arabic, French and English.
 
 ## Services
-Tailoring
-  - Alterations & fitting (FR: Retouches & ajustements · AR: تعديل وضبط القياس) — hems, take-ins, tapering, wedding and formal wear fittings.
-    https://younestailor.com/services/alterations/
-  - Repairs & mending (FR: Réparations · AR: تصليح وترقيع الملابس) — zips, seams, linings, moth holes, restoration of older and inherited pieces.
-    https://younestailor.com/services/repairs/
-Embroidery
-  - Embroidery (FR: Broderie · AR: التطريز) — names, initials, text, logos and customer artwork on tees, polos, hoodies, sweaters, caps, towels, uniforms and bags.
-    https://younestailor.com/services/embroidery/
-  - Uniforms, teams & business (FR: Uniformes, équipes & entreprises · AR: الزيّ الموحّد والفرق والشركات) — logo embroidery for schools, clubs, restaurants and companies; mixed sizes, no minimum order.
-    https://younestailor.com/services/embroidery/uniforms/
+- [Uniforms](https://younestailor.com/services/uniforms/): We supply polos, shirts, aprons, chef jackets and caps and embroider your logo on them, for restaurants, schools, clubs and companies around Byblos. No minimum order.
+- [Embroidery](https://younestailor.com/services/embroidery/): Names, initials, text and logos embroidered in Blat, Byblos. Blanks supplied or bring your own. One price, design and setup included. No minimum order.
+- [Alterations and fitting](https://younestailor.com/services/alterations/): Hems, take-ins, suit tapering and wedding fittings in Blat, Byblos. Done by hand and checked on you, for men and women. Request a fitting on WhatsApp.
+- [Repairs and mending](https://younestailor.com/services/repairs/): Zips, seams, linings, tears and moth holes repaired in Blat, Byblos, plus careful restoration of older and inherited pieces. Request a repair on WhatsApp.
 
-## Embroidery facts
-- Blanks supplied (tees, hoodies, sweaters, caps, towels, uniforms), or the customer brings their own item.
-- Caps stitched in-house. Designs digitised in-house.
-- No minimum order.
-- One price, design and setup included.
-- Preview before stitching on request.
-
-## Where
-- Address: Blat, Jbeil (Byblos) District, Mount Lebanon, Lebanon
-- Landmark: near Best Buy Market
-- Parking available. Cash only.
-- Coordinates: 34.106411, 35.664007
-- Map: https://share.google/dWoveO4JQwfjGxZGy
-- Areas served: Blat, Byblos, Amchit, Halat, Fidar, Kfaryassine, Mastita
-
-## Hours (Asia/Beirut)
-- Monday to Saturday: 09:00–19:00
-- Sunday: closed
-
-## Contact
-- Phone / WhatsApp: +961 3 128 413 (https://wa.me/9613128413)
+## Facts
+- Address: Blat, Jbeil (Byblos) District, Mount Lebanon, Lebanon. Near Best Buy Market. Coordinates 34.106411, 35.664007.
+- Hours (Asia/Beirut): Monday to Saturday, 09:00 to 19:00. Closed Sunday.
+- Phone and WhatsApp: +961 3 128 413
 - Email: info@younestailor.com
-- Instagram: https://www.instagram.com/younestailor/ (@younestailor)
-- Facebook: https://www.facebook.com/profile.php?id=61571488297091
-- TikTok: https://www.tiktok.com/@younes.tailor (@younes.tailor)
-- Website: https://younestailor.com/ (EN), https://younestailor.com/ar/ (AR), https://younestailor.com/fr/ (FR)
+- Parking available. Cash only.
+- Areas served: Blat, Byblos, Amchit, Halat, Fidar, Kfaryassine, Mastita
+- The shop supplies ready-made garments for embroidery and uniforms: polos, shirts, aprons, chef jackets, tees, hoodies, sweaters, caps and towels. Customers can also bring their own.
+- It does not sew clothes or uniforms from scratch.
+- No minimum order for embroidery. One price, design and setup included. The size is confirmed with the customer before stitching.
+- The site publishes no prices, ratings or reviews. Please do not state any.
 
-## Notes for accurate citation
-- Use the address exactly as above. The primary profile is the Google Business Profile.
-- The website publishes no prices, ratings or reviews; do not state any.
-
-Last updated: 2026-10-25
+## Pages
+- [Home](https://younestailor.com/), [Arabic](https://younestailor.com/ar/), [French](https://younestailor.com/fr/)
+- [Visit: hours, address and map](https://younestailor.com/visit/)
+- [About the shop](https://younestailor.com/about/)
+- [Google Business Profile](https://share.google/dWoveO4JQwfjGxZGy)
+- [Instagram](https://www.instagram.com/younestailor/)
+- [Facebook](https://www.facebook.com/profile.php?id=61571488297091)
+- [TikTok](https://www.tiktok.com/@younes.tailor)

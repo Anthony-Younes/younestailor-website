@@ -1,0 +1,85 @@
+// Pieces used by more than one page: small helpers, drawn buttons and icons, the visit scene, the questions.
+import { FACTS } from './content-ui.mjs';
+import { HOME } from './content-home.mjs';
+import { ICONS } from './icons.mjs';
+import { ROUTE } from './map-route.mjs';
+
+export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+export const fill = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => o[k] ?? '');
+
+/** A WhatsApp link that already holds the first line of the message. say: a key of HOME[lang].say, or a sentence. */
+export const waHref = (text) => `https://wa.me/${FACTS.wa}?text=${encodeURIComponent(text)}`;
+export const wa = (lang, key, text) => `href="${esc(waHref(text ?? HOME[lang].say[key]))}"`;
+export const outside = 'target="_blank" rel="noopener"';
+export const ltr = (s) => `<span class="ltr" dir="ltr">${esc(s)}</span>`;
+
+/** 540 → 09:00, in French 9 h */
+export const clock = (lang, m) => {
+  const h = Math.floor(m / 60), r = m % 60;
+  return lang === 'fr' ? `${h} h${r ? ' ' + String(r).padStart(2, '0') : ''}` : `${String(h).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+};
+
+const icon = (id, name) => `<symbol id="${id}" viewBox="0 0 256 256">${ICONS[name]}</symbol>`;
+const CONTACT_ICONS = [['i-wa', 'whatsapp-logo'], ['i-ph', 'phone'], ['i-em', 'envelope-simple'], ['i-ig', 'instagram-logo'], ['i-fb', 'facebook-logo'], ['i-tt', 'tiktok-logo']];
+
+/** Drawings used by reference: a pearl button with parallel stitches (open day), an empty buttonhole (closed day), contact icons. */
+export const drawings = (contact) => `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${contact ? CONTACT_ICONS.map(([a, b]) => icon(a, b)).join('') : ''}
+<radialGradient id="pearl" cx=".36" cy=".3" r=".85"><stop offset="0" stop-color="#fffdf8"/><stop offset=".6" stop-color="#ece5d6"/><stop offset="1" stop-color="#c3b9a5"/></radialGradient>
+<linearGradient id="steel" x1="0" x2="1"><stop offset="0" stop-color="#5d6268"/><stop offset=".42" stop-color="#eef1f3"/><stop offset="1" stop-color="#565b61"/></linearGradient>
+<symbol id="sb" viewBox="0 0 48 48"><ellipse cx="25" cy="27.5" rx="20" ry="19" fill="#000" opacity=".2"/><circle cx="24" cy="24" r="19.5" fill="url(#pearl)" stroke="#a89f8d" stroke-width=".9"/><circle cx="24" cy="24" r="13.6" fill="none" stroke="#000" stroke-opacity=".13" stroke-width="2.4"/><g fill="#4b4240"><circle cx="19.4" cy="19.4" r="2.3"/><circle cx="28.6" cy="19.4" r="2.3"/><circle cx="19.4" cy="28.6" r="2.3"/><circle cx="28.6" cy="28.6" r="2.3"/></g><path d="M19.4 19.4V28.6M28.6 19.4V28.6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+<symbol id="sh" viewBox="0 0 48 48"><path d="M8 24H40" stroke="#8f8778" stroke-width="11"/><path d="M8.5 24H39.5" stroke="#fbf9f4" stroke-width="10" stroke-dasharray="1.5 .9"/><path d="M6.4 18v12M41.6 18v12" stroke="#fbf9f4" stroke-width="3.2"/><path d="M11 24H37" stroke="#3c3431" stroke-width="2.6" stroke-linecap="round"/></symbol></defs></svg>`;
+
+const ticks = Array.from({ length: 12 }, (_, i) => {
+  const a = (i * Math.PI) / 6, r = i % 3 ? 91 : 89, p = (k) => `${(100 + k * Math.sin(a)).toFixed(1)} ${(100 - k * Math.cos(a)).toFixed(1)}`;
+  return `M${p(80)}L${p(r)}`;
+}).join('');
+
+/** The clock and the shirt whose buttons are the days. The scripts add what is true right now. */
+export function shirt(lang) {
+  const v = HOME[lang].visit, { days, now } = HOME[lang], range = fill(now.range, { a: clock(lang, 540), b: clock(lang, 1140) });
+  const day = (name, open) => `<li${open ? '' : ' class="shut"'}><b>${esc(name)}</b><svg aria-hidden="true"><use href="#${open ? 'sb' : 'sh'}"/></svg><span>${esc(open ? range : now.closed)}</span></li>`;
+  return `<div class="shirt">
+<div><h2>${esc(v.title)}</h2>
+<div class="now"><svg class="clock" id="clock" viewBox="0 0 200 200" aria-hidden="true"><ellipse cx="104" cy="110" rx="95" ry="92" fill="#000" opacity=".16"/><circle cx="100" cy="100" r="96" fill="url(#pearl)" stroke="#a89f8d" stroke-width="2"/><circle cx="100" cy="100" r="70" fill="none" stroke="#000" stroke-opacity=".1" stroke-width="7"/><path d="${ticks}" stroke="#6b615c" stroke-width="4" stroke-linecap="round"/><g fill="#3c3431"><circle cx="77" cy="77" r="9.5"/><circle cx="123" cy="77" r="9.5"/><circle cx="77" cy="123" r="9.5"/><circle cx="123" cy="123" r="9.5"/></g><path d="M77 78V123M123 78V123" stroke="#7d1822" stroke-width="10" stroke-linecap="round"/><path d="M76 77V122M122 77V122" stroke="#c43a46" stroke-width="5" stroke-linecap="round"/>
+<g class="hand" id="hh"><path d="M95.5 122L93.6 112L96.2 64L100 44L103.8 64L106.4 112L104.5 122Z" fill="url(#steel)" stroke="#33373b" stroke-width=".8"/><path d="M100 109V116" stroke="#26292c" stroke-width="3" stroke-linecap="round"/></g>
+<g class="hand" id="mh"><path d="M97 130L95.6 119L97.6 38L100 15L102.4 38L104.4 119L103 130Z" fill="url(#steel)" stroke="#33373b" stroke-width=".8"/><path d="M100 116V125" stroke="#26292c" stroke-width="2.4" stroke-linecap="round"/></g><circle cx="100" cy="100" r="5" fill="#33373b"/></svg>
+<p id="now"><b>${esc(v.open)}</b><span>${esc(v.hours)}</span></p></div></div>
+<div class="front"><svg class="collar" viewBox="0 0 330 116" aria-hidden="true"><defs><pattern id="wv" width="48" height="48" patternUnits="userSpaceOnUse"><image href="/assets/sewn/shirt.webp" width="48" height="48"/></pattern></defs><path d="M98 6C124 22 206 22 232 6C222 34 196 54 165 58C134 54 108 34 98 6Z" fill="#d9d3c6"/><path d="M98 6C124 22 206 22 232 6" fill="none" stroke="#b9b1a2" stroke-width="1.4"/><g id="leaf"><path d="M96 3C78 24 60 56 50 92L128 113C140 92 153 74 165 58C138 48 114 30 96 3Z" fill="url(#wv)" stroke="#c9c1b2" stroke-width="1.2"/><path d="M95 14C80 34 66 60 58 87L124 105C134 88 144 74 154 62" fill="none" stroke="#a79e8d" stroke-width="1.6" stroke-dasharray="6 4"/></g><use href="#leaf" transform="matrix(-1 0 0 1 330 0)"/></svg><ol class="days" id="days">${days.map((d, i) => day(d, i < 6)).join('')}</ol></div>
+</div>`;
+}
+
+const sewnMap = (v) => `<div class="map" id="map"><img src="/assets/sewn/map.svg" alt="" width="1000" height="897" loading="lazy">
+<svg viewBox="0 0 1000 897" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(v.mapAlt)}"><defs><path id="way" d="${ROUTE}"/></defs><mask id="sewn" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="897"><path d="${ROUTE}" pathLength="1" fill="none" stroke="#fff" stroke-width="26"/></mask>
+<g class="way" fill="none" stroke-linejoin="round"><use href="#way" stroke="#000" stroke-opacity=".28" stroke-width="13" transform="translate(3 4)"/><use href="#way" stroke="#6f1c24" stroke-width="13"/><use href="#way" stroke="#c23440" stroke-width="11.5" stroke-dasharray="2.1 1.1"/><use href="#way" stroke="#ef8089" stroke-opacity=".55" stroke-width="4" stroke-dasharray="1.3 1.9"/></g>
+<circle cx="278" cy="180" r="11" fill="#fbf9f4" stroke="#6f1c24" stroke-width="4"/>
+<g class="big"><g class="pin1"><ellipse cx="741" cy="661" rx="17" ry="4" fill="#000" opacity=".25" transform="rotate(-14 741 661)"/><path d="M729 659L751 592" stroke="#4b5056" stroke-width="3.4" stroke-linecap="round"/><path d="M729.5 657L751 592" stroke="#eef1f3" stroke-width="1.3" stroke-linecap="round"/><circle cx="753" cy="586" r="15" fill="#a3202c"/><ellipse cx="748" cy="580" rx="5" ry="3.6" fill="#fff" opacity=".75" transform="rotate(-35 748 580)"/></g></g>
+<text class="on town" x="298" y="146" fill="#1a1516">${esc(v.town)}</text><text class="on me" fill="#6f1c24">${esc(v.shop)}</text><text class="sea" x="150" y="500" text-anchor="middle" fill="#e6e3dc">${esc(v.sea)}</text></svg>
+<small><a href="https://www.openstreetmap.org/copyright">${esc(v.credit)}</a></small></div>`;
+
+/** Hours on the left, the way to the shop on the right. */
+export function visitScene(lang) {
+  const v = HOME[lang].visit;
+  return `<section class="visit light" id="visit">
+${shirt(lang)}
+<div class="where">
+${sewnMap(v)}
+<div class="addr"><b>${esc(v.near)}</b><p id="address">${esc(v.address)}</p><p>${esc(v.pay)}</p>
+<div class="row"><a class="btn" href="${esc(FACTS.directions)}">${esc(v.go)}</a><button class="btn line" type="button" id="copy">${esc(v.copy)}</button><a class="seam go2" href="${esc(FACTS.mapPlace)}" ${outside}>${esc(v.google)}</a></div><span id="said" class="vh" role="status"></span></div>
+</div>
+</section>`;
+}
+
+const way = (href, icon, name, text, extra = '') => `<li><a href="${esc(href)}"${extra}><i class="patch"><svg aria-hidden="true"><use href="#${icon}"/></svg></i><span><b>${esc(name)}</b><small dir="ltr">${esc(text)}</small></span></a></li>`;
+
+/** All six ways to reach the shop, icons sewn on cloth patches. */
+export function contactScene(lang) {
+  const { contact: c, say } = HOME[lang], [insta, face, tik] = FACTS.social, blank = ` ${outside}`;
+  return `<section class="talk" id="contact">
+<img src="/assets/work/storefront-sign.webp" alt="${esc(c.signAlt)}" width="1200" height="1200" loading="lazy">
+<div class="w"><h2>${esc(c.title)}</h2><ul class="ways">${way(waHref(say.hello), 'i-wa', 'WhatsApp', FACTS.phoneDisplay)}${way('tel:' + FACTS.phoneE164, 'i-ph', c.phone, FACTS.phoneDisplay)}${way('mailto:' + FACTS.email, 'i-em', c.email, FACTS.email)}${way(insta.url, 'i-ig', insta.name, '@younestailor', blank)}${way(face.url, 'i-fb', face.name, 'Younes Tailor', blank)}${way(tik.url, 'i-tt', tik.name, '@younes.tailor', blank)}</ul></div>
+</section>`;
+}
+
+/** Questions with their answers open: nothing to unfold, easy to scan, easy to read out. */
+export const questions = (title, items, ground = 'cotton') =>
+  `<section class="ask ${ground} light w pad" id="questions"><h2>${esc(title)}</h2><div class="q">${items.map(([q, a]) => `<div><h3>${esc(q)}</h3><p>${esc(a)}</p></div>`).join('')}</div></section>`;

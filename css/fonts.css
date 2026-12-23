@@ -1,0 +1,153 @@
+/* Self-hosted letters (all SIL Open Font License). Latin: Besley (headlines) and Hanken Grotesk (text), one variable file each.
+   Arabic: Lalezar (headlines) and IBM Plex Sans Arabic (text), cut down to the letters used in Lebanon.
+   A browser only fetches a file when the page contains letters from its range. */
+@font-face {
+  font-family: Besley;
+  src: url(/assets/fonts/besley-latin-var.woff2) format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Hanken;
+  src: url(/assets/fonts/hanken-latin-var.woff2) format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Lalezar;
+  src: url(/assets/fonts/lalezar-ar-400.woff2) format("woff2");
+  font-display: swap;
+  unicode-range: U+0020, U+00AB, U+00BB, U+0600-06FF, U+200C-200F;
+}
+@font-face {
+  font-family: Plex;
+  src: url(/assets/fonts/plexarabic-ar-400.woff2) format("woff2");
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+200C-200F;
+}
+@font-face {
+  font-family: Plex;
+  src: url(/assets/fonts/plexarabic-ar-600.woff2) format("woff2");
+  font-weight: 600;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+200C-200F;
+}
+
+/* Stand-ins, shown for the moment before our letters arrive: letters the device already has, sized to the same width,
+   so lines break in the same place and nothing on the page moves. Widths measured on this site's own texts, 23 Dec 2026.
+   T: Windows, Apple, Linux. A: Android. */
+@font-face {
+  font-family: BesleyT;
+  font-weight: 700;
+  src: local("Times New Roman Bold"), local("TimesNewRomanPS-BoldMT"), local("Liberation Serif Bold"), local("LiberationSerif-Bold");
+  size-adjust: 125.7%;
+  ascent-override: 99.4%;
+  descent-override: 34.2%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: BesleyA;
+  font-weight: 700;
+  src: local("Noto Serif Bold"), local("NotoSerif-Bold");
+  size-adjust: 106.3%;
+  ascent-override: 117.6%;
+  descent-override: 40.5%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: HankenT;
+  font-weight: 400;
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("LiberationSans");
+  size-adjust: 100.3%;
+  ascent-override: 99.7%;
+  descent-override: 29.9%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: HankenT;
+  font-weight: 600;
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("LiberationSans-Bold");
+  size-adjust: 94.4%;
+  ascent-override: 105.9%;
+  descent-override: 31.8%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: HankenA;
+  font-weight: 400;
+  src: local("Roboto"), local("Roboto-Regular");
+  size-adjust: 100.9%;
+  ascent-override: 99.1%;
+  descent-override: 29.7%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: HankenA;
+  font-weight: 600;
+  src: local("Roboto Bold"), local("Roboto-Bold");
+  size-adjust: 100.3%;
+  ascent-override: 99.7%;
+  descent-override: 29.9%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: LalezarT;
+  font-weight: 700;
+  src: local("Tahoma Bold"), local("Tahoma-Bold");
+  size-adjust: 73.1%;
+  ascent-override: 134.1%;
+  descent-override: 80.7%;
+  line-gap-override: 0%;
+  unicode-range: U+0600-06FF, U+200C-200F;
+}
+@font-face {
+  font-family: LalezarA;
+  font-weight: 700;
+  src: local("Noto Naskh Arabic UI Bold"), local("NotoNaskhArabicUI-Bold"), local("Noto Naskh Arabic Bold"), local("NotoNaskhArabic-Bold");
+  size-adjust: 92.7%;
+  ascent-override: 105.7%;
+  descent-override: 63.6%;
+  line-gap-override: 0%;
+  unicode-range: U+0600-06FF, U+200C-200F;
+}
+@font-face {
+  font-family: PlexT;
+  font-weight: 400;
+  src: local("Tahoma");
+  size-adjust: 87.5%;
+  ascent-override: 124.6%;
+  descent-override: 48%;
+  line-gap-override: 0%;
+  unicode-range: U+0600-06FF, U+200C-200F;
+}
+@font-face {
+  font-family: PlexT;
+  font-weight: 600;
+  src: local("Tahoma Bold"), local("Tahoma-Bold");
+  size-adjust: 83%;
+  ascent-override: 131.3%;
+  descent-override: 50.6%;
+  line-gap-override: 0%;
+  unicode-range: U+0600-06FF, U+200C-200F;
+}
+@font-face {
+  font-family: PlexA;
+  font-weight: 400;
+  src: local("Noto Naskh Arabic UI"), local("NotoNaskhArabicUI"), local("Noto Naskh Arabic"), local("NotoNaskhArabic");
+  size-adjust: 103.6%;
+  ascent-override: 105.2%;
+  descent-override: 40.5%;
+  line-gap-override: 0%;
+  unicode-range: U+0600-06FF, U+200C-200F;
+}
+@font-face {
+  font-family: PlexA;
+  font-weight: 600;
+  src: local("Noto Naskh Arabic UI Bold"), local("NotoNaskhArabicUI-Bold"), local("Noto Naskh Arabic Bold"), local("NotoNaskhArabic-Bold");
+  size-adjust: 104.4%;
+  ascent-override: 104.4%;
+  descent-override: 40.2%;
+  line-gap-override: 0%;
+  unicode-range: U+0600-06FF, U+200C-200F;
+}

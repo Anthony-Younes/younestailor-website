@@ -4,16 +4,10 @@
 import { HOME } from './content-home.mjs';
 import { applyPages } from './content-launch2.mjs';
 
-// Home: page entry built from the approved Home text.
+// Home: the page itself is written by home.mjs. Here only what the data for search engines needs.
 function homePage(lang) {
   const h = HOME[lang];
-  return {
-    title: h.title, description: h.description, ctaLabel: h.cta, home: h,
-    sections: [
-      { t: 'hero', h1: h.h1, lede: h.lede },
-      { t: 'faq', items: h.faq },
-    ],
-  };
+  return { title: h.title, description: h.description, sections: [{ t: 'pagehead', h1: h.h1 }, { t: 'faq', items: h.faq }] };
 }
 
 export const PATHS = {
@@ -59,7 +53,7 @@ export const ALT = {
 
 export const PAGES = {
   // ───────────────────────────────── HOME
-  // Text lives in content-home.mjs (verbatim from docs/decisions/home-copy.md).
+  // Text lives in content-home.mjs.
   home: { cta: 'general', en: homePage('en'), ar: homePage('ar'), fr: homePage('fr') },
 
   // ───────────────────────────────── SERVICES OVERVIEW
@@ -295,7 +289,7 @@ export const PAGES = {
   repairs: {
     cta: 'repairs',
     en: {
-      title: 'Repairs & mending in Blat, Byblos | Younes Tailor',
+      title: 'Clothing repairs in Blat, Byblos | Younes Tailor',
       description: 'Zips, seams, linings, tears and moth holes repaired in Blat, Byblos, plus careful restoration of older and inherited pieces. Request a repair on WhatsApp.',
       ctaLabel: 'Request a repair',
       sections: [
@@ -426,7 +420,7 @@ export const PAGES = {
   embroidery: {
     cta: 'embroidery',
     en: {
-      title: 'Embroidery in Blat, Byblos — names, logos, caps | Younes Tailor',
+      title: 'Custom embroidery in Byblos, Lebanon | Younes Tailor',
       description: 'Names, initials, text and logos embroidered in Blat, Byblos. Blanks supplied or bring your own. One price, design and setup included. No minimum order.',
       ctaLabel: 'Request a quote',
       sections: [
@@ -439,7 +433,7 @@ export const PAGES = {
           { eyebrow: 'What we stitch', h2: 'Names, text, logos, your artwork', p: 'Names, initials, short text, logos and your own artwork. Every design is digitised in-house, so a logo file or a photo of handwriting becomes a stitch file here.' },
         ] },
         { t: 'process', which: 'embroidery' },
-        { t: 'videos', eyebrow: 'In the shop', h2: 'The machine at work', clips: [3, 4] },
+        { t: 'videos', eyebrow: 'In the shop', h2: 'The machine at work', clips: ['letters', 3] },
         { t: 'faq', eyebrow: 'Questions', h2: 'About embroidery', items: [
           ['Is there a minimum order?', 'No. One piece is fine.'],
           ['Do you charge separately for the design or digitising?', 'No. One price, design and setup included.'],
@@ -450,7 +444,7 @@ export const PAGES = {
       ],
     },
     fr: {
-      title: 'Broderie à Blat, Byblos — noms, logos, casquettes | Younes Tailor',
+      title: 'Broderie personnalisée à Byblos, Liban | Younes Tailor',
       description: 'Noms, initiales, textes et logos brodés à Blat, Byblos. Article fourni par l’atelier ou le vôtre. Un seul prix, création et préparation comprises. Sans minimum de commande.',
       ctaLabel: 'Demander un devis',
       sections: [
@@ -463,7 +457,7 @@ export const PAGES = {
           { eyebrow: 'Ce qu’on brode', h2: 'Noms, textes, logos, votre visuel', p: 'Noms, initiales, textes courts, logos et vos propres visuels. Chaque motif est numérisé sur place : un fichier de logo ou la photo d’une écriture devient un fichier de broderie ici.' },
         ] },
         { t: 'process', which: 'embroidery' },
-        { t: 'videos', eyebrow: 'À l’atelier', h2: 'La machine en marche', clips: [3, 4] },
+        { t: 'videos', eyebrow: 'À l’atelier', h2: 'La machine en marche', clips: ['letters', 3] },
         { t: 'faq', eyebrow: 'Questions', h2: 'À propos de la broderie', items: [
           ['Y a-t-il un minimum de commande ?', 'Non. Une seule pièce suffit.'],
           ['Facturez-vous la création ou la numérisation à part ?', 'Non. Un seul prix, création et préparation comprises.'],
@@ -474,7 +468,7 @@ export const PAGES = {
       ],
     },
     ar: {
-      title: 'تطريز في بلاط، جبيل — أسماء وشعارات وقبّعات | خياطة يونس',
+      title: 'تطريز أسماء وشعارات على الملابس في جبيل | خياطة يونس',
       description: 'تطريز أسماء وأحرف أولى ونصوص وشعارات في بلاط، جبيل. نؤمّن القطعة أو تحضرونها. سعر واحد يشمل التصميم والتجهيز، من دون حدّ أدنى للطلب.',
       ctaLabel: 'اطلبوا عرض سعر',
       sections: [
@@ -487,7 +481,7 @@ export const PAGES = {
           { eyebrow: 'ماذا نطرّز', h2: 'أسماء، نصوص، شعارات وتصاميمكم', p: 'أسماء وأحرف أولى ونصوص قصيرة وشعارات وتصاميمكم الخاصة. نحوّل كلّ تصميم رقمياً في المحل، فيصبح ملف الشعار أو صورة الخطّ اليدوي ملفّ تطريز هنا.' },
         ] },
         { t: 'process', which: 'embroidery' },
-        { t: 'videos', eyebrow: 'في المحل', h2: 'الماكينة أثناء العمل', clips: [3, 4] },
+        { t: 'videos', eyebrow: 'في المحل', h2: 'الماكينة أثناء العمل', clips: ['letters', 3] },
         { t: 'faq', eyebrow: 'أسئلة', h2: 'عن التطريز', items: [
           ['هل هناك حدّ أدنى للطلب؟', 'لا. قطعة واحدة تكفي.'],
           ['هل تحتسبون كلفة التصميم أو التحويل الرقمي على حدة؟', 'لا. سعر واحد يشمل التصميم والتجهيز.'],

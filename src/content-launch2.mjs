@@ -2,6 +2,7 @@
 // Facts (owner, 14 Nov): the shop supplies uniform garments (polos, shirts, aprons, chef jackets, caps,
 // tees, hoodies, sweaters) and embroiders them; it does not sew uniforms. Pieces can be added to an order later.
 // This file layers the Launch 2 text over the Launch 1 content; approved Launch 1 strings are reused as they are.
+// The Home page has its own file since 23 Dec 2026: content-home.mjs.
 
 // Uniforms quote form: optional size list (GPT review, 14 Nov).
 export const SIZES = {
@@ -10,64 +11,9 @@ export const SIZES = {
   ar: ['المقاسات والكميات (اختياري)', 'مثلاً: 4 M، 6 L، 2 XL. يمكنكم أيضاً إرسال اللائحة عبر واتساب.'],
 };
 
-export const SLOGAN = {
-  en: 'Tailoring · Embroidery · Uniforms',
-  fr: 'Couture · Broderie · Uniformes',
-  ar: 'خياطة · تطريز · زيّ موحّد',
-};
-
-const HOME2 = {
-  en: {
-    title: 'Younes Tailor — Uniforms, embroidery and tailoring in Blat, Byblos',
-    description: 'Uniforms supplied and embroidered with your logo, custom embroidery, alterations and repairs in Blat, Byblos. No minimum order. Open Mon–Sat 9:00–19:00.',
-    h1: 'Uniforms, embroidery and tailoring in Blat, Byblos',
-    em: ['Uniforms,', 'embroidery', 'tailoring'],
-    lede: 'We supply uniforms and stitch your logo on them, embroider names and designs on tees, hoodies, caps and towels, and alter and repair the clothes you already own. Walk in, or send a photo first.',
-    btnUniforms: 'Uniforms', uTitle: 'Uniforms', uBtn: 'Uniforms',
-    uLine: 'Polos, shirts, aprons, chef jackets and caps, supplied by us and stitched with your logo. For restaurants, schools, clubs and companies.',
-    uItems: ['Polos', 'Shirts', 'Aprons', 'Chef jackets', 'Caps'],
-    scratchA: 'No, we work on clothes you already own. For embroidery and uniforms we supply ready-made items: polos, shirts, aprons, chef jackets, tees, hoodies, caps and towels.',
-    optUniforms: 'Uniforms',
-  },
-  fr: {
-    title: 'Younes Tailor — Uniformes, broderie et couture à Blat, Byblos',
-    description: 'Uniformes fournis et brodés avec votre logo, broderie personnalisée, retouches et réparations à Blat, Byblos. Sans minimum de commande. Ouvert du lundi au samedi, 9 h–19 h.',
-    h1: 'Uniformes, broderie et couture à Blat, Byblos',
-    em: ['Uniformes,', 'broderie', 'couture'],
-    lede: 'Nous fournissons des uniformes brodés avec votre logo, brodons noms et motifs sur t-shirts, sweats, casquettes et serviettes, et retouchons et réparons les vêtements que vous avez déjà. Passez à l’atelier, ou envoyez d’abord une photo.',
-    btnUniforms: 'Uniformes', uTitle: 'Uniformes', uBtn: 'Uniformes',
-    uLine: 'Polos, chemises, tabliers, vestes de cuisine et casquettes, fournis par l’atelier et brodés avec votre logo. Pour restaurants, écoles, clubs et entreprises.',
-    uItems: ['Polos', 'Chemises', 'Tabliers', 'Vestes de cuisine', 'Casquettes'],
-    scratchA: 'Non, nous travaillons sur les vêtements que vous avez déjà. Pour la broderie et les uniformes, nous fournissons des articles prêts à porter : polos, chemises, tabliers, vestes de cuisine, t-shirts, sweats, casquettes et serviettes.',
-    optUniforms: 'Uniformes',
-  },
-  ar: {
-    title: 'خياطة يونس — زيّ موحّد وتطريز وخياطة في بلاط، جبيل',
-    description: 'زيّ موحّد نؤمّنه ونطرّز شعاركم عليه، وتطريز حسب الطلب، وتعديل الملابس وتصليحها في بلاط، جبيل. من دون حدّ أدنى للطلب. مفتوح من الاثنين إلى السبت، ٩:٠٠–١٩:٠٠.',
-    h1: 'زيّ موحّد وتطريز وخياطة في بلاط، جبيل',
-    em: [],
-    lede: 'نؤمّن الزيّ الموحّد ونطرّز شعاركم عليه، ونطرّز الأسماء والتصاميم على التيشيرتات والهوديات والقبّعات والمناشف، ونعدّل ملابسكم ونصلّحها. زورونا مباشرة، أو أرسلوا لنا صورة أولاً.',
-    btnUniforms: 'الزيّ الموحّد', uTitle: 'الزيّ الموحّد', uBtn: 'الزيّ الموحّد',
-    uLine: 'قمصان بولو وقمصان ومراييل وسترات طهاة وقبّعات، نؤمّنها ونطرّز شعاركم عليها. للمطاعم والمدارس والنوادي والشركات.',
-    uItems: ['قمصان بولو', 'قمصان', 'مراييل', 'سترات طهاة', 'قبّعات'],
-    scratchA: 'لا، نعمل على الملابس التي عندكم. للتطريز والزيّ الموحّد نؤمّن قطعاً جاهزة: قمصان بولو وقمصان ومراييل وسترات طهاة وتيشيرتات وهوديات وقبّعات ومناشف.',
-    optUniforms: 'الزيّ الموحّد',
-  },
-};
-
-export function applyHome(HOME) {
-  for (const lang of ['en', 'fr', 'ar']) {
-    const h = HOME[lang], n = HOME2[lang];
-    const { scratchA, optUniforms, ...fields } = n;
-    Object.assign(h, fields, { slogan: SLOGAN[lang], ePills: [h.ePills[0]] });
-    h.faq[3] = [h.faq[3][0], scratchA];          // "Do you make clothes from scratch?"
-    h.fServiceOpts[3] = optUniforms;
-  }
-}
-
 const UNI = {
   en: {
-    title: 'Uniforms with your logo in Byblos | Younes Tailor',
+    title: 'Embroidered uniforms in Byblos, Lebanon | Younes Tailor',
     description: 'We supply polos, shirts, aprons, chef jackets and caps and embroider your logo on them, for restaurants, schools, clubs and companies around Byblos. No minimum order.',
     eyebrow: 'Uniforms', h1: 'Uniforms with your logo',
     lede: 'We supply the garments and stitch your logo on them in our shop in Blat, Byblos. For one new employee or a whole team.',
@@ -87,7 +33,7 @@ const UNI = {
     links: { h2: 'Related services', items: [['alterations', 'Alterations & fitting'], ['embroidery', 'Embroidery: names, logos, caps, towels'], ['visit', 'Find the shop and opening hours']] },
   },
   fr: {
-    title: 'Uniformes brodés avec votre logo à Byblos | Younes Tailor',
+    title: 'Uniformes brodés à Byblos, Liban | Younes Tailor',
     description: 'Polos, chemises, tabliers, vestes de cuisine et casquettes fournis et brodés avec votre logo, pour restaurants, écoles, clubs et entreprises à Byblos. Sans minimum.',
     eyebrow: 'Uniformes', h1: 'Uniformes à votre logo',
     lede: 'Nous fournissons les vêtements et brodons votre logo à l’atelier, à Blat, Byblos. Pour un nouvel employé comme pour toute une équipe.',
@@ -107,7 +53,7 @@ const UNI = {
     links: { h2: 'Services liés', items: [['alterations', 'Retouches et ajustements'], ['embroidery', 'Broderie : noms, logos, casquettes, serviettes'], ['visit', 'Trouver l’atelier et les horaires']] },
   },
   ar: {
-    title: 'زيّ موحّد مطرّز بشعاركم في جبيل | خياطة يونس',
+    title: 'زيّ موحّد مطرّز بشعاركم في جبيل، لبنان | خياطة يونس',
     description: 'نؤمّن قمصان البولو والقمصان والمراييل وسترات الطهاة والقبّعات ونطرّز شعاركم عليها، للمطاعم والمدارس والنوادي والشركات في جبيل وجوارها. من دون حدّ أدنى للطلب.',
     eyebrow: 'الزيّ الموحّد', h1: 'زيّ موحّد بشعاركم',
     lede: 'نؤمّن الملابس ونطرّز شعاركم عليها في محلّنا في بلاط، جبيل. لموظّف جديد واحد أو لفريق كامل.',
