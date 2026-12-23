@@ -1,0 +1,845 @@
+/* The tools: the shop window and the order for a team. On Home and on the service pages. */
+@font-face {
+  font-family: "Oleo Script";
+  src: url(/assets/fonts/oleo-script-700.woff2) format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: Graduate;
+  src: url(/assets/fonts/graduate-400.woff2) format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Aref Ruqaa";
+  src: url(/assets/fonts/aref-ruqaa-700.woff2) format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Reem Kufi";
+  src: url(/assets/fonts/reem-kufi-700.woff2) format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: Amiri;
+  src: url(/assets/fonts/amiri-700.woff2) format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+/* uniforms for a team */
+.team {
+  background: var(--navy);
+}
+.team .g {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 36px clamp(32px, 6vw, 96px);
+  padding-block: clamp(52px, 9vh, 104px);
+}
+.team h2 {
+  font-size: clamp(38px, 4.3vw, 70px);
+}
+.team .g > div > p {
+  margin-top: 20px;
+  max-width: 27em;
+}
+#order {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px 32px;
+  align-items: end;
+}
+#order .btn {
+  white-space: nowrap;
+  justify-self: start;
+}
+#order fieldset {
+  flex: 1 0 100%;
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+#order :is(legend, label) {
+  display: block;
+  font-weight: 600;
+  font-size: 17px;
+  margin-bottom: 10px;
+  padding: 0;
+}
+.picks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 8px;
+}
+.picks button {
+  min-height: 50px;
+  padding: 8px 15px;
+  background: none;
+  border: 0;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.42);
+  color: inherit;
+  font: 600 18px var(--body);
+  cursor: pointer;
+}
+.picks button:hover {
+  box-shadow: inset 0 0 0 2px #fff;
+}
+.picks button[aria-pressed="true"] {
+  background: #fff;
+  color: var(--navy);
+  box-shadow: none;
+}
+.counts {
+  flex: 1 0 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 32px;
+}
+.counts:not(:has(> :not([hidden]))) {
+  display: none;
+}
+.late {
+  margin-top: 8px;
+  font-size: 16px;
+  font-weight: 600;
+}
+.step {
+  display: flex;
+  align-items: center;
+}
+.step button {
+  width: 52px;
+  height: 58px;
+  background: none;
+  border: 0;
+  box-shadow: inset 0 0 0 2px #fff;
+  color: inherit;
+  font: 400 30px/1 var(--body);
+  cursor: pointer;
+}
+.step button:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+.step input {
+  width: 96px;
+  height: 58px;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: center;
+  font: 700 38px var(--head);
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+.step input::-webkit-inner-spin-button {
+  appearance: none;
+  margin: 0;
+}
+#by {
+  height: 58px;
+  width: 11.4em;
+  max-width: 100%;
+  padding: 0 14px;
+  border: 0;
+  background: #fff;
+  color: var(--tee);
+  font: 600 18px var(--body);
+  border-radius: 0;
+}
+#order .note {
+  flex: 1 0 100%;
+  font-size: 16px;
+  max-width: 44em;
+}
+@media (max-width: 900px) {
+  .team .g {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+  #order {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 24px 18px;
+  }
+  #order :is(fieldset, .note, .counts, .counts + div) {
+    grid-column: 1/-1;
+  }
+  .counts > div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex: 1 0 100%;
+  }
+  #order .btn {
+    grid-column: 1/-1;
+    justify-self: stretch;
+  }
+  .step button {
+    width: 46px;
+  }
+  .step input {
+    width: 68px;
+    font-size: 32px;
+  }
+  .picks button {
+    min-height: 46px;
+    padding: 6px 14px;
+    font-size: 17px;
+  }
+  .picks {
+    gap: 9px;
+  }
+  #by {
+    width: 100%;
+  }
+  #order .note {
+    font-size: 15px;
+  }
+}
+
+
+/* small choices */
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 24px;
+}
+.tabs button {
+  background: none;
+  border: 0;
+  color: inherit;
+  font: 600 19px var(--body);
+  min-height: 46px;
+  padding: 0;
+  cursor: pointer;
+  position: relative;
+}
+.tabs button::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 4px;
+  height: 3px;
+  background: repeating-linear-gradient(90deg, currentColor 0 8px, transparent 8px 12px);
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.4s steps(9);
+}
+[dir="rtl"] .tabs button::after {
+  clip-path: inset(0 0 0 100%);
+}
+.tabs button:is([aria-pressed="true"], :hover)::after {
+  clip-path: inset(0);
+}
+.lab,
+.try label {
+  display: block;
+  font-weight: 600;
+  font-size: 17px;
+  margin-bottom: 8px;
+}
+.sw {
+  display: flex;
+}
+.sw button {
+  flex: 0 1 46px;
+  height: 50px;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+}
+.sw button[aria-pressed="true"] {
+  box-shadow:
+    inset 0 0 0 4px #fff,
+    inset 0 0 0 6px rgba(0, 0, 0, 0.55);
+}
+
+/* the shop window: a piece to turn around, a word or a picture to sew on it */
+.tool {
+  background: var(--wall);
+  color: #fff;
+  display: grid;
+  grid-template: "g a" auto "g t" 1fr / minmax(0, 7fr) minmax(430px, 5fr);
+  min-height: min(calc(100svh - var(--bar)), 880px);
+}
+.tool .a {
+  grid-area: a;
+  padding: clamp(32px, 5vh, 60px) var(--side) 18px clamp(28px, 3vw, 56px);
+}
+[dir="rtl"] .tool .a {
+  padding-inline: clamp(28px, 3vw, 56px) var(--side);
+}
+.tool .a :is(h1, h2) {
+  font-size: clamp(34px, 3vw, 50px);
+  max-width: 13em;
+  margin-bottom: 18px;
+}
+.glass {
+  grid-area: g;
+  position: sticky;
+  top: var(--bar);
+  align-self: start;
+  height: calc(100svh - var(--bar));
+  min-height: 460px;
+  max-height: 1000px;
+  background: #dcd9d4;
+  overflow: hidden;
+}
+.glass :is(canvas, .poster) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.glass .poster {
+  object-fit: cover;
+  transition: opacity 0.35s;
+}
+.glass canvas {
+  opacity: 0;
+  touch-action: pan-y;
+  cursor: grab;
+}
+.glass canvas:active {
+  cursor: grabbing;
+}
+.live .glass canvas {
+  opacity: 1;
+}
+.live .glass .poster {
+  opacity: 0;
+}
+.glass .wait {
+  position: absolute;
+  inset-block-start: 18px;
+  inset-inline-start: 22px;
+  color: var(--tee);
+  font-weight: 600;
+}
+.turns {
+  position: absolute;
+  inset-block-end: 22px;
+  inset-inline: 22px;
+  display: flex;
+  gap: 24px;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+}
+.live .turns {
+  opacity: 1;
+  pointer-events: auto;
+}
+.turns .btn {
+  min-height: 46px;
+  background: var(--tee);
+  color: #fff;
+  --ring: var(--tee);
+}
+.flat .turn,
+.flat .keep,
+.flat :is([data-row="look"], [data-row="place"], [data-row="size"], .try > .tabs) {
+  display: none;
+}
+.try {
+  grid-area: t;
+  display: grid;
+  align-content: start;
+  gap: 20px;
+  padding: 0 var(--side) clamp(28px, 5vh, 56px) clamp(28px, 3vw, 56px);
+}
+[dir="rtl"] .try {
+  padding-inline: clamp(28px, 3vw, 56px) var(--side);
+}
+.try > .tabs {
+  border-top: 1px solid rgba(255, 255, 255, 0.3);
+  padding-top: 10px;
+}
+.try input[type="text"],
+.try input:not([type]) {
+  width: 100%;
+  height: 54px;
+  border: 0;
+  border-bottom: 3px solid currentColor;
+  background: none;
+  color: inherit;
+  font: 700 30px var(--head);
+  padding: 0;
+  border-radius: 0;
+}
+.try input::placeholder {
+  color: inherit;
+  opacity: 0.62;
+}
+.try input:focus-visible {
+  outline: 0;
+  border-bottom-width: 6px;
+}
+.try .picks button {
+  min-height: 44px;
+  padding: 6px 13px;
+  font-size: 17px;
+}
+.tool .picks button[aria-pressed="true"] {
+  color: var(--wall);
+}
+.row-look {
+  margin-top: 16px;
+}
+.looks {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.looks button {
+  background: none;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  padding: 7px 2px 8px;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.42);
+  display: grid;
+  gap: 1px;
+  justify-items: center;
+}
+.looks button:hover {
+  box-shadow: inset 0 0 0 2px #fff;
+}
+.looks button[aria-pressed="true"] {
+  background: #fff;
+  color: var(--wall);
+  box-shadow: none;
+}
+.looks b {
+  font: 700 27px/1.25 var(--head);
+  height: 34px;
+}
+.looks span {
+  font: 600 15px/1.2 var(--body);
+}
+.live .looks [data-ar="0"][data-v="1"] b {
+  font-family: "Oleo Script";
+}
+.live .looks [data-ar="0"][data-v="2"] b {
+  font-family: Graduate;
+  font-weight: 400;
+}
+.live .looks [data-ar="0"][data-v="3"] b {
+  font: 800 26px/1.3 var(--body);
+}
+.live .looks [data-ar="1"][data-v="0"] b {
+  font: 400 27px/1.25 Lalezar;
+}
+.live .looks [data-ar="1"][data-v="1"] b {
+  font: 700 25px/1.1 "Aref Ruqaa";
+}
+.live .looks [data-ar="1"][data-v="2"] b {
+  font: 700 24px/1.4 "Reem Kufi";
+}
+.live .looks [data-ar="1"][data-v="3"] b {
+  font: 700 23px/1.3 Amiri;
+}
+.try [data-for="picture"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 28px;
+  margin-top: 8px;
+}
+.try .choose {
+  position: relative;
+  display: inline-flex;
+  margin: 0;
+  font-size: 17px;
+  --ring: #fff;
+}
+.sample {
+  background: none;
+  border: 0;
+  color: inherit;
+  font: 600 17px var(--body);
+  min-height: 44px;
+  padding: 0;
+  cursor: pointer;
+  text-align: start;
+}
+.choose input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  width: 100%;
+  font-size: 0;
+}
+.choose:has(input:focus-visible) {
+  outline: 3px solid #fff;
+  outline-offset: 4px;
+}
+.pic-note {
+  margin-top: 16px;
+}
+.row-size .picks {
+  align-items: center;
+}
+.measure {
+  margin-inline-start: 10px;
+  font-size: 17px;
+}
+.dyes {
+  display: grid;
+  grid-template-columns: 5fr 8fr;
+  gap: 16px 26px;
+}
+.dyes > :only-child,
+.dyes > [hidden] + div {
+  grid-column: 1;
+}
+.ask-for {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px 30px;
+  padding: 10px 2px 4px;
+}
+.keep {
+  background: none;
+  border: 0;
+  color: inherit;
+  font: 600 18px var(--body);
+  cursor: pointer;
+  min-height: 44px;
+}
+.try .note {
+  font-size: 16px;
+  max-width: 40em;
+}
+@media (max-width: 1080px) and (min-width: 901px) {
+  .tool {
+    grid-template-columns: minmax(0, 1fr) minmax(400px, 1fr);
+  }
+  .dyes {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 900px) {
+  .tool {
+    display: block;
+    min-height: 0;
+  }
+  .tool .a,
+  [dir="rtl"] .tool .a {
+    padding: 40px var(--side) 12px;
+  }
+  .tool .a :is(h1, h2) {
+    font-size: 34px;
+    margin-bottom: 12px;
+  }
+  .tabs {
+    justify-content: space-between;
+    gap: 0 10px;
+  }
+  .tabs button {
+    font-size: 17px;
+  }
+  .glass {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    height: min(96vw, 46svh);
+    min-height: 250px;
+  }
+  .turns {
+    inset-block-end: 14px;
+    gap: 20px;
+  }
+  .turns .btn {
+    min-height: 40px;
+    padding: 5px 12px;
+    font-size: 15px;
+  }
+  .turns .btn::after {
+    inset: -5px;
+  }
+  .try,
+  [dir="rtl"] .try {
+    padding: 8px var(--side) 40px;
+    gap: 17px;
+  }
+  .try > .tabs {
+    border: 0;
+    padding: 0;
+  }
+  .try input:not([type]) {
+    height: 48px;
+    font-size: 27px;
+  }
+  .dyes {
+    grid-template-columns: 1fr;
+  }
+  .sw button {
+    flex: 1 1 0;
+    height: 44px;
+  }
+  .ask-for .btn,
+  .try .choose {
+    width: 100%;
+  }
+  .ask-for {
+    gap: 12px;
+  }
+  .measure {
+    margin-inline-start: 0;
+  }
+  .try .note {
+    font-size: 15px;
+    line-height: 1.4;
+  }
+}
+@media (max-width: 900px) and (max-height: 560px) {
+  .glass {
+    position: relative;
+    height: 74svh;
+  }
+}
+
+/* tailoring: trousers, tape measure, jobs */
+.tail {
+  background: #fff;
+}
+.tail .g {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  grid-template-areas: "a b" "c b";
+  grid-template-rows: auto 1fr;
+  gap: 34px clamp(32px, 5vw, 80px);
+  padding-top: clamp(56px, 10vh, 110px);
+}
+.tail h2 {
+  font-size: clamp(38px, 4.3vw, 70px);
+}
+.tail .a p {
+  margin-top: 20px;
+  max-width: 28em;
+}
+.hem {
+  grid-area: b;
+  align-self: end;
+}
+.hem canvas {
+  width: 100%;
+  height: min(68svh, 620px);
+  margin-top: calc(clamp(56px, 10vh, 110px) * -1);
+}
+.cut {
+  grid-area: c;
+  align-self: end;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 0 20px;
+  padding-bottom: 26px;
+  max-width: 480px;
+}
+.cut label {
+  font-weight: 600;
+  font-size: 18px;
+  padding-bottom: 12px;
+}
+.cut output {
+  font: 700 46px/1 var(--head);
+  letter-spacing: -0.03em;
+  padding-bottom: 10px;
+  white-space: nowrap;
+}
+[lang="ar"] .cut output {
+  font-synthesis: none;
+  letter-spacing: 0;
+  padding-bottom: 20px;
+}
+.tape {
+  grid-column: 1/-1;
+  position: relative;
+  height: 64px;
+  background: #f2c230;
+  color: #221c1d;
+  box-shadow: 0 5px 12px -3px rgba(60, 40, 10, 0.4);
+}
+.tape ol {
+  position: absolute;
+  inset: 0 22px;
+  display: flex;
+  justify-content: space-between;
+  font: 600 13px/1 var(--body);
+  background:
+    linear-gradient(#221c1d, #221c1d) 0 0/1.5px 16px,
+    repeating-linear-gradient(90deg, #221c1d 0 1.5px, transparent 1.5px calc((100% - 1.5px) / 12)) 0 0/100% 16px;
+  background-repeat: no-repeat;
+}
+[dir="rtl"] .tape ol {
+  background: repeating-linear-gradient(270deg, #221c1d 0 1.5px, transparent 1.5px calc((100% - 1.5px) / 12)) 0 0/100% 16px no-repeat;
+}
+.tape li {
+  width: 0;
+  display: flex;
+  justify-content: center;
+  padding-top: 44px;
+}
+.tape input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  background: none;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: grab;
+  touch-action: pan-y;
+}
+.tape input:active {
+  cursor: grabbing;
+}
+.tape input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 44px;
+  height: 44px;
+  margin-top: -6px;
+  border: 0;
+  border-radius: 50%;
+  background: url(/assets/sewn/button.svg) center/100%;
+}
+.tape input::-moz-range-thumb {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: url(/assets/sewn/button.svg) center/100%;
+}
+.tape input::-webkit-slider-runnable-track {
+  height: 32px;
+}
+.cut .btn {
+  grid-column: 1/-1;
+  margin-top: 28px;
+  justify-self: start;
+}
+.cut .note {
+  grid-column: 1/-1;
+  font-size: 16px;
+  margin-top: 18px;
+}
+#jobs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 14px 40px;
+  border-top: 0;
+  padding-block: clamp(40px, 7vh, 76px);
+}
+.job::after {
+  transition: clip-path 0.7s steps(18);
+}
+.wait .job::after {
+  clip-path: inset(0 100% 0 0);
+}
+[dir="rtl"] .wait .job::after {
+  clip-path: inset(0 0 0 100%);
+}
+.tail > img {
+  width: 100%;
+  height: min(66svh, 660px);
+  object-fit: cover;
+  object-position: 50% 62%;
+}
+@media (max-width: 900px) {
+  .tail .g {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "a" "b" "c";
+    gap: 20px;
+    padding-top: 52px;
+  }
+  .hem {
+    margin-inline: calc(var(--side) * -1);
+  }
+  .hem canvas {
+    height: 88vw;
+    margin-top: 0;
+  }
+  .cut {
+    max-width: none;
+    padding-bottom: 0;
+  }
+  .cut .btn {
+    justify-self: stretch;
+  }
+  .cut .note {
+    font-size: 15px;
+    margin-top: 14px;
+  }
+  #jobs {
+    display: grid;
+    justify-content: start;
+    gap: 12px;
+    padding-block: 44px 52px;
+  }
+  .job {
+    font-size: min(50px, 13vw);
+  }
+  .tail > img {
+    height: 92vw;
+    object-position: 40% 50%;
+  }
+}
+
+/* on the service pages */
+.inner .team .g {
+  align-items: start;
+}
+.again {
+  flex: 1 0 100%;
+}
+#order .again {
+  grid-column: 1/-1;
+}
+
+/* Embroidery: names, logos, caps, towels beside a real order; each text opens the window on its piece */
+.sorts .g {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  gap: 40px clamp(32px, 6vw, 96px);
+  align-items: center;
+}
+.sorts img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1.08;
+  object-fit: cover;
+}
+.sorts .four {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 38px clamp(28px, 4vw, 64px);
+  margin-top: 36px;
+}
+.sorts h3 {
+  font-size: clamp(23px, 1.8vw, 29px);
+}
+.sorts .four p {
+  margin-block: 8px 12px;
+}
+@media (max-width: 900px) {
+  .sorts .g {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sorts img {
+    aspect-ratio: 5 / 4;
+  }
+}
+@media (max-width: 560px) {
+  .sorts .four {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+}

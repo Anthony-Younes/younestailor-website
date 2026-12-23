@@ -42,7 +42,9 @@ for (const { url, html } of [...pages, { url: '/404.html', html: nf }]) {
   for (const [, id] of html.matchAll(/href="#([^"]+)"/g)) if (!html.includes(`id="${id}"`)) fail(`${url}: no #${id}`);
   const ids = [...html.replace(/<noscript>[\s\S]*?<\/noscript>/g, '').matchAll(/ id="([^"]+)"/g)].map((m) => m[1]); for (const i of new Set(ids)) if (ids.filter((x) => x === i).length > 1) fail(`${url}: id ${i} used twice`);
 }
-for (const f of fs.readdirSync(path.join(ROOT, 'js/shop'))) for (const [, t] of read('js/shop/' + f).matchAll(/['"`](\.\/[\w-]+\.js|\/assets\/[^'"`$]+\.\w+)['"`]/g)) if (!exists(t.startsWith('./') ? 'js/shop/' + t.slice(2) : t)) fail(`js/shop/${f}: ${t} does not exist`);
+for (const f of fs.readdirSync(path.join(ROOT, 'js/sew'))) for (const [, t] of read('js/sew/' + f).matchAll(/['"`](\.\/[\w-]+\.js|\/assets\/[^'"`$]+\.\w+)['"`]/g)) if (!exists(t.startsWith('./') ? 'js/sew/' + t.slice(2) : t)) fail(`js/sew/${f}: ${t} does not exist`);
+const PIECES = { cap: ['front'], polo: ['left', 'right', 'sleeve', 'back'], hoodie: ['chest', 'left', 'right', 'sleeve', 'back'], towel: ['front'], apron: ['chest'] };
+for (const { url, html } of pages) for (const [, v] of html.matchAll(/data-show="([^"]*)"/g)) { const [p, k, w] = v.split(','); if (!PIECES[p]?.includes(w) || !['text', 'picture'].includes(k) || !html.includes('id="tool"')) fail(`${url}: the link "${v}" shows nothing in the shop window`); }
 ok.push(`${links} internal links, pictures, films, letters and scripts exist; anchors too; no id twice on a page`);
 
 // 3. copy rules
@@ -120,7 +122,7 @@ ok.push('Contrast: ' + pairs.map(([n, a, b]) => { const r = ratio(a, b); if (r <
 // 10. each page carries only its own styles and scripts
 for (const { url, key, html } of pages) {
   const css = html.match(/<style>([\s\S]*?)<\/style>/)[1], home = key === 'home';
-  if (css.includes('.hero{') !== home || html.includes('/js/shop/home.js') !== home || html.includes('/js/shop/page.js') === home || /rel="stylesheet"/.test(html)) fail(`${url}: wrong styles or scripts`);
+  if (css.includes('.hero{') !== home || html.includes('/js/sew/home.js') !== home || html.includes('/js/sew/page.js') === home || /rel="stylesheet"/.test(html)) fail(`${url}: wrong styles or scripts`);
   if (html.includes('id="days"') !== css.includes('.days{')) fail(`${url}: visit scene and its styles do not go together`);
 }
 ok.push('Styles stand in the page, Home and the other pages load only their own');

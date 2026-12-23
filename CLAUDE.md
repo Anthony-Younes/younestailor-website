@@ -32,10 +32,10 @@ If the Claude Design handoff says anything that conflicts with 1–3 — facts, 
 - Copy is practical: what we do, how to ask (send a photo on WhatsApp), how it works, how to reach us. No anecdotes, no "what customers love", no filler about values.
 Short, specific, plain, dry. Sentence case. No AI filler: no "not just X, it's Y", "passion", "crafted", "elevate", "journey", "bespoke experience", "seamless", "we pride ourselves". No exclamation marks. Arabic and French must read as native, not translated word by word.
 
-## Brand (Decisions 09 and 10, approved 23 Dec 2026: "the page sews")
-The full rules are in `docs/decisions/decision-09-10-the-page-sews.md`. In short:
+## Brand (Decisions 09 and 10, approved 23 Dec 2026: "the page sews"; Decision 11, the shop window as real cloth)
+The full rules are in `docs/decisions/decision-09-10-the-page-sews.md` and `decision-11-the-real-cloth.md`. In short:
 - Colours: red cloth `#6f1c24` (first screen, shop window), black `#1a1516`, navy `#1f305d`, unbleached cotton `#e6e3dc`, white. No cream with navy and gold.
-- Letters, self-hosted WOFF2 in `/assets/fonts/` (CSP is `font-src 'self'`): Besley (headlines) and Hanken Grotesk (text, 18px); Arabic: Lalezar (headlines) and IBM Plex Sans Arabic (text). No letter-spacing on Arabic.
+- Letters, self-hosted WOFF2 in `/assets/fonts/` (CSP is `font-src 'self'`): Besley (headlines) and Hanken Grotesk (text, 18px); Arabic: Lalezar (headlines) and IBM Plex Sans Arabic (text). No letter-spacing on Arabic. The other letterings (Oleo Script, Graduate, Aref Ruqaa, Reem Kufi, Amiri) are for the shop window only.
 - A stitched underline means "press here" and is used for nothing else. Square buttons and photos. No small labels above headings, no pills, no arches, no slanted or coloured words in a headline, nothing fades in on scroll.
 - Photos: real work and the real shop only, true colours, never the same picture twice on a page.
 - Every text colour pair at least 4.5:1.
@@ -44,8 +44,11 @@ The full rules are in `docs/decisions/decision-09-10-the-page-sews.md`. In short
 ## How the site is made
 - `node src/build.mjs` writes all pages, `sitemap.xml`, `404.html` and `llms.txt`. `node src/check.mjs` must pass before every commit. Never edit the written files by hand.
 - Words: `src/content-home.mjs` (Home, visit scene, WhatsApp messages; approved text in `docs/decisions/home-copy.md`), `src/content-pages.mjs` and `src/content-launch2.mjs` (other pages), `src/content-ui.mjs` (facts, form).
-- Looks: `css/fonts.css`, `css/site.css` (all pages), `css/home.css`, `css/visit.css`. Movement: `js/shop/`. No library, no inline scripts (the CSP blocks them).
-- Browsers keep `/js/` for a day and `/assets/` for a month: give a changed picture or film a new file name.
+- Words of the shop window: `src/content-tool.mjs`; approved text in `home-copy.md`, rows `tool.*`.
+- Looks: `css/fonts.css`, `css/site.css` (all pages), `css/home.css`, `css/visit.css`, `css/tools.css` (shop window, team order, trousers; only where they stand). Movement: `js/sew/`. No library, no inline scripts (the CSP blocks them).
+- Shop window (Decision 11): `js/sew/tool.js`, with `cloth.js` (draws the pieces), `digit.js` + `worker.js` (stitches), `design.js` (letterings and pictures). Pieces: `assets/cloth/*.cloth`, made by `src/cloth/` (README there). A link `<a href="#tool" data-show="cap,text,front">` puts a piece in the window. `#sew=…` in an address opens a customer's design. Devices without a graphics chip get the drawn window; `?gl=soft` forces the real cloth in tests.
+- What a customer types or chooses stays on his device: nothing is sent, stored or counted. Never change that without the owner's yes.
+- Browsers keep `/assets/` for a month: give a changed picture, film or `.cloth` file a new file name. Scripts are asked for each time.
 
 ## Technical guardrails
 - Keep `_headers` (CSP etc.) and every existing redirect in `_redirects`. Self-hosted media only (CSP has no external img/media sources; map iframe from google.com is allowed).

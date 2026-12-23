@@ -85,6 +85,30 @@ const CROSS = {
   alterations: { en: ['Need uniforms too?', 'Uniforms with your logo'], fr: ['Besoin d’uniformes aussi ?', 'Uniformes à votre logo'], ar: ['تحتاجون إلى زيّ موحّد أيضاً؟', 'زيّ موحّد بشعاركم'] },
 };
 
+/** Embroidery page: name, text, link and what the link puts in the shop window (piece,kind,place). */
+const SORTS = {
+  en: { h2: 'Names, logos, caps and towels', items: [
+    ['Names and initials', 'One name on one piece is enough. Latin or Arabic letters, in the lettering you choose.', 'Try a name', 'hoodie,text,chest'],
+    ['Logo embroidery', 'Send the file or a clear photo. We prepare it for the machine here, and the price includes it.', 'See your logo sewn', 'polo,picture,left'],
+    ['Cap embroidery', 'On the front. One cap for you, or one for everyone on the team.', 'Try it on a cap', 'cap,text,front'],
+    ['Towel embroidery', 'A name for a gift, initials for home, a logo for work.', 'Try it on a towel', 'towel,text,front'],
+  ] },
+  ar: { h2: 'أسماء وشعارات وقبّعات ومناشف', items: [
+    ['تطريز الأسماء', 'اسم واحد على قطعة واحدة يكفي. بأحرف عربية أو لاتينية، وبالخطّ الذي تختارونه.', 'جرّبوا اسماً', 'hoodie,text,chest'],
+    ['تطريز الشعارات', 'أرسلوا الملف أو صورة واضحة. نجهّز الشعار للماكينة في المحل، والسعر يشمل ذلك.', 'شاهدوا شعاركم مطرّزاً', 'polo,picture,left'],
+    ['تطريز القبّعات', 'على مقدّمة القبّعة. قبّعة واحدة لكم، أو واحدة لكلّ شخص في الفريق.', 'جرّبوا على قبّعة', 'cap,text,front'],
+    ['تطريز المناشف', 'اسم لهدية، أو أحرف أولى للبيت، أو شعار للعمل.', 'جرّبوا على منشفة', 'towel,text,front'],
+  ] },
+  fr: { h2: 'Noms, logos, casquettes et serviettes', items: [
+    ['Noms et initiales', 'Un seul nom sur une seule pièce suffit. En lettres latines ou arabes, dans le style de votre choix.', 'Essayer un nom', 'hoodie,text,chest'],
+    ['Broderie de logos', 'Envoyez le fichier ou une photo nette. Nous le préparons pour la machine sur place, et c’est compris dans le prix.', 'Voir votre logo brodé', 'polo,picture,left'],
+    ['Casquettes brodées', 'Sur le devant. Une casquette pour vous, ou une pour chaque personne de l’équipe.', 'Essayer sur une casquette', 'cap,text,front'],
+    ['Serviettes brodées', 'Un prénom pour un cadeau, des initiales pour la maison, un logo pour le travail.', 'Essayer sur une serviette', 'towel,text,front'],
+  ] },
+};
+/** Uniforms page: each place in the list shows itself on the piece. Same order as `place.items`. */
+const SHOWN = ['polo,picture,left', 'polo,picture,sleeve', 'polo,picture,back', 'cap,picture,front'];
+
 export function applyPages(PAGES) {
   for (const lang of ['en', 'fr', 'ar']) {
     // Uniforms page: keep the approved Launch 1 blocks (who it is for, what to tell us, process, 3 answers), add the rest.
@@ -95,9 +119,11 @@ export function applyPages(PAGES) {
       title: n.title, description: n.description, ctaLabel: old.ctaLabel,
       sections: [
         { ...by('pagehead'), eyebrow: n.eyebrow, h1: n.h1, lede: n.lede },
+        { t: 'tool', piece: 'polo', kind: 'picture' },
+        { t: 'order' },
         by('chips'),
         { t: 'list', ...n.supply },
-        { t: 'list', ...n.place },
+        { t: 'list', ...n.place, show: SHOWN },
         by('list'),
         by('process'),
         { t: 'twocol', cols: n.cols },
@@ -115,6 +141,10 @@ export function applyPages(PAGES) {
     const uCard = emb.cards.find((c) => c.key === 'uniforms');
     emb.cards = emb.cards.filter((c) => c.key !== 'uniforms');
     g.groups = [{ id: 'uniforms', title: s.gTitle, intro: s.gIntro, cards: [uCard] }, emb, tail];
+    // The tools stand right after the head of the page people come to from Google.
+    PAGES.embroidery[lang].sections.splice(1, 0, { t: 'tool', piece: 'hoodie', kind: 'text' });
+    PAGES.embroidery[lang].sections.splice(3, 0, { t: 'sorts', ...SORTS[lang] });
+    PAGES.alterations[lang].sections.splice(1, 0, { t: 'hem' });
     // Cross links to Uniforms from Embroidery and Alterations.
     for (const k of ['embroidery', 'alterations']) {
       const secs = PAGES[k][lang].sections, i = secs.findIndex((x) => x.t === 'faq');

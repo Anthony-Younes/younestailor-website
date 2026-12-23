@@ -2,6 +2,7 @@
 
 The owner saw this text in the concept (version 2) and approved it on 23 December 2026 at 14:02. It replaces the Home text of 26 October and 14 November 2026.
 Changed on 23 December 2026 at 15:56 on the owner's instruction: payment is cash or Whish; embroidery is whatever the customer can imagine, not only names and logos (`services.list.1`, `tool.note`, `visit.pay`, `faq.4.1`, `faq.7.1`).
+New with Decision 11 (waiting for the owner's approval): all rows `tool.*`, `team.again` and `say.again`.
 New on the real site, not in the concept: `services.list.*.pages` (links to the detail pages) and the Arabic and French picture descriptions (`*Alt`, `main`, `contactBar`, `fewer`, `more`, `piece`).
 Page title and description (`title`, `description`) are the ones that were live before; Decision 10 changes them in step 2.
 
@@ -65,6 +66,7 @@ Words in curly brackets are filled in by the page: {n} number or name, {d} date 
 | `team.many` | How many? | كم قطعة؟ | Combien ? |
 | `team.by` | Needed by | التاريخ المطلوب | Pour le |
 | `team.past` | That date has already passed. | هذا التاريخ مضى. | Cette date est déjà passée. |
+| `team.again` | Already have pieces from us? Order more of the same | لديكم قطع من عندنا؟ اطلبوا المزيد منها | Vous avez déjà des pièces de chez nous ? Commandez-en d’autres |
 | `team.send` | Ask for a team price | اطلبوا سعراً لفريقكم | Demander un prix pour l’équipe |
 | `team.note` | WhatsApp opens with your request already written. You get the price and a date before we start. | يُفتح واتساب وطلبكم مكتوب. تعرفون السعر والموعد قبل أن نبدأ. | WhatsApp s’ouvre avec votre demande déjà écrite. Vous avez le prix et une date avant que nous commencions. |
 | `team.fewer` | Fewer | أقلّ | Moins |
@@ -91,16 +93,8 @@ Words in curly brackets are filled in by the page: {n} number or name, {d} date 
 | `work.caps` | One cap with a name, or a shelf full with your logo. We supply them, or you bring your own. | قبّعة واحدة باسم، أو رفّ كامل بشعاركم. نؤمّنها لكم أو تحضرونها معكم. | Une casquette avec un nom ou toute une série avec votre logo. Nous les fournissons, ou vous apportez les vôtres. |
 | `work.capsLink` | Try a name on a cap | جرّبوا اسماً على قبّعة | Essayer un nom sur une casquette |
 | `work.capsAlt` | Green caps with an embroidered letter D on a shelf in the shop, above cones of thread | قبّعات خضراء مطرّزة بحرف D على رفّ في المحلّ، فوق بكرات الخيط | Casquettes vertes avec la lettre D brodée sur une étagère de l’atelier, au-dessus de cônes de fil |
-| `tool.title` | Your name or logo, on the piece you choose | اسمكم أو شعاركم على القطعة التي تختارونها | Votre nom ou votre logo, sur la pièce de votre choix |
+| `tool.title` | Your name, logo or drawing, on the piece you choose | اسمكم أو شعاركم أو رسمتكم على القطعة التي تختارونها | Votre nom, logo ou dessin, sur la pièce de votre choix |
 | `tool.piece` | Piece | القطعة | Pièce |
-| `tool.type` | Type a name | اكتبوا اسماً | Écrivez un nom |
-| `tool.sample` | Maya | ليلى | Élodie |
-| `tool.cloth` | Cloth | القماش | Tissu |
-| `tool.thread` | Thread | الخيط | Fil |
-| `tool.send` | Ask for this on WhatsApp | اطلبوه على واتساب | Demander sur WhatsApp |
-| `tool.note` | A sketch, not the final design. We can embroider anything else you imagine too: send us a picture. We supply these pieces, or you bring your own. We confirm the size with you before stitching. | هذا رسم تقريبي وليس التصميم النهائي. ويمكننا تطريز أيّ شيء آخر تتخيّلونه: أرسلوا لنا صورة. نؤمّن هذه القطع لكم أو تحضرون قطعتكم. نؤكّد معكم المقاس قبل التطريز. | Un croquis, pas le motif final. Nous brodons aussi tout ce que vous imaginez d’autre : envoyez-nous une image. Nous fournissons ces pièces, ou vous apportez la vôtre. Nous confirmons la taille avec vous avant de broder. |
-| `tool.far` | See the whole piece | شاهدوا القطعة كاملة | Voir la pièce entière |
-| `tool.near` | Come closer | اقتربوا | Se rapprocher |
 | `tool.pieces.0.0` | cap | cap | cap |
 | `tool.pieces.0.1` | Cap | قبّعة | Casquette |
 | `tool.pieces.0.2` | a cap | قبّعة | une casquette |
@@ -116,6 +110,39 @@ Words in curly brackets are filled in by the page: {n} number or name, {d} date 
 | `tool.pieces.4.0` | apron | apron | apron |
 | `tool.pieces.4.1` | Apron | مريول | Tablier |
 | `tool.pieces.4.2` | an apron | مريول | un tablier |
+| `tool.kind` | What do we sew? | ماذا نطرّز؟ | Que brodons-nous ? |
+| `tool.kinds.0.0` | text | text | text |
+| `tool.kinds.0.1` | A name or a text | اسم أو نصّ | Un nom ou un texte |
+| `tool.kinds.1.0` | picture | picture | picture |
+| `tool.kinds.1.1` | Your own picture | صورة من عندكم | Votre image |
+| `tool.type` | Type a name | اكتبوا اسماً | Écrivez un nom |
+| `tool.sample` | Maya | ليلى | Élodie |
+| `tool.stand` | Your logo | شعاركم | Votre logo |
+| `tool.look` | Lettering | الخطّ | Lettres |
+| `tool.looks.0` | Classic | كلاسيكي | Classique |
+| `tool.looks.1` | Script | يدوي | Script |
+| `tool.looks.2` | College | جامعي | Université |
+| `tool.looks.3` | Plain | بسيط | Simple |
+| `tool.looksAr.0` | Bold | عريض | Gras |
+| `tool.looksAr.1` | Ruqaa | رقعة | Ruqaa |
+| `tool.looksAr.2` | Kufi | كوفي | Koufi |
+| `tool.looksAr.3` | Naskh | نسخ | Naskh |
+| `tool.place` | Place | المكان | Emplacement |
+| `tool.places.front` | Front | الأمام | Devant |
+| `tool.places.left` | Left chest | الصدر، يساراً | Poitrine, à gauche |
+| `tool.places.right` | Right chest | الصدر، يميناً | Poitrine, à droite |
+| `tool.places.chest` | Chest | الصدر | Poitrine |
+| `tool.places.sleeve` | Sleeve | الكمّ | Manche |
+| `tool.places.back` | Back | الظهر | Dos |
+| `tool.size` | Size | الحجم | Taille |
+| `tool.sizes.0.0` | s | s | s |
+| `tool.sizes.0.1` | Small | صغير | Petit |
+| `tool.sizes.1.0` | m | m | m |
+| `tool.sizes.1.1` | Medium | وسط | Moyen |
+| `tool.sizes.2.0` | l | l | l |
+| `tool.sizes.2.1` | Large | كبير | Grand |
+| `tool.about` | About {w} × {h} cm | حوالى {w} × {h} سم | Environ {w} × {h} cm |
+| `tool.cloth` | Cloth | القماش | Tissu |
 | `tool.cloths.0.0` | #1c2b52 | #1c2b52 | #1c2b52 |
 | `tool.cloths.0.1` | Navy | كحلي | bleu marine |
 | `tool.cloths.1.0` | #223526 | #223526 | #223526 |
@@ -126,16 +153,46 @@ Words in curly brackets are filled in by the page: {n} number or name, {d} date 
 | `tool.cloths.3.1` | Black | أسود | noir |
 | `tool.cloths.4.0` | #dedcd7 | #dedcd7 | #dedcd7 |
 | `tool.cloths.4.1` | White | أبيض | blanc |
+| `tool.thread` | Thread | الخيط | Fil |
 | `tool.threads.0.0` | #f7f5f0 | #f7f5f0 | #f7f5f0 |
 | `tool.threads.0.1` | White | أبيض | blanc |
 | `tool.threads.1.0` | #d49a2f | #d49a2f | #d49a2f |
-| `tool.threads.1.1` | Gold | ذهبي | doré |
+| `tool.threads.1.1` | Gold | ذهبي | or |
 | `tool.threads.2.0` | #b3202c | #b3202c | #b3202c |
 | `tool.threads.2.1` | Red | أحمر | rouge |
 | `tool.threads.3.0` | #2f62b8 | #2f62b8 | #2f62b8 |
 | `tool.threads.3.1` | Blue | أزرق | bleu |
 | `tool.threads.4.0` | #201c1d | #201c1d | #201c1d |
 | `tool.threads.4.1` | Black | أسود | noir |
+| `tool.threads.5.0` | #2f6f45 | #2f6f45 | #2f6f45 |
+| `tool.threads.5.1` | Green | أخضر | vert |
+| `tool.threads.6.0` | #a7abb1 | #a7abb1 | #a7abb1 |
+| `tool.threads.6.1` | Silver | فضّي | argent |
+| `tool.threads.7.0` | #d8748e | #d8748e | #d8748e |
+| `tool.threads.7.1` | Pink | زهري | rose |
+| `tool.choose` | Choose a picture | اختاروا صورة | Choisir une image |
+| `tool.other` | Choose another picture | اختاروا صورة أخرى | Choisir une autre image |
+| `tool.try` | No picture at hand? Try this drawing | لا صورة معكم الآن؟ جرّبوا هذه الرسمة | Pas d’image sous la main ? Essayez ce dessin |
+| `tool.pick` | A logo, a drawing, a photo: PNG or JPG. It stays on this device. | شعار أو رسمة أو صورة، PNG أو JPG. تبقى على جهازكم. | Un logo, un dessin, une photo : PNG ou JPG. Elle reste sur cet appareil. |
+| `tool.colours` | Shown with {n} thread colours. The picture stays on this device; send it to us on WhatsApp. | عدد ألوان الخيط هنا: {n}. تبقى الصورة على جهازكم، أرسلوها لنا على واتساب. | Montrée avec {n} couleurs de fil. L’image reste sur cet appareil ; envoyez-la-nous sur WhatsApp. |
+| `tool.wrong.type` | We cannot read this file. Please choose a PNG or JPG picture. | تعذّرت قراءة هذا الملف. اختاروا صورة PNG أو JPG. | Nous ne pouvons pas lire ce fichier. Choisissez une image PNG ou JPG. |
+| `tool.wrong.big` | This picture is too large. Please choose one under 25 MB. | هذه الصورة كبيرة جداً. اختاروا صورة أصغر من 25 ميغابايت. | Cette image est trop lourde. Choisissez-en une de moins de 25 Mo. |
+| `tool.wrong.empty` | We could not find a shape in this picture. Try one with a plain background. | لم نجد شكلاً في هذه الصورة. جرّبوا صورة بخلفية موحّدة. | Nous n’avons pas trouvé de forme dans cette image. Essayez-en une sur fond uni. |
+| `tool.turn` | Turn it around | أديروا القطعة | Tourner la pièce |
+| `tool.far` | See the whole piece | شاهدوا القطعة كاملة | Voir la pièce entière |
+| `tool.near` | Come closer | اقتربوا أكثر | S’approcher |
+| `tool.keep` | Save the picture | احفظوا الصورة | Enregistrer l’image |
+| `tool.wait` | One moment | لحظة | Un instant |
+| `tool.send` | Ask for this on WhatsApp | اطلبوه على واتساب | Demander sur WhatsApp |
+| `tool.note` | A sketch, not the final design. We can embroider anything else you imagine too: send us a picture. We supply these pieces, or you bring your own. We confirm the size with you before stitching. | هذا رسم تقريبي وليس التصميم النهائي. ويمكننا تطريز أيّ شيء آخر تتخيّلونه: أرسلوا لنا صورة. نؤمّن هذه القطع لكم أو تحضرون قطعتكم. نؤكّد معكم المقاس قبل التطريز. | Un croquis, pas le motif final. Nous brodons aussi tout ce que vous imaginez d’autre : envoyez-nous une image. Nous fournissons ces pièces, ou vous apportez la vôtre. Nous confirmons la taille avec vous avant de broder. |
+| `tool.alt` | {p}, {c}, with “{n}” sewn in {t} thread | {p}، {c}، مع «{n}» بخيط {t} | {p}, {c}, avec « {n} » brodé en fil {t} |
+| `tool.altPicture` | {p}, {c}, with your picture sewn on it | {p}، {c}، مع صورتكم مطرّزة عليها | {p}, {c}, avec votre image brodée |
+| `tool.say.text` | Hello, I'd like {p} with "{n}" embroidered: {w}. Lettering: {l}. Cloth: {c}. Thread: {t}. How much is it? | مرحباً، أريد {p} مع تطريز «{n}»: {w}. الخطّ: {l}. القماش: {c}. الخيط: {t}. كم السعر؟ | Bonjour, je voudrais {p} avec « {n} » brodé : {w}. Lettres : {l}. Tissu : {c}. Fil : {t}. Combien cela coûte-t-il ? |
+| `tool.say.picture` | Hello, I'd like {p} with my own picture embroidered: {w}. Cloth: {c}. I will send the picture here. How much is it? | مرحباً، أريد {p} مع تطريز صورة من عندي: {w}. القماش: {c}. سأرسل الصورة هنا. كم السعر؟ | Bonjour, je voudrais {p} avec mon image brodée : {w}. Tissu : {c}. J’envoie l’image ici. Combien cela coûte-t-il ? |
+| `tool.say.where` | {a}, {m} | {a}، {m} | {a}, {m} |
+| `tool.say.size` | {m} | {m} | {m} |
+| `tool.say.about` | about {w} × {h} cm | حوالى {w} × {h} سم | environ {w} × {h} cm |
+| `tool.say.link` | My design: {u} | التصميم: {u} | Mon motif : {u} |
 | `tailoring.title` | Clothes you already own | ملابسكم التي تملكونها | Les vêtements que vous avez déjà |
 | `tailoring.text` | Bring the piece as it is. We check the fit on you when it needs it, and agree the price before we start. | أحضروا القطعة كما هي. نقيسها عليكم عند الحاجة، ونتّفق على السعر قبل أن نبدأ. | Apportez la pièce telle quelle. Essayage si nécessaire, puis accord sur le prix avant de commencer. |
 | `tailoring.label` | How much shorter? | كم نقصّره؟ | De combien raccourcir ? |
@@ -213,6 +270,7 @@ Words in curly brackets are filled in by the page: {n} number or name, {d} date 
 | `say.hem` | Hello, I have trousers to shorten by about {n} cm. Here is a photo: | مرحباً، عندي بنطال أريد تقصيره حوالي {n} سم. هذه صورته: | Bonjour, j’ai un pantalon à raccourcir d’environ {n} cm. Voici une photo : |
 | `say.job` | Hello, I have a piece for this: {j}. Here is a photo: | مرحباً، عندي قطعة تحتاج إلى: {j}. هذه صورتها: | Bonjour, j’ai une pièce pour ceci : {j}. Voici une photo : |
 | `say.name` | Hello, I'd like {p} with the name "{n}" embroidered. Cloth: {c}. Thread: {t}. How much is it? | مرحباً، أريد {p} مع تطريز الاسم «{n}». القماش: {c}. الخيط: {t}. كم السعر؟ | Bonjour, je voudrais {p} avec le nom « {n} » brodé. Tissu : {c}. Fil : {t}. Combien cela coûte-t-il ? |
+| `say.again` | Hello, we have embroidered pieces from you and need more of the same. Our name: __. Pieces: __. Here is a photo: | مرحباً، لدينا قطع مطرّزة من عندكم ونريد المزيد منها. اسمنا: __. عدد القطع: __. هذه صورة: | Bonjour, nous avons déjà des pièces brodées chez vous et il nous en faut d’autres. Notre nom : __. Pièces : __. Voici une photo : |
 | `say.each` | {n} {k} | {k} ({n}) | {n} {k} |
 | `say.piece` | Hello, I'd like {p} embroidered. Cloth: {c}. Thread: {t}. What I have in mind: | مرحباً، أريد تطريز {p}. القماش: {c}. الخيط: {t}. فكرتي: | Bonjour, je voudrais faire broder {p}. Tissu : {c}. Fil : {t}. Mon idée : |
 | `say.team` | Hello, we need uniforms with our logo: {k}. {by}Can you confirm the price and the date? I will send our logo here. | مرحباً، نحتاج إلى زيّ موحّد مع شعارنا: {k}. {by}هل يمكنكم تأكيد السعر والموعد؟ سأرسل شعارنا هنا. | Bonjour, nous avons besoin d’uniformes avec notre logo : {k}. Pou{by}vez-vous confirmer le prix et le délai ? J’envoie notre logo ici. |

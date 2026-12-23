@@ -5,7 +5,7 @@ Reviewed by GPT: approve with changes, all main points built. Built as Launch 3.
 Replaces the look of Decisions 02 and 03 and the Home text of 26 October and 14 November 2026. Site structure, addresses and redirects stay as they are.
 
 ## The look
-1. **One idea: the page sews.** The logo is sewn on red cloth on opening. A needle sews "Your logo" while the visitor scrolls. A name is sewn on a piece while the customer types it. Our own small program (`js/shop/`), no library.
+1. **One idea: the page sews.** The logo is sewn on red cloth on opening. A needle sews "Your logo" while the visitor scrolls. A name is sewn on a piece while the customer types it. Our own small program (`js/sew/`), no library.
 2. **Home, in this order:** first screen, three services as objects made of thread, how a logo gets sewn, uniforms for a team, real film and caps, shop window, tailoring with trousers and tape measure, hours and map, contact, questions.
 3. **All other pages** use the same colours, letters, buttons and scenes. Their texts did not change, except the titles below and the message each WhatsApp button starts with.
 4. **3D for the three service objects only.** Starts when the visitor scrolls, stops when idle, a still picture where the device has no WebGL2.

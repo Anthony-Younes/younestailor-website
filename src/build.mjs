@@ -3,7 +3,7 @@
 //
 // Words:  content-home.mjs (Home, visit scene, WhatsApp messages), content-pages.mjs + content-launch2.mjs (other pages), content-ui.mjs (facts, form).
 // Looks:  css/fonts.css + css/site.css on every page, css/home.css on Home, css/visit.css where the visit scene stands. All placed in the page itself.
-// Moves:  js/shop/home.js on Home, js/shop/page.js on the other pages.
+// Moves:  js/sew/home.js on Home, js/sew/page.js on the other pages.
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -12,7 +12,7 @@ import { FACTS, UI } from './content-ui.mjs';
 import { PATHS, PARENT, ALT, PAGES } from './content-pages.mjs';
 import { HOME } from './content-home.mjs';
 import { SIZES } from './content-launch2.mjs';
-import { esc, ltr, wa, waHref, drawings, visitScene, contactScene, questions } from './parts.mjs';
+import { esc, ltr, wa, waHref, drawings, visitScene, contactScene, questions, toolScene, toolWords, orderScene, hemScene } from './parts.mjs';
 import { renderHome, homeWords, HOME_NOSCRIPT } from './home.mjs';
 import { factSheet } from './llms.mjs';
 
@@ -74,7 +74,9 @@ function footer(key, lang) {
 }
 
 // ── sections of the inner pages ────────────────────────────────────────────
-const lines = (items) => `<ul class="lines">${items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>`;
+const lines = (items, show) => `<ul class="lines">${items.map((i, n) => `<li>${show ? shows(show[n], i, '') : esc(i)}</li>`).join('')}</ul>`;
+/** A link that puts a piece in the shop window of the same page: piece,kind,place. */
+const shows = (what, t, cls = ' go2') => `<a class="seam${cls}" href="#tool" data-show="${what}">${esc(t)}</a>`;
 const plain = (lang) => `<ul class="plain">${UI[lang].trio.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>`;
 const note = (t, cls = 'note') => (t ? `<p class="${cls}">${esc(t)}</p>` : '');
 const stitched = (href, t, cls = 'go2') => `<a class="seam ${cls}" href="${esc(href)}">${esc(t)}</a>`;
@@ -86,7 +88,7 @@ function crumbs(key, lang) {
   return `<nav class="crumbs" aria-label="Breadcrumb"><ol>${chain.map((k) => (k === key ? `<li><span aria-current="page">${esc(name(k))}</span></li>` : `<li><a href="${url(k, lang)}">${esc(name(k))}</a></li>`)).join('')}</ol></nav>`;
 }
 
-/** The service objects alone, drawn once with js/shop/thread.js. */
+/** The service objects alone, drawn once with js/sew/thread.js. */
 const THING = { uniforms: [634, 660], embroidery: [482, 660], tailoring: [660, 515] };
 const thing = (n, extra) => `<img class="thing" src="${SEWN}${n}.webp" alt="" width="${THING[n][0]}" height="${THING[n][1]}"${extra} decoding="async">`;
 
@@ -104,13 +106,15 @@ ${s.trio ? plain(lang) : ''}</div>
 ${media}</div></section>`;
 }
 
-const sWords = (s, key, lang) => `<section class="words navy pad"><div class="w"><h2>${esc(s.h2)}</h2><ul>${s.items.map(([, t]) => `<li>${esc(t)}</li>`).join('')}</ul>${note(s.note)}${key === 'embroidery' ? `<p>${stitched(url('home', lang) + '#tool', HOME[lang].services.list[1].link[1])}</p>` : ''}</div></section>`;
+const sWords = (s, key, lang) => `<section class="words navy pad"><div class="w"><h2>${esc(s.h2)}</h2><ul>${s.items.map(([, t]) => `<li>${esc(t)}</li>`).join('')}</ul>${note(s.note)}${key === 'embroidery' ? `<p>${stitched('#tool', HOME[lang].services.list[1].link[1])}</p>` : ''}</div></section>`;
 
 /** "More about …" for each service page, as on Home. */
 const more = (lang) => Object.fromEntries(HOME[lang].services.list.flatMap((x) => x.pages));
 const PAIR = { alterations: 'repairs', repairs: 'alterations' };
 const sList = (s, key, lang) => `<section class="white light pad"><div class="w duo"><div><h2>${esc(s.h2)}</h2>${s.intro ? `<p>${esc(s.intro)}</p>` : ''}${PAIR[key] ? `<p>${stitched(url(PAIR[key], lang), more(lang)[PAIR[key]])}</p>` : ''}</div><div>${lines(s.items)}${note(s.note)}</div></div></section>`;
-const sLists = (run) => `<section class="white light pad"><div class="w cols">${run.map((s) => `<div><h2>${esc(s.h2)}</h2>${lines(s.items)}${note(s.note)}</div>`).join('')}</div></section>`;
+const sLists = (run) => `<section class="white light pad"><div class="w cols">${run.map((s) => `<div><h2>${esc(s.h2)}</h2>${lines(s.items, s.show)}${note(s.note)}</div>`).join('')}</div></section>`;
+/** Four short texts beside a real order; each one opens the shop window on its piece. */
+const sSorts = (s, key, lang) => `<section class="sorts cotton light pad"><div class="w g"><img src="${WORK}caps.webp" alt="${esc(HOME[lang].work.capsAlt)}" width="576" height="460" loading="lazy" decoding="async"><div><h2>${esc(s.h2)}</h2><div class="four">${s.items.map(([h, p, a, what]) => `<div><h3>${esc(h)}</h3><p>${esc(p)}</p>${shows(what, a)}</div>`).join('')}</div></div></div></section>`;
 
 function sSteps(s, key, lang) {
   const base = s.which === 'tailoring' ? UI[lang].processTailoring : UI[lang].processEmbroidery;
@@ -190,7 +194,8 @@ ${text('f-deadline-e', 'deadline', f.deadline, '', by)}</fieldset>
 }
 
 const RENDER = {
-  pagehead: sHead, chips: sWords, process: sSteps, timeline: sWedding, compare: sCompare, restoration: sOlder, twocol: sTwo, videos: sFilms, links: sNext, groups: sGroups, visitfull: sVisitFull,
+  pagehead: sHead, chips: sWords, sorts: sSorts, process: sSteps, timeline: sWedding, compare: sCompare, restoration: sOlder, twocol: sTwo, videos: sFilms, links: sNext, groups: sGroups, visitfull: sVisitFull,
+  tool: (s, key, lang) => toolScene(lang, s), order: (s, key, lang) => orderScene(lang), hem: (s, key, lang) => `<section class="tail light">${hemScene(lang, `<h2>${esc(HOME[lang].services.list[2].link[1])}</h2>`)}</section>`,
   visit: (s, key, lang) => visitScene(lang), faq: (s, key) => questions(s.h2, s.items, key === 'services' ? 'white' : 'cotton'),
 };
 function inner(key, lang, page) {
@@ -272,15 +277,18 @@ function jsonld(key, lang, page) {
 
 // ── page ───────────────────────────────────────────────────────────────────
 const css = (...files) => files.map((f) => fs.readFileSync(path.join(ROOT, 'css', f + '.css'), 'utf8')).join('\n').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s*\n\s*/g, ' ').replace(/\s*([{};,>])\s*/g, '$1').replace(/;}/g, '}').replace(/: /g, ':').trim();
-const CSS = { home: css('fonts', 'site', 'home', 'visit'), visit: css('fonts', 'site', 'visit'), page: css('fonts', 'site') };
+const CSS = { home: css('fonts', 'site', 'tools', 'home', 'visit'), visit: css('fonts', 'site', 'visit'), page: css('fonts', 'site'), tools: css('fonts', 'site', 'tools'), toolsvisit: css('fonts', 'site', 'tools', 'visit') };
+const TOOLS = ['tool', 'order', 'hem'], has = (page, t) => page.sections.some((s) => s.t === t), hasTools = (page) => TOOLS.some((t) => has(page, t));
 const hasVisit = (page) => page.sections.some((s) => s.t === 'visit' || s.t === 'visitfull');
+/** Only the words that the tools on this page need. */
+function pageWords(lang, page) { const { say, tailoring } = HOME[lang], out = { say: {} }; if (has(page, 'tool')) { out.tool = toolWords(lang); Object.assign(out.say, { name: say.name, piece: say.piece }); } if (has(page, 'order')) Object.assign(out.say, { team: say.team, each: say.each, by: say.by }); if (has(page, 'hem')) { out.cm = tailoring.cm; Object.assign(out.say, { hem: say.hem, tailoring: say.tailoring }); } return out; }
 const json = (o) => JSON.stringify(o).replace(/</g, '\\u003c');
 
 function head(key, lang, page) {
   const u = UI[lang], home = key === 'home', pageUrl = abs(key, lang), card = `${SITE}/assets/og-card-2.jpg`;
   const letters = lang === 'ar' ? ['lalezar-ar-400', 'plexarabic-ar-400', 'hanken-latin-var'] : ['besley-latin-var', 'hanken-latin-var'];
-  const scripts = home ? ['home', 'stitch', 'hours', 'visit', 'press'] : ['page', 'visit', 'hours', 'press'], m = HEAD[key];
-  const words = { ...(home ? homeWords(lang) : { days: HOME[lang].days, now: HOME[lang].now }), closed: FACTS.closed };
+  const scripts = home ? ['home', 'stitch', 'hours', 'visit', 'press', 'order', 'tool', 'cut', 'flag', 'cloth', 'design', 'digit', 'away'] : ['page', 'visit', 'hours', 'press'], m = HEAD[key];
+  const words = { ...(home ? homeWords(lang) : { days: HOME[lang].days, now: HOME[lang].now, ...(hasTools(page) ? pageWords(lang, page) : {}) }), closed: FACTS.closed };
   return `<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${esc(page.title)}</title>
@@ -294,12 +302,12 @@ ${[...LANGS.map((l) => [l, l]), ['x-default', 'en']].map(([h, l]) => `<link rel=
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="/assets/icon-192.png" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest">
 ${letters.map((f) => `<link rel="preload" href="/assets/fonts/${f}.woff2" as="font" type="font/woff2" crossorigin>`).join('')}
-<style>${CSS[home ? 'home' : hasVisit(page) ? 'visit' : 'page']}</style>
-<noscript><style>${home ? HOME_NOSCRIPT : '.clock,#copy,.form,.gmap .frame button{display:none!important}'}</style></noscript>
+<style>${CSS[home ? 'home' : hasTools(page) ? (hasVisit(page) ? 'toolsvisit' : 'tools') : hasVisit(page) ? 'visit' : 'page']}</style>
+<noscript><style>${home ? HOME_NOSCRIPT : '.clock,#copy,.form,.gmap .frame button,.tool,a.go2[href$="#tool"],#order>:not(.btn,.note,.again),.tail:has(.hem){display:none!important}.lines a[href$="#tool"]{background:none!important;pointer-events:none}'}</style></noscript>
 <script type="application/ld+json">${jsonld(key, lang, page)}</script>
 <script type="application/json" id="words">${json(words)}</script>
-${scripts.map((f) => `<link rel="modulepreload" href="/js/shop/${f}.js">`).join('')}
-<script type="module" src="/js/shop/${scripts[0]}.js"></script>`;
+${scripts.map((f) => `<link rel="modulepreload" href="/js/sew/${f}.js">`).join('')}
+<script type="module" src="/js/sew/${scripts[0]}.js"></script>`;
 }
 
 function renderPage(key, lang) {
