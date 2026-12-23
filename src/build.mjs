@@ -153,6 +153,8 @@ ${contactScene(lang)}
 <section class="gmap white light"><div class="frame" data-map data-src="${esc(FACTS.mapEmbed)}" data-title="${esc(UI[lang].map.title)}"><button class="btn" type="button">${esc(UI[lang].map.load)}</button><span class="note">${esc(UI[lang].map.note)}</span></div>
 <div class="side"><div><h2>${esc(s.areasTitle)}</h2><p>${s.areas.map(esc).join(lang === 'ar' ? '، ' : ', ')}</p></div><div><h2>${esc(s.reviews.h)}</h2><p>${esc(s.reviews.p)}</p>${stitched(FACTS.gbp, s.reviews.link)}</div></div></section>`;
 
+/** Where a logo can go on each piece of the list: 0 chest, 1 sleeve, 2 back, 3 cap front. */
+const ITEM_AT = ['012', '012', '0', '012', '012', '012', '012', '3', '', '', '0123'];
 function sEnquire(key, lang, page) {
   const u = UI[lang], f = u.form, svc = page.cta === 'general' ? 'other' : page.cta;
   const branchOf = (x) => (x === 'alterations' || x === 'repairs' ? 'tailoring' : x === 'embroidery' || x === 'uniforms' ? 'embroidery' : 'other'), b = branchOf(svc);
@@ -171,10 +173,10 @@ ${hinted(text('f-garment', 'garment', f.garment), 'f-garment-hint', f.garmentHin
 <div class="field"><label for="f-job">${esc(f.job)}</label><textarea id="f-job" name="job" rows="3" aria-describedby="f-job-hint" data-label="${esc(f.job)}"></textarea><p class="hint" id="f-job-hint">${esc(f.jobHint)}</p></div>
 ${text('f-deadline-t', 'deadline', f.deadline, '', by)}</fieldset>
 <fieldset class="branch" data-branch="embroidery"${hid('embroidery')}><legend class="vh">${esc(u.groups.embroidery)}</legend>
-<div class="field"><label for="f-item">${esc(f.item)}</label><select id="f-item" name="item" data-label="${esc(f.item)}"><option value=""></option>${f.items.map((i) => `<option>${esc(i)}</option>`).join('')}</select></div>
+<div class="field"><label for="f-item">${esc(f.item)}</label><select id="f-item" name="item" data-label="${esc(f.item)}"><option value=""></option>${f.items.map((i, n) => `<option data-at="${ITEM_AT[n]}">${esc(i)}</option>`).join('')}</select></div>
 <div class="field"><label for="f-qty">${esc(f.quantity)}</label><input id="f-qty" name="quantity" type="text" inputmode="numeric" autocomplete="off" data-label="${esc(f.quantity)}"><label class="check"><input type="checkbox" name="qtyunsure" data-unsure data-label="${esc(f.quantity)}" value="${esc(f.notSure)}"><span>${esc(f.notSure)}</span></label></div>
 <fieldset class="field"><legend>${esc(f.blank)}</legend>${tick('radio', 'blank', f.blankSupply, f.blank)}${tick('radio', 'blank', f.blankOwn, f.blank)}</fieldset>
-<fieldset class="field" data-only="uniforms"${only}><legend>${esc(f.placement)}</legend>${f.placements.map((p) => tick('checkbox', 'placement', p, f.placement)).join('')}</fieldset>
+<fieldset class="field" data-only="uniforms"${only}><legend>${esc(f.placement)}</legend>${f.placements.map((p, n) => tick('checkbox', 'placement', p, f.placement).replace('<label', `<label data-at="${n}"`)).join('')}</fieldset>
 <fieldset class="field" data-only="uniforms"${only}><label for="f-sizes">${esc(SIZES[lang][0])}</label><textarea id="f-sizes" name="sizes" rows="2" aria-describedby="f-sizes-hint" data-label="${esc(SIZES[lang][0].replace(/ \(.*\)/, ''))}"></textarea><p class="hint" id="f-sizes-hint">${esc(SIZES[lang][1])}</p></fieldset>
 ${hinted(text('f-stitch', 'stitch', f.stitch), 'f-stitch-hint', f.stitchHint)}
 <label class="check"><input type="checkbox" name="artwork" value="${esc(f.artworkHelp)}" data-label="${esc(f.artworkHelp)}" data-flag><span>${esc(f.artworkHelp)}</span></label>

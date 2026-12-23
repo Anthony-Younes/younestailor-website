@@ -64,6 +64,7 @@ Words in curly brackets are filled in by the page: {n} number or name, {d} date 
 | `team.pieces` | Which pieces? | أيّ قطع؟ | Quelles pièces ? |
 | `team.many` | How many? | كم قطعة؟ | Combien ? |
 | `team.by` | Needed by | التاريخ المطلوب | Pour le |
+| `team.past` | That date has already passed. | هذا التاريخ مضى. | Cette date est déjà passée. |
 | `team.send` | Ask for a team price | اطلبوا سعراً لفريقكم | Demander un prix pour l’équipe |
 | `team.note` | WhatsApp opens with your request already written. You get the price and a date before we start. | يُفتح واتساب وطلبكم مكتوب. تعرفون السعر والموعد قبل أن نبدأ. | WhatsApp s’ouvre avec votre demande déjà écrite. Vous avez le prix et une date avant que nous commencions. |
 | `team.fewer` | Fewer | أقلّ | Moins |
@@ -197,6 +198,8 @@ Words in curly brackets are filled in by the page: {n} number or name, {d} date 
 | `now.range` | {a} to {b} | {a} حتى {b} | {a} à {b} |
 | `now.until` | Closes at {t} | نغلق عند {t} | Ferme à {t} |
 | `now.soon.one` | Closes in {n} minute | نغلق بعد دقيقة | Ferme dans {n} minute |
+| `now.soon.two` |  | نغلق بعد دقيقتين |  |
+| `now.soon.few` |  | نغلق بعد {n} دقائق |  |
 | `now.soon.other` | Closes in {n} minutes | نغلق بعد {n} دقيقة | Ferme dans {n} minutes |
 | `now.today` | Opens today at {t} | نفتح اليوم عند {t} | Ouvre aujourd’hui à {t} |
 | `now.tomorrow` | Opens tomorrow at {t} | نفتح غداً عند {t} | Ouvre demain à {t} |
@@ -210,7 +213,7 @@ Words in curly brackets are filled in by the page: {n} number or name, {d} date 
 | `say.hem` | Hello, I have trousers to shorten by about {n} cm. Here is a photo: | مرحباً، عندي بنطال أريد تقصيره حوالي {n} سم. هذه صورته: | Bonjour, j’ai un pantalon à raccourcir d’environ {n} cm. Voici une photo : |
 | `say.job` | Hello, I have a piece for this: {j}. Here is a photo: | مرحباً، عندي قطعة تحتاج إلى: {j}. هذه صورتها: | Bonjour, j’ai une pièce pour ceci : {j}. Voici une photo : |
 | `say.name` | Hello, I'd like {p} with the name "{n}" embroidered. Cloth: {c}. Thread: {t}. How much is it? | مرحباً، أريد {p} مع تطريز الاسم «{n}». القماش: {c}. الخيط: {t}. كم السعر؟ | Bonjour, je voudrais {p} avec le nom « {n} » brodé. Tissu : {c}. Fil : {t}. Combien cela coûte-t-il ? |
-| `say.team` | Hello, we need uniforms with our logo. Pieces: {k}. How many: {n}. {by}Can you confirm the price and the date? I will send our logo here. | مرحباً، نحتاج إلى زيّ موحّد مع شعارنا. القطع: {k}. العدد: {n}. {by}هل يمكنكم تأكيد السعر والموعد؟ سأرسل شعارنا هنا. | Bonjour, nous avons besoin d’uniformes avec notre logo. Pièces : {k}. Nombre : {n}. Pou{by}vez-vous confirmer le prix et le délai ? J’envoie notre logo ici. |
+| `say.each` | {n} {k} | {k} ({n}) | {n} {k} |
+| `say.piece` | Hello, I'd like {p} embroidered. Cloth: {c}. Thread: {t}. What I have in mind: | مرحباً، أريد تطريز {p}. القماش: {c}. الخيط: {t}. فكرتي: | Bonjour, je voudrais faire broder {p}. Tissu : {c}. Fil : {t}. Mon idée : |
+| `say.team` | Hello, we need uniforms with our logo: {k}. {by}Can you confirm the price and the date? I will send our logo here. | مرحباً، نحتاج إلى زيّ موحّد مع شعارنا: {k}. {by}هل يمكنكم تأكيد السعر والموعد؟ سأرسل شعارنا هنا. | Bonjour, nous avons besoin d’uniformes avec notre logo : {k}. Pou{by}vez-vous confirmer le prix et le délai ? J’envoie notre logo ici. |
 | `say.by` | Needed by: {d}. | التاريخ المطلوب: {d}. | r le : {d}. Pou |
-| `now.soon.two` |  | نغلق بعد دقيقتين |  |
-| `now.soon.few` |  | نغلق بعد {n} دقائق |  |

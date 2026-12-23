@@ -6,9 +6,9 @@
 
 // Uniforms quote form: optional size list (GPT review, 14 Nov).
 export const SIZES = {
-  en: ['Sizes and quantities (optional)', 'For example: 4 M, 6 L, 2 XL. You can also send the list in WhatsApp.'],
-  fr: ['Tailles et quantités (facultatif)', 'Par exemple : 4 M, 6 L, 2 XL. Vous pouvez aussi envoyer la liste dans WhatsApp.'],
-  ar: ['المقاسات والكميات (اختياري)', 'مثلاً: 4 M، 6 L، 2 XL. يمكنكم أيضاً إرسال اللائحة عبر واتساب.'],
+  en: ['Sizes and quantities (optional)', 'For example: polos 4 M, 6 L; aprons 5. You can also send the list in WhatsApp.'],
+  fr: ['Tailles et quantités (facultatif)', 'Par exemple : polos 4 M, 6 L ; tabliers 5. Vous pouvez aussi envoyer la liste dans WhatsApp.'],
+  ar: ['المقاسات والكميات (اختياري)', 'مثلاً: بولو 4 M و6 L، مراييل 5. يمكنكم أيضاً إرسال اللائحة عبر واتساب.'],
 };
 
 const UNI = {

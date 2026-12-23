@@ -23,6 +23,14 @@ if (form) {
     form.querySelectorAll('[data-only]').forEach((f) => off(f, f.dataset.only !== service.value));
     form.querySelectorAll('[data-note]').forEach((p) => { p.hidden = p.dataset.note !== branch; });
   };
+  // a cap has no sleeve: only the places that the chosen piece has
+  const item = form.querySelector('#f-item'), spots = [...form.querySelectorAll('[data-at] input')], where = spots[0]?.closest('fieldset');
+  const place = () => {
+    const at = item.selectedOptions[0]?.dataset.at ?? '0123';
+    spots.forEach((s) => { const l = s.closest('label'); l.hidden = !at.includes(l.dataset.at); if (l.hidden) s.checked = false; });
+    where.classList.toggle('none', !at);
+  };
+  if (where) { item.addEventListener('change', place); place(); }
   service.addEventListener('change', apply); apply();
 
   const unsure = form.querySelector('[data-unsure]'), qty = form.querySelector('#f-qty');
