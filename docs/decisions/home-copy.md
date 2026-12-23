@@ -1,6 +1,7 @@
 # Home page text, approved
 
 The owner saw this text in the concept (version 2) and approved it on 23 December 2026 at 14:02. It replaces the Home text of 26 October and 14 November 2026.
+Changed on 23 December 2026 at 15:56 on the owner's instruction: payment is cash or Whish; embroidery is whatever the customer can imagine, not only names and logos (`services.list.1`, `tool.note`, `visit.pay`, `faq.4.1`, `faq.7.1`).
 New on the real site, not in the concept: `services.list.*.pages` (links to the detail pages) and the Arabic and French picture descriptions (`*Alt`, `main`, `contactBar`, `fewer`, `more`, `piece`).
 Page title and description (`title`, `description`) are the ones that were live before; Decision 10 changes them in step 2.
 
@@ -31,8 +32,8 @@ Words in curly brackets are filled in by the page: {n} number or name, {d} date 
 | `services.list.0.pages.0.1` | More about uniforms | المزيد عن الزيّ الموحّد | Les uniformes en détail |
 | `services.list.1.key` | embroidery | embroidery | embroidery |
 | `services.list.1.name` | Embroidery | التطريز | Broderie |
-| `services.list.1.short` | Names, initials and logos | أسماء وأحرف أولى وشعارات | Noms, initiales et logos |
-| `services.list.1.text` | Names, initials and logos on tees, hoodies, caps and towels. Bring your own piece or we supply it. One piece is enough. | أسماء وأحرف أولى وشعارات على التيشيرت والهودي والقبّعات والمناشف. أحضروا قطعتكم أو نؤمّنها لكم. قطعة واحدة تكفي. | Noms, initiales et logos sur t-shirts, sweats, casquettes et serviettes. Apportez votre pièce ou nous la fournissons. Une seule suffit. |
+| `services.list.1.short` | Names, logos, or anything you can imagine | أسماء وشعارات، أو أيّ شيء تتخيّلونه | Noms, logos, ou tout ce que vous imaginez |
+| `services.list.1.text` | A name, a logo, a drawing: whatever you can imagine, we can embroider it on tees, hoodies, caps and towels. Bring your own piece or we supply it. One piece is enough. | اسم أو شعار أو رسمة: كلّ ما تتخيّلونه نطرّزه لكم على التيشيرت والهودي والقبّعات والمناشف. أحضروا قطعتكم أو نؤمّنها لكم. قطعة واحدة تكفي. | Un nom, un logo, un dessin : ce que vous imaginez, nous le brodons sur t-shirts, sweats, casquettes et serviettes. Apportez votre pièce ou nous la fournissons. Une seule suffit. |
 | `services.list.1.link.0` | #tool | #tool | #tool |
 | `services.list.1.link.1` | Try a name | جرّبوا اسماً | Essayer un nom |
 | `services.list.1.pages.0.0` | embroidery | embroidery | embroidery |
@@ -96,7 +97,7 @@ Words in curly brackets are filled in by the page: {n} number or name, {d} date 
 | `tool.cloth` | Cloth | القماش | Tissu |
 | `tool.thread` | Thread | الخيط | Fil |
 | `tool.send` | Ask for this on WhatsApp | اطلبوه على واتساب | Demander sur WhatsApp |
-| `tool.note` | A sketch, not the final design. We supply these pieces, or you bring your own. We confirm the size with you before stitching. | هذا رسم تقريبي وليس التصميم النهائي. نؤمّن هذه القطع لكم أو تحضرون قطعتكم. نؤكّد معكم المقاس قبل التطريز. | Un croquis, pas le motif final. Nous fournissons ces pièces, ou vous apportez la vôtre. Nous confirmons la taille avec vous avant de broder. |
+| `tool.note` | A sketch, not the final design. We can embroider anything else you imagine too: send us a picture. We supply these pieces, or you bring your own. We confirm the size with you before stitching. | هذا رسم تقريبي وليس التصميم النهائي. ويمكننا تطريز أيّ شيء آخر تتخيّلونه: أرسلوا لنا صورة. نؤمّن هذه القطع لكم أو تحضرون قطعتكم. نؤكّد معكم المقاس قبل التطريز. | Un croquis, pas le motif final. Nous brodons aussi tout ce que vous imaginez d’autre : envoyez-nous une image. Nous fournissons ces pièces, ou vous apportez la vôtre. Nous confirmons la taille avec vous avant de broder. |
 | `tool.far` | See the whole piece | شاهدوا القطعة كاملة | Voir la pièce entière |
 | `tool.near` | Come closer | اقتربوا | Se rapprocher |
 | `tool.pieces.0.0` | cap | cap | cap |
@@ -152,7 +153,7 @@ Words in curly brackets are filled in by the page: {n} number or name, {d} date 
 | `visit.hours` | Monday to Saturday, 09:00 to 19:00. Closed Sunday. | من الاثنين إلى السبت، 09:00 حتى 19:00. الأحد مغلق. | Du lundi au samedi, 9 h à 19 h. Fermé le dimanche. |
 | `visit.near` | Blat, near Best Buy Market | بلاط، قرب Best Buy Market | Blat, près de Best Buy Market |
 | `visit.address` | Blat, Jbeil (Byblos) District, Mount Lebanon, Lebanon | بلاط، قضاء جبيل، جبل لبنان، لبنان | Blat, caza de Jbeil (Byblos), Mont-Liban, Liban |
-| `visit.pay` | Parking available. Cash only. | يتوفّر موقف للسيارات. الدفع نقداً فقط. | Parking disponible. Paiement en espèces uniquement. |
+| `visit.pay` | Parking available. Cash or Whish. | يتوفّر موقف للسيارات. الدفع نقداً أو عبر Whish. | Parking disponible. Paiement en espèces ou par Whish. |
 | `visit.go` | Get directions | افتحوا الاتجاهات | Ouvrir l’itinéraire |
 | `visit.copy` | Copy the address | انسخوا العنوان | Copier l’adresse |
 | `visit.google` | See it on Google Maps | شاهدوه على خرائط Google | Voir sur Google Maps |
@@ -175,13 +176,13 @@ Words in curly brackets are filled in by the page: {n} number or name, {d} date 
 | `faq.3.0` | How long does it take? | كم يستغرق العمل؟ | Quels sont les délais ? |
 | `faq.3.1` | It depends on the job. We give you a date when you bring it in, or with the quote. | يعتمد على العمل. نعطيكم موعداً عندما تحضرون القطعة، أو مع السعر. | Cela dépend du travail. On vous donne une date au dépôt, ou avec le devis. |
 | `faq.4.0` | What can you embroider? | ماذا يمكنكم أن تطرّزوا؟ | Que pouvez-vous broder ? |
-| `faq.4.1` | Names, initials, text and logos, in Arabic too, on tees, polos, hoodies, caps, towels and uniforms. | أسماء وأحرف أولى ونصوص وشعارات، بالعربية أيضاً، على التيشيرت والبولو والهودي والقبّعات والمناشف والزيّ الموحّد. | Des noms, initiales, textes et logos, en arabe aussi, sur t-shirts, polos, sweats, casquettes, serviettes et uniformes. |
+| `faq.4.1` | Whatever you can imagine, not only names and logos: a drawing, a symbol, a pattern or a few words, in Arabic too. We stitch on tees, polos, hoodies, caps, towels and uniforms. | كلّ ما تتخيّلونه، لا الأسماء والشعارات فقط: رسمة أو رمز أو نقشة أو بضع كلمات، بالعربية أيضاً. نطرّز على التيشيرت والبولو والهودي والقبّعات والمناشف والزيّ الموحّد. | Tout ce que vous imaginez, pas seulement des noms et des logos : un dessin, un symbole, un motif ou quelques mots, en arabe aussi. Nous brodons sur t-shirts, polos, sweats, casquettes, serviettes et uniformes. |
 | `faq.5.0` | Is there a minimum order for embroidery? | هل هناك حدّ أدنى لطلب التطريز؟ | Y a-t-il un minimum de commande pour la broderie ? |
 | `faq.5.1` | No. One piece is fine. | لا. قطعة واحدة تكفي. | Non. Une seule pièce suffit. |
 | `faq.6.0` | Do you make clothes from scratch? | هل تفصّلون ملابس جديدة؟ | Confectionnez-vous des vêtements ? |
 | `faq.6.1` | No, we work on clothes you already own. For embroidery and uniforms we supply ready-made items: polos, shirts, aprons, chef jackets, tees, hoodies, caps and towels. | لا، نعمل على الملابس التي عندكم. للتطريز والزيّ الموحّد نؤمّن قطعاً جاهزة: قمصان بولو وقمصان ومراييل وسترات طهاة وتيشيرتات وهوديات وقبّعات ومناشف. | Non, nous travaillons sur les vêtements que vous avez déjà. Pour la broderie et les uniformes, nous fournissons des articles prêts à porter : polos, chemises, tabliers, vestes de cuisine, t-shirts, sweats, casquettes et serviettes. |
 | `faq.7.0` | How do I pay? | ما طرق الدفع؟ | Quels moyens de paiement acceptez-vous ? |
-| `faq.7.1` | Cash only. | الدفع نقداً فقط. | En espèces uniquement. |
+| `faq.7.1` | Cash or Whish. | نقداً أو عبر Whish. | En espèces ou par Whish. |
 | `slogan` | Tailoring · Embroidery · Uniforms | خياطة · تطريز · زيّ موحّد | Couture · Broderie · Uniformes |
 | `days.0` | Monday | الاثنين | Lundi |
 | `days.1` | Tuesday | الثلاثاء | Mardi |
@@ -210,6 +211,6 @@ Words in curly brackets are filled in by the page: {n} number or name, {d} date 
 | `say.job` | Hello, I have a piece for this: {j}. Here is a photo: | مرحباً، عندي قطعة تحتاج إلى: {j}. هذه صورتها: | Bonjour, j’ai une pièce pour ceci : {j}. Voici une photo : |
 | `say.name` | Hello, I'd like {p} with the name "{n}" embroidered. Cloth: {c}. Thread: {t}. How much is it? | مرحباً، أريد {p} مع تطريز الاسم «{n}». القماش: {c}. الخيط: {t}. كم السعر؟ | Bonjour, je voudrais {p} avec le nom « {n} » brodé. Tissu : {c}. Fil : {t}. Combien cela coûte-t-il ? |
 | `say.team` | Hello, we need uniforms with our logo. Pieces: {k}. How many: {n}. {by}Can you confirm the price and the date? I will send our logo here. | مرحباً، نحتاج إلى زيّ موحّد مع شعارنا. القطع: {k}. العدد: {n}. {by}هل يمكنكم تأكيد السعر والموعد؟ سأرسل شعارنا هنا. | Bonjour, nous avons besoin d’uniformes avec notre logo. Pièces : {k}. Nombre : {n}. Pou{by}vez-vous confirmer le prix et le délai ? J’envoie notre logo ici. |
-| `say.by` | Needed by: {d}.  | التاريخ المطلوب: {d}.  | r le : {d}. Pou |
+| `say.by` | Needed by: {d}. | التاريخ المطلوب: {d}. | r le : {d}. Pou |
 | `now.soon.two` |  | نغلق بعد دقيقتين |  |
 | `now.soon.few` |  | نغلق بعد {n} دقائق |  |

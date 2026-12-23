@@ -70,7 +70,7 @@ export const PAGES = {
             { key: 'alterations', text: 'The fit corrected by hand and checked on you.', bullets: ['Hems on trousers, skirts, dresses and sleeves', 'Waists and side seams taken in or let out', 'Suits and blazers tapered', 'Wedding and formal wear fittings'] },
             { key: 'repairs', text: 'Fixed so the garment goes back into use.', bullets: ['Zips, buttons, hooks and snaps', 'Seams and linings', 'Tears, snags and moth holes', 'Older and inherited pieces'] },
           ] },
-          { id: 'embroidery', title: 'Embroidery', intro: 'Names, initials, text and logos, stitched in the shop.', trio: true, cards: [
+          { id: 'embroidery', title: 'Embroidery', intro: 'Names, logos, or anything you can imagine, stitched in the shop.', trio: true, cards: [
             { key: 'embroidery', text: 'Single pieces welcome. Bring your own item or we supply the blank.', bullets: ['Tees, polos, hoodies and sweaters', 'Caps, stitched in-house', 'Towels, uniforms and bags', 'Designs digitised in-house'] },
             { key: 'uniforms', text: 'For schools, clubs, restaurants and companies.', bullets: ['Quantities and mixed sizes', 'Chest, sleeve, back or cap front', 'Preview before stitching on request', 'No minimum order'] },
           ] },
@@ -93,7 +93,7 @@ export const PAGES = {
             { key: 'alterations', text: 'La coupe corrigée à la main et vérifiée sur vous.', bullets: ['Ourlets de pantalons, jupes, robes et manches', 'Tailles et coutures latérales reprises ou élargies', 'Costumes et vestes ajustés', 'Essayages de mariage et de cérémonie'] },
             { key: 'repairs', text: 'Réparé pour que le vêtement reprenne du service.', bullets: ['Fermetures, boutons, agrafes et pressions', 'Coutures et doublures', 'Accrocs, fils tirés et trous de mites', 'Pièces anciennes et héritées'] },
           ] },
-          { id: 'embroidery', title: 'Broderie', intro: 'Noms, initiales, textes et logos, brodés à l’atelier.', trio: true, cards: [
+          { id: 'embroidery', title: 'Broderie', intro: 'Noms, logos, ou tout ce que vous imaginez, brodés à l’atelier.', trio: true, cards: [
             { key: 'embroidery', text: 'À partir d’une pièce. Apportez votre article ou choisissez un article fourni par l’atelier.', bullets: ['T-shirts, polos, sweats et pulls', 'Casquettes, brodées sur place', 'Serviettes, uniformes et sacs', 'Motifs numérisés sur place'] },
             { key: 'uniforms', text: 'Pour écoles, clubs, restaurants et entreprises.', bullets: ['Quantités et tailles mélangées', 'Poitrine, manche, dos ou devant de casquette', 'Aperçu avant broderie sur demande', 'Pas de minimum de commande'] },
           ] },
@@ -116,7 +116,7 @@ export const PAGES = {
             { key: 'alterations', text: 'ضبط القَصّة باليد والتأكّد منها عليكم.', bullets: ['تقصير البنطلونات والتنانير والفساتين والأكمام', 'تضييق أو توسيع الخصر والجوانب', 'ضبط البدلات والسترات', 'قياسات أثواب الأعراس والسهرات'] },
             { key: 'repairs', text: 'تصليح يعيد القطعة إلى الاستعمال.', bullets: ['سحّابات، أزرار، كبّاسات ومشابك', 'خياطات وبطانات', 'شقوق وخيوط مسحوبة وثقوب العثّ', 'القطع القديمة والموروثة'] },
           ] },
-          { id: 'embroidery', title: 'التطريز', intro: 'أسماء وأحرف أولى ونصوص وشعارات، نطرّزها في المحل.', trio: true, cards: [
+          { id: 'embroidery', title: 'التطريز', intro: 'أسماء وشعارات، أو أيّ شيء تتخيّلونه، نطرّزه في المحل.', trio: true, cards: [
             { key: 'embroidery', text: 'القطعة الواحدة مرحّب بها. أحضروا قطعتكم أو نؤمّنها لكم.', bullets: ['تي شيرت، بولو، هودي وكنزات', 'قبّعات، نطرّزها في المحل', 'مناشف، زيّ موحّد وحقائب', 'تحويل التصاميم رقمياً في المحل'] },
             { key: 'uniforms', text: 'للمدارس والنوادي والمطاعم والشركات.', bullets: ['كمّيات ومقاسات مختلفة', 'الصدر، الكمّ، الظهر أو مقدّمة القبّعة', 'معاينة قبل التطريز عند الطلب', 'لا حدّ أدنى للطلب'] },
           ] },
@@ -421,20 +421,21 @@ export const PAGES = {
     cta: 'embroidery',
     en: {
       title: 'Custom embroidery in Byblos, Lebanon | Younes Tailor',
-      description: 'Names, initials, text and logos embroidered in Blat, Byblos. Blanks supplied or bring your own. One price, design and setup included. No minimum order.',
+      description: 'Names, logos or anything you can imagine, embroidered in Blat, Byblos. Blanks supplied or bring your own. One price, design and setup included. No minimum order.',
       ctaLabel: 'Request a quote',
       sections: [
-        { t: 'pagehead', eyebrow: 'Embroidery', h1: 'Embroidery', lede: 'Names, initials, text and logos stitched in the shop. Bring your own item or we supply the blank.', video: 2, trio: true },
+        { t: 'pagehead', eyebrow: 'Embroidery', h1: 'Embroidery', lede: 'A name, a logo, a drawing: whatever you can imagine, we can embroider it. Bring your own item or we supply the blank.', video: 2, trio: true },
         { t: 'chips', eyebrow: 'What we stitch on', h2: 'What we stitch on', items: [
           ['t-shirt', 'Tees'], ['t-shirt', 'Polos'], ['coat-hanger', 'Hoodies'], ['coat-hanger', 'Sweaters'], ['baseball-cap', 'Caps'], ['check', 'Towels'], ['users-three', 'Uniforms'], ['check', 'Bags'],
         ], note: 'Caps are stitched in-house, on our own machine.' },
         { t: 'twocol', cols: [
           { eyebrow: 'Your item or ours', h2: 'Blanks supplied, or bring your own', p: 'We can supply tees, hoodies, sweaters, caps, towels and uniforms. Or bring the piece you already have and we stitch on that.' },
-          { eyebrow: 'What we stitch', h2: 'Names, text, logos, your artwork', p: 'Names, initials, short text, logos and your own artwork. Every design is digitised in-house, so a logo file or a photo of handwriting becomes a stitch file here.' },
+          { eyebrow: 'What we stitch', h2: 'Whatever you can imagine', p: 'Names, initials and logos, but also drawings, symbols, patterns and handwriting. Send a picture or describe your idea. Every design is digitised in-house, so it becomes a stitch file here.' },
         ] },
         { t: 'process', which: 'embroidery' },
         { t: 'videos', eyebrow: 'In the shop', h2: 'The machine at work', clips: ['letters', 3] },
         { t: 'faq', eyebrow: 'Questions', h2: 'About embroidery', items: [
+          ['Do you only embroider names and logos?', 'No. We can embroider whatever you can imagine: a drawing, a symbol, a pattern, a few words. Send a picture or describe it on WhatsApp.'],
           ['Is there a minimum order?', 'No. One piece is fine.'],
           ['Do you charge separately for the design or digitising?', 'No. One price, design and setup included.'],
           ['Can I see the design before you stitch?', 'Yes. Ask for a preview and we show it to you before stitching.'],
@@ -445,20 +446,21 @@ export const PAGES = {
     },
     fr: {
       title: 'Broderie personnalisée à Byblos, Liban | Younes Tailor',
-      description: 'Noms, initiales, textes et logos brodés à Blat, Byblos. Article fourni par l’atelier ou le vôtre. Un seul prix, création et préparation comprises. Sans minimum de commande.',
+      description: 'Noms, logos ou tout ce que vous imaginez, brodés à Blat, Byblos. Article fourni ou le vôtre. Un seul prix, création et préparation comprises. Sans minimum de commande.',
       ctaLabel: 'Demander un devis',
       sections: [
-        { t: 'pagehead', eyebrow: 'Broderie', h1: 'Broderie', lede: 'Noms, initiales, textes et logos brodés à l’atelier. Apportez votre article ou choisissez un article fourni par l’atelier.', video: 2, trio: true },
+        { t: 'pagehead', eyebrow: 'Broderie', h1: 'Broderie', lede: 'Un nom, un logo, un dessin : ce que vous imaginez, nous le brodons. Apportez votre article ou choisissez un article fourni par l’atelier.', video: 2, trio: true },
         { t: 'chips', eyebrow: 'Supports', h2: 'Sur quoi on brode', items: [
           ['t-shirt', 'T-shirts'], ['t-shirt', 'Polos'], ['coat-hanger', 'Sweats à capuche'], ['coat-hanger', 'Pulls'], ['baseball-cap', 'Casquettes'], ['check', 'Serviettes'], ['users-three', 'Uniformes'], ['check', 'Sacs'],
         ], note: 'Les casquettes sont brodées sur place, sur notre propre machine.' },
         { t: 'twocol', cols: [
           { eyebrow: 'Votre article ou le nôtre', h2: 'Un article de l’atelier, ou le vôtre', p: 'L’atelier peut fournir t-shirts, sweats, pulls, casquettes, serviettes et uniformes. Ou apportez la pièce que vous avez déjà et on brode dessus.' },
-          { eyebrow: 'Ce qu’on brode', h2: 'Noms, textes, logos, votre visuel', p: 'Noms, initiales, textes courts, logos et vos propres visuels. Chaque motif est numérisé sur place : un fichier de logo ou la photo d’une écriture devient un fichier de broderie ici.' },
+          { eyebrow: 'Ce qu’on brode', h2: 'Tout ce que vous imaginez', p: 'Des noms, des initiales et des logos, mais aussi des dessins, des symboles, des motifs et des écritures. Envoyez une image ou décrivez votre idée. Chaque motif est numérisé sur place et devient ici un fichier de broderie.' },
         ] },
         { t: 'process', which: 'embroidery' },
         { t: 'videos', eyebrow: 'À l’atelier', h2: 'La machine en marche', clips: ['letters', 3] },
         { t: 'faq', eyebrow: 'Questions', h2: 'À propos de la broderie', items: [
+          ['Brodez-vous seulement des noms et des logos ?', 'Non. Nous brodons tout ce que vous imaginez : un dessin, un symbole, un motif, quelques mots. Envoyez une image ou décrivez votre idée sur WhatsApp.'],
           ['Y a-t-il un minimum de commande ?', 'Non. Une seule pièce suffit.'],
           ['Facturez-vous la création ou la numérisation à part ?', 'Non. Un seul prix, création et préparation comprises.'],
           ['Puis-je voir le motif avant la broderie ?', 'Oui. Demandez un aperçu et on vous le montre avant de broder.'],
@@ -469,20 +471,21 @@ export const PAGES = {
     },
     ar: {
       title: 'تطريز أسماء وشعارات على الملابس في جبيل | خياطة يونس',
-      description: 'تطريز أسماء وأحرف أولى ونصوص وشعارات في بلاط، جبيل. نؤمّن القطعة أو تحضرونها. سعر واحد يشمل التصميم والتجهيز، من دون حدّ أدنى للطلب.',
+      description: 'أسماء وشعارات وكلّ ما تتخيّلونه، نطرّزه في بلاط، جبيل. نؤمّن القطعة أو تحضرونها. سعر واحد يشمل التصميم والتجهيز، من دون حدّ أدنى للطلب.',
       ctaLabel: 'اطلبوا عرض سعر',
       sections: [
-        { t: 'pagehead', eyebrow: 'التطريز', h1: 'التطريز', lede: 'أسماء وأحرف أولى ونصوص وشعارات نطرّزها في المحل. أحضروا قطعتكم أو نؤمّنها لكم.', video: 2, trio: true },
+        { t: 'pagehead', eyebrow: 'التطريز', h1: 'التطريز', lede: 'اسم أو شعار أو رسمة: كلّ ما تتخيّلونه نطرّزه لكم. أحضروا قطعتكم أو نؤمّنها لكم.', video: 2, trio: true },
         { t: 'chips', eyebrow: 'القطع', h2: 'على ماذا نطرّز', items: [
           ['t-shirt', 'تي شيرت'], ['t-shirt', 'بولو'], ['coat-hanger', 'هودي'], ['coat-hanger', 'كنزات'], ['baseball-cap', 'قبّعات'], ['check', 'مناشف'], ['users-three', 'زيّ موحّد'], ['check', 'حقائب'],
         ], note: 'القبّعات نطرّزها في المحل، على ماكينتنا.' },
         { t: 'twocol', cols: [
           { eyebrow: 'قطعتكم أو قطعتنا', h2: 'نؤمّن القطعة، أو تحضرونها', p: 'يمكننا تأمين تي شيرت وهودي وكنزات وقبّعات ومناشف وزيّ موحّد. أو أحضروا القطعة التي لديكم ونطرّز عليها.' },
-          { eyebrow: 'ماذا نطرّز', h2: 'أسماء، نصوص، شعارات وتصاميمكم', p: 'أسماء وأحرف أولى ونصوص قصيرة وشعارات وتصاميمكم الخاصة. نحوّل كلّ تصميم رقمياً في المحل، فيصبح ملف الشعار أو صورة الخطّ اليدوي ملفّ تطريز هنا.' },
+          { eyebrow: 'ماذا نطرّز', h2: 'كلّ ما تتخيّلونه', p: 'أسماء وأحرف أولى وشعارات، وأيضاً رسومات ورموز ونقوش وخطّ يدوي. أرسلوا صورة أو صفوا لنا فكرتكم. نحوّل كلّ تصميم رقمياً في المحل، فيصبح ملفّ تطريز هنا.' },
         ] },
         { t: 'process', which: 'embroidery' },
         { t: 'videos', eyebrow: 'في المحل', h2: 'الماكينة أثناء العمل', clips: ['letters', 3] },
         { t: 'faq', eyebrow: 'أسئلة', h2: 'عن التطريز', items: [
+          ['هل تطرّزون الأسماء والشعارات فقط؟', 'لا. نطرّز كلّ ما تتخيّلونه: رسمة أو رمز أو نقشة أو بضع كلمات. أرسلوا صورة أو صفوا لنا فكرتكم على واتساب.'],
           ['هل هناك حدّ أدنى للطلب؟', 'لا. قطعة واحدة تكفي.'],
           ['هل تحتسبون كلفة التصميم أو التحويل الرقمي على حدة؟', 'لا. سعر واحد يشمل التصميم والتجهيز.'],
           ['هل يمكنني رؤية التصميم قبل التطريز؟', 'نعم. اطلبوا معاينة ونريكم إيّاها قبل التطريز.'],
@@ -588,14 +591,14 @@ export const PAGES = {
             { key: 'repairs', text: 'Zips, seams, linings and older pieces.' },
           ] },
           { id: 'embroidery', title: 'Embroidery', cards: [
-            { key: 'embroidery', text: 'Names, initials, text and logos. No minimum order.' },
+            { key: 'embroidery', text: 'Names, logos, or anything you can imagine. No minimum order.' },
             { key: 'uniforms', text: 'Schools, clubs, restaurants and companies.' },
           ] },
         ] },
         { t: 'visit' },
         { t: 'faq', eyebrow: 'Questions', h2: 'About the shop', items: [
           ['Are you a new shop?', 'Yes. Younes Tailor opened in 2025 in Blat. We are a small, independent neighbourhood tailor.'],
-          ['What do you do?', 'Alterations and repairs, including wedding fittings and careful work on older pieces, plus embroidery of names, initials, text and logos.'],
+          ['What do you do?', 'Alterations and repairs, including wedding fittings and careful work on older pieces, plus embroidery of names, logos or anything else you can imagine.'],
           ['Do you make clothes from scratch?', 'Not on the tailoring side: we work on clothes you already own. For embroidery we can supply the blank garment.'],
           ['What languages can I be served in?', 'Arabic, French and English.'],
         ] },
@@ -613,14 +616,14 @@ export const PAGES = {
             { key: 'repairs', text: 'Fermetures, coutures, doublures et pièces anciennes.' },
           ] },
           { id: 'embroidery', title: 'Broderie', cards: [
-            { key: 'embroidery', text: 'Noms, initiales, textes et logos. Pas de minimum.' },
+            { key: 'embroidery', text: 'Noms, logos, ou tout ce que vous imaginez. Pas de minimum.' },
             { key: 'uniforms', text: 'Écoles, clubs, restaurants et entreprises.' },
           ] },
         ] },
         { t: 'visit' },
         { t: 'faq', eyebrow: 'Questions', h2: 'À propos de l’atelier', items: [
           ['L’atelier est-il nouveau ?', 'Oui. Younes Tailor a ouvert en 2025 à Blat. C’est un petit atelier de quartier indépendant.'],
-          ['Que faites-vous ?', 'Des retouches et des réparations, dont les essayages de mariage et le travail soigné sur les pièces anciennes, et la broderie de noms, initiales, textes et logos.'],
+          ['Que faites-vous ?', 'Des retouches et des réparations, dont les essayages de mariage et le travail soigné sur les pièces anciennes, et la broderie de noms, de logos ou de tout ce que vous imaginez.'],
           ['Faites-vous des vêtements sur mesure ?', 'Pas en couture : nous travaillons sur les vêtements que vous avez déjà. En broderie, l’atelier peut fournir l’article.'],
           ['Quelles langues parle-t-on à l’atelier ?', 'Arabe, français et anglais.'],
         ] },
@@ -638,14 +641,14 @@ export const PAGES = {
             { key: 'repairs', text: 'سحّابات، خياطات، بطانات وقطع قديمة.' },
           ] },
           { id: 'embroidery', title: 'التطريز', cards: [
-            { key: 'embroidery', text: 'أسماء، أحرف أولى، نصوص وشعارات. لا حدّ أدنى للطلب.' },
+            { key: 'embroidery', text: 'أسماء وشعارات، أو أيّ شيء تتخيّلونه. لا حدّ أدنى للطلب.' },
             { key: 'uniforms', text: 'مدارس، نوادٍ، مطاعم وشركات.' },
           ] },
         ] },
         { t: 'visit' },
         { t: 'faq', eyebrow: 'أسئلة', h2: 'عن المحل', items: [
           ['هل المحل جديد؟', 'نعم. افتُتحت خياطة يونس عام 2025 في بلاط. نحن خيّاط حيّ صغير ومستقلّ.'],
-          ['ماذا تعملون؟', 'التعديل والتصليح، ومنها قياسات الأعراس والعناية بالقطع القديمة، إضافة إلى تطريز الأسماء والأحرف الأولى والنصوص والشعارات.'],
+          ['ماذا تعملون؟', 'التعديل والتصليح، ومنها قياسات الأعراس والعناية بالقطع القديمة، إضافة إلى تطريز الأسماء والشعارات وكلّ ما تتخيّلونه.'],
           ['هل تفصّلون ملابس جديدة؟', 'ليس في قسم الخياطة: نعمل على ملابس تملكونها. أما للتطريز فيمكننا تأمين القطعة.'],
           ['بأيّ لغة يمكنني التحدّث؟', 'العربية والفرنسية والإنكليزية.'],
         ] },
@@ -666,7 +669,7 @@ export const PAGES = {
           reviews: { h: 'Google reviews', p: 'We do not publish ratings or testimonials on this site. If we have worked on something for you, a Google review helps neighbours find us.', link: 'Open our Google Business Profile' } },
         { t: 'faq', eyebrow: 'Questions', h2: 'About visiting', items: [
           ['Is there parking near the shop?', 'Parking available.'],
-          ['How do I pay?', 'Cash only.'],
+          ['How do I pay?', 'Cash or Whish.'],
           ['Do I need an appointment?', 'Walk-ins are welcome during opening hours. For a wedding outfit, a large embroidery order or a bigger job, message us first so we can set time aside.'],
           ['Do you serve customers outside Blat?', 'Yes. Customers come from Byblos, Amchit, Halat, Fidar and other towns. If you are further away, send a photo first and we will tell you whether the trip is worth it.'],
         ] },
@@ -682,7 +685,7 @@ export const PAGES = {
           reviews: { h: 'Avis Google', p: 'Nous ne publions ni notes ni témoignages sur ce site. Si nous avons travaillé pour vous, un avis Google aide vos voisins à nous trouver.', link: 'Voir notre fiche Google' } },
         { t: 'faq', eyebrow: 'Questions', h2: 'Pour venir', items: [
           ['Peut-on se garer près de l’atelier ?', 'Parking disponible.'],
-          ['Quels moyens de paiement acceptez-vous ?', 'En espèces uniquement.'],
+          ['Quels moyens de paiement acceptez-vous ?', 'En espèces ou par Whish.'],
           ['Faut-il un rendez-vous ?', 'Vous pouvez passer sans rendez-vous pendant les heures d’ouverture. Pour une tenue de mariage, une grosse commande de broderie ou un travail important, écrivez-nous avant pour qu’on vous réserve du temps.'],
           ['Recevez-vous des clients hors de Blat ?', 'Oui. Des clients viennent de Byblos, Amchit, Halat, Fidar et d’autres villages. Si vous êtes plus loin, envoyez d’abord une photo et on vous dira si le trajet en vaut la peine.'],
         ] },
@@ -698,7 +701,7 @@ export const PAGES = {
           reviews: { h: 'تقييمات Google', p: 'لا ننشر تقييمات أو شهادات على هذا الموقع. إن كنّا عملنا لكم شيئاً، تقييمكم على Google يساعد الجيران على إيجادنا.', link: 'صفحتنا على Google' } },
         { t: 'faq', eyebrow: 'أسئلة', h2: 'عن الزيارة', items: [
           ['هل يوجد موقف سيارات قرب المحل؟', 'يتوفّر موقف للسيارات.'],
-          ['ما طرق الدفع؟', 'الدفع نقداً فقط.'],
+          ['ما طرق الدفع؟', 'نقداً أو عبر Whish.'],
           ['هل أحتاج إلى موعد؟', 'تفضّلوا من دون موعد خلال ساعات العمل. لثوب عرس أو طلب تطريز كبير أو عمل أكبر، راسلونا قبلها لنخصّص لكم وقتاً.'],
           ['هل تخدمون زبائن من خارج بلاط؟', 'نعم. يأتي زبائن من جبيل وعمشيت وحالات والفيدار وبلدات أخرى. إن كنتم أبعد، أرسلوا صورة أولاً ونقول لكم إن كانت الزيارة تستحقّ.'],
         ] },

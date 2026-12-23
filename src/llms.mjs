@@ -22,7 +22,8 @@ ${link('repairs', 'Repairs and mending')}
 - Hours (Asia/Beirut): ${h.visit.hours}
 - Phone and WhatsApp: ${FACTS.phoneDisplay}
 - Email: ${FACTS.email}
-- ${h.visit.pay}
+- ${h.visit.pay} Whish is Whish Money, the Lebanese e-wallet.
+- Embroidery is not limited to names and logos: customers can bring any design or idea, as a picture or in words.
 - Areas served: ${PAGES.visit.en.sections.find((s) => s.t === 'visitfull').areas.join(', ')}
 - The shop supplies ready-made garments for embroidery and uniforms: polos, shirts, aprons, chef jackets, tees, hoodies, sweaters, caps and towels. Customers can also bring their own.
 - It does not sew clothes or uniforms from scratch.
