@@ -4,6 +4,7 @@ import { digitise, cloth, sew } from './stitch.js';
 import { fill } from './hours.js';
 import { visit } from './visit.js';
 import { press } from './press.js';
+import { order } from './order.js';
 
 const $ = (id) => document.getElementById(id), lang = document.documentElement.lang, rtl = lang === 'ar';
 const W = JSON.parse($('words').textContent), WA = 'https://wa.me/9613128413?text=', SEWN = '/assets/sewn/';
@@ -112,6 +113,7 @@ function name() {
 function serve(i) {
   const same = i === service; service = i; if (flat) flat.src = `${SEWN}service-${i}.webp`;
   if (S3 && !same) { tags.forEach((b) => b.classList.add('off')); clearTimeout(naming); naming = setTimeout(name, still ? 0 : 420); }
+  document.querySelectorAll('.which button').forEach((b, j) => b.setAttribute('aria-pressed', i === j));
   rows.forEach((l, j) => { l.classList.toggle('on', i === j); l.querySelector('h3 a').setAttribute('aria-expanded', i === j); });
 }
 rows.forEach((l, i) => {
@@ -125,7 +127,9 @@ const start3d = async () => {
   if (started) return; started = true;
   const { stage } = await import('./stage.js'); S3 = await stage($('stage'), { still, onPick: serve }).catch(() => null);
   if (!S3) { flat = Object.assign(new Image(), { alt: '', id: 'stage', className: 'flat' }); $('stage').replaceWith(flat); serve(service); return; } // no WebGL on this device: a still of the same object
-  $('box').append(...tags); $('services').classList.add('live'); if (service) S3.pick(service, false); name(); once($('stage'), () => S3.show(), 0.35);
+  $('box').append(...tags); $('services').classList.add('live');
+  const which = document.createElement('div'); which.className = 'tabs which'; which.setAttribute('role', 'group'); // phones: three plain names, nothing on top of them
+  which.append(...rows.map((l, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = l.querySelector('h3 a').textContent; b.setAttribute('aria-pressed', i === service); b.onclick = () => { serve(i); S3.pick(i, false); }; return b; })); $('box').before(which); if (service) S3.pick(service, false); name(); once($('stage'), () => S3.show(), 0.35);
 };
 once($('stage'), start3d, 0.2); addEventListener('scroll', start3d, { once: true, passive: true }); // not while the first screen is still loading
 
@@ -135,7 +139,7 @@ let win = null, wait; const later = (f, ms) => { clearTimeout(wait); wait = setT
 const typed = () => $('name').value.trim(), state = () => ({ item: on('pieces').dataset.v, cloth: on('cloths').dataset.c, thread: on('threads').dataset.c, text: typed() || W.sample });
 function farLabel(f) { $('far').textContent = f ? W.near : W.far; $('far').dataset.far = f ? 1 : ''; }
 async function dressUp(move, ms) { if (isAr(typed())) await document.fonts.load('40px Lalezar', 'نور'); win?.show(state(), move, ms); farLabel(false); }
-function send() { chat($('send'), fill(W.say.name, { n: typed() || '…', p: on('pieces').dataset.say, c: on('cloths').title, t: on('threads').title })); }
+function send() { chat($('send'), fill(typed() ? W.say.name : W.say.piece, { n: typed(), p: on('pieces').dataset.say, c: on('cloths').title, t: on('threads').title })); } // no name typed: the visitor finishes the sentence in WhatsApp
 for (const id of ['pieces', 'cloths', 'threads']) group(id).forEach((b, i, all) => b.addEventListener('click', () => {
   const was = all.indexOf(on(id)); if (was === i) return; all.forEach((o) => o.setAttribute('aria-pressed', o === b));
   dressUp(id === 'pieces' ? (i < was ? 'prev' : 'next') : 'none', id === 'cloths' ? 0 : 1000); send();
@@ -146,17 +150,8 @@ $('try').addEventListener('submit', (e) => { e.preventDefault(); dressUp('none',
 $('far').addEventListener('click', () => { const f = !$('far').dataset.far; win?.step(f); farLabel(f); });
 near($('win'), async () => { const { shopWindow } = await import('./window.js'); await Promise.all([document.fonts.load('700 40px Besley'), rtl || isAr(typed()) ? document.fonts.load('40px Lalezar', 'نور') : 0]); win = shopWindow($('win'), { still, phone: () => phone.matches }); win.first(state()); once($('win'), () => dressUp('in', 1500), 0.4); });
 
-/* ── An order for a team: pieces, number, date, and the message writes itself ── */
-const whole = () => Math.max(1, Math.min(999, Math.round(+$('many').value) || 1));
-function order() {
-  const v = $('by').value, d = v && new Date(v + 'T12:00').toLocaleDateString({ en: 'en-GB', ar: 'ar-LB-u-nu-latn', fr: 'fr-FR' }[lang], { day: 'numeric', month: 'long', year: 'numeric' });
-  const k = group('kinds').filter((b) => b.getAttribute('aria-pressed') === 'true').map((b) => b.textContent).join(rtl ? '، ' : ', ') || '…';
-  chat($('team-send'), fill(W.say.team, { k, n: whole(), by: d ? fill(W.say.by, { d }) : '' }));
-}
-group('kinds').forEach((b) => b.addEventListener('click', () => { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); order(); }));
-const add = (d) => { const v = +$('many').value || 0; $('many').value = Math.max(1, Math.min(999, d > 0 ? (v < 10 ? v + 1 : v + 5) : v <= 10 ? v - 1 : v - 5)); order(); };
-$('more').onclick = () => add(1); $('less').onclick = () => add(-1); $('many').oninput = $('by').oninput = order; $('many').onchange = () => { $('many').value = whole(); order(); };
-$('by').min = new Date(Date.now() + 7200000).toISOString().slice(0, 10); $('order').addEventListener('submit', (e) => e.preventDefault());
+/* ── An order for a team ── */
+order($('order'), { W, lang, chat });
 
 /* ── Trousers: the tape says how much, the table shows it ───────────── */
 let table = null; const cms = () => String(+$('cm').value).replace('.', lang === 'fr' ? ',' : '.');
@@ -170,7 +165,7 @@ const film = document.querySelector('.work video'); film.removeAttribute('contro
 if (!still) new IntersectionObserver(([e]) => e.isIntersecting ? film.play().catch(() => {}) : film.pause(), { threshold: 0.2 }).observe(film);
 let wide = innerWidth; addEventListener('resize', () => { if (innerWidth === wide) return; wide = innerWidth; later(() => { openPage(0); dressUp('none', 0); sceneBuild(); onScroll(); S3?.resize(); name(); table?.size(); }, 200); });
 
-visit({ still, W, lang }); press({ still }); lean(); length(); order(); send();
+visit({ still, W, lang }); press({ still }); lean(); length(); send();
 serve(Math.max(0, rows.findIndex((l) => '#' + l.id === location.hash)));
 await Promise.all([logo.decode(), document.fonts.load('700 40px Besley'), rtl ? document.fonts.load('40px Lalezar', 'نور') : 0]);
 await openPage(2600);

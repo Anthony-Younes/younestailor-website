@@ -13,8 +13,8 @@ export const HOME_NOSCRIPT = `.tool,.pin canvas,.hero canvas,.box,.clock,#copy,a
 
 /** What the scripts need to know, in this page's language only. */
 export function homeWords(lang) {
-  const h = HOME[lang], { hem, tailoring, name, team, by } = h.say;
-  return { days: h.days, now: h.now, word: h.logo.word, sample: h.tool.sample, cm: h.tailoring.cm, near: h.tool.near, far: h.tool.far, say: { hem, tailoring, name, team, by } };
+  const h = HOME[lang], { hem, tailoring, name, piece, team, each, by } = h.say;
+  return { days: h.days, now: h.now, word: h.logo.word, sample: h.tool.sample, cm: h.tailoring.cm, near: h.tool.near, far: h.tool.far, say: { hem, tailoring, name, piece, team, each, by } };
 }
 
 export function renderHome(lang, { url, langLinks }) {
@@ -61,9 +61,9 @@ ${L.steps.map(([t, p], i) => `<li${i ? '' : ' class="on"'}><h3>${esc(t)}</h3><p>
 <div class="w g">
 <div><h2>${esc(T.title)}</h2><p>${esc(T.text)}</p></div>
 <form id="order">
-<fieldset><legend>${esc(T.pieces)}</legend><div class="picks" id="kinds">${T.kinds.map(([k, t], i) => pick(k, esc(t), !i)).join('')}</div></fieldset>
-<div><label for="many">${esc(T.many)}</label><div class="step"><button type="button" id="less" aria-label="${esc(T.fewer)}">−</button><input id="many" type="number" inputmode="numeric" min="1" max="999" value="20"><button type="button" id="more" aria-label="${esc(T.more)}">+</button></div></div>
-<div><label for="by">${esc(T.by)}</label><input id="by" type="date"></div>
+<fieldset><legend>${esc(T.pieces)}</legend><div class="picks" id="kinds">${T.kinds.map(([k, t]) => pick(k, esc(t), false)).join('')}</div></fieldset>
+<div class="counts" role="group" aria-label="${esc(T.many)}">${T.kinds.map(([k, t]) => `<div hidden data-k="${esc(t)}"><label for="n-${k}">${esc(t)}</label><div class="step"><button type="button" aria-label="${esc(`${t}: ${T.fewer}`)}">−</button><input id="n-${k}" type="number" inputmode="numeric" min="1" max="999" value="1"><button type="button" aria-label="${esc(`${t}: ${T.more}`)}">+</button></div></div>`).join('')}</div>
+<div><label for="by">${esc(T.by)}</label><input id="by" type="date" aria-describedby="late"><p class="late" id="late" role="alert" hidden>${esc(T.past)}</p></div>
 <a class="btn" id="team-send" ${wa(lang, 'uniforms')}>${esc(T.send)}</a>
 <p class="note">${esc(T.note)}</p>
 </form>

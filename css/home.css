@@ -160,6 +160,9 @@
 .tag.off {
   opacity: 0;
 }
+.tabs.which {
+  display: none;
+}
 .tag::after {
   inset: auto 8px 2px;
   height: 2px;
@@ -224,13 +227,21 @@
     padding: 44px var(--side) 0;
     font-size: 38px;
   }
+  .serve .in {
+    grid-template-areas: "h" "w" "c" "l";
+  }
+  .live .tabs.which {
+    display: flex;
+    justify-content: space-between;
+    grid-area: w;
+    margin: 14px var(--side) 0;
+  }
   .box {
-    height: 108vw;
-    max-height: 58svh;
-    min-height: 0;
+    height: min(84vw, 40svh);
+    min-height: 210px;
   }
   .tag {
-    font-size: min(16px, 4.3vw);
+    display: none;
   }
   .live .sv li:not(.on) {
     display: none;
@@ -241,6 +252,9 @@
   .sv h3 a {
     font-size: 36px;
     padding-block: 7px;
+  }
+  .live .sv h3 {
+    display: none;
   }
 }
 
@@ -379,6 +393,20 @@
   color: var(--navy);
   box-shadow: none;
 }
+.counts {
+  flex: 1 0 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 32px;
+}
+.counts:not(:has(> :not([hidden]))) {
+  display: none;
+}
+.late {
+  margin-top: 8px;
+  font-size: 16px;
+  font-weight: 600;
+}
 .step {
   display: flex;
   align-items: center;
@@ -437,8 +465,14 @@
     grid-template-columns: auto minmax(0, 1fr);
     gap: 24px 18px;
   }
-  #order :is(fieldset, .note) {
+  #order :is(fieldset, .note, .counts, .counts + div) {
     grid-column: 1/-1;
+  }
+  .counts > div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex: 1 0 100%;
   }
   #order .btn {
     grid-column: 1/-1;

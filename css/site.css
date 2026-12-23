@@ -869,7 +869,8 @@ h4 {
 .form .btn {
   justify-self: start;
 }
-[hidden] {
+[hidden],
+fieldset.none {
   display: none !important;
 }
 
