@@ -10,6 +10,7 @@ const W = JSON.parse($('words').textContent), WA = 'https://wa.me/9613128413?tex
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches, phone = matchMedia('(max-width: 900px)');
 const chat = (a, text) => { a.href = WA + encodeURIComponent(text); };
 
+const breathe = () => new Promise((done) => setTimeout(done)); // between two heavy steps, so a slow phone can answer a tap
 const logo = new Image(); logo.src = SEWN + 'logo.svg';
 const layer = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
 const mask = (w, h, draw) => { const x = layer(w, h).getContext('2d', { willReadFrequently: true }); draw(x); return x.getImageData(0, 0, w, h); };
@@ -19,10 +20,10 @@ const isAr = (s) => /[\u0600-\u06ff]/.test(s), face = (ar, s) => ar ? `${s}px La
 function hoop(canvas) {
   const cx = canvas.getContext('2d'); let run = 0, H;
   return {
-    set({ colour, box, draw }) {
+    async set({ colour, box, draw }) {
       const r = canvas.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, phone.matches ? 2 : 1.5);
       const w = canvas.width = Math.round(r.width * d), h = canvas.height = Math.round(r.height * d), ground = layer(w, h);
-      cloth(ground.getContext('2d'), w, h, colour, d);
+      cloth(ground.getContext('2d'), w, h, colour, d); cx.drawImage(ground, 0, 0); await breathe();
       H = { d, st: digitise(mask(w, h, (x) => draw(x, w, box[0] * d, box[1] * d, d)), { gap: 1.75 * d, maxLen: 26 * d }), ground, shade: layer(w, h), thread: layer(w, h) };
     },
     sew(col, ms) {
@@ -39,9 +40,9 @@ function hoop(canvas) {
 }
 const front = hoop($('hero'));
 
-function openPage(ms) {
+async function openPage(ms) {
   const r = $('hero').getBoundingClientRect(), top = document.querySelector('.hero h1').getBoundingClientRect().bottom - r.top, bot = document.querySelector('.go').getBoundingClientRect().top - r.top;
-  front.set({ colour: '#6f1c24', box: [top, bot], draw: (x, w, a, b) => { const k = Math.min(w * (phone.matches ? 0.9 : 0.86) / 4811, (b - a) * 0.88 / 1590); x.drawImage(logo, (w - 4811 * k) / 2, (a + b) / 2 - 795 * k, 4811 * k, 1590 * k); } });
+  await front.set({ colour: '#6f1c24', box: [top, bot], draw: (x, w, a, b) => { const k = Math.min(w * (phone.matches ? 0.9 : 0.86) / 4811, (b - a) * 0.88 / 1590); x.drawImage(logo, (w - 4811 * k) / 2, (a + b) / 2 - 795 * k, 4811 * k, 1590 * k); } });
   front.sew('#f7f5f0', ms);
 }
 
@@ -172,5 +173,7 @@ let wide = innerWidth; addEventListener('resize', () => { if (innerWidth === wid
 visit({ still, W, lang }); press({ still }); lean(); length(); order(); send();
 serve(Math.max(0, rows.findIndex((l) => '#' + l.id === location.hash)));
 await Promise.all([logo.decode(), document.fonts.load('700 40px Besley'), rtl ? document.fonts.load('40px Lalezar', 'نور') : 0]);
-openPage(2600); sceneBuild(); sceneDraw(still ? 1 : 0); onScroll();
+await openPage(2600);
+const prepare = () => { if (S) return; sceneBuild(); sceneDraw(still ? 1 : 0); onScroll(); }; // the second scene: once the logo is sewn, or at the first scroll
+if (scrollY > 40 || still) prepare(); else { addEventListener('scroll', prepare, { once: true, passive: true }); setTimeout(prepare, 2900); }
 setTimeout(() => { import('./stage.js'); import('./window.js'); import('./hem.js'); }, 3200); // fetch the next scenes once the logo is sewn
