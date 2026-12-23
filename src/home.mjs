@@ -13,8 +13,8 @@ export const HOME_NOSCRIPT = `.tool,.pin canvas,.hero canvas,.box,.clock,#copy,a
 
 /** What the scripts need to know, in this page's language only. */
 export function homeWords(lang) {
-  const h = HOME[lang], { hem, tailoring, name, piece, team, each, by } = h.say;
-  return { days: h.days, now: h.now, word: h.logo.word, cm: h.tailoring.cm, tool: toolWords(lang), say: { hem, tailoring, name, piece, team, each, by } };
+  const h = HOME[lang], { hem, trousers, name, piece, team, each, by } = h.say;
+  return { days: h.days, now: h.now, word: h.logo.word, cm: h.tailoring.cm, tool: toolWords(lang), say: { hem, trousers, name, piece, team, each, by } };
 }
 
 export function renderHome(lang, { url, langLinks }) {

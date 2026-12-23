@@ -13,6 +13,11 @@ class Piece:
     def add(s,p,n,u,m,t,seam=None):
         k=len(p); s.P.append(np.asarray(p,float)); s.Nn.append(un(np.asarray(n,float))); s.U.append(np.asarray(u,float)); s.M.append(np.full(k,m) if np.isscalar(m) else np.asarray(m)); s.S.append(np.full(k,9.) if seam is None else np.asarray(seam,float)); s.F.append(np.asarray(t,int)+s.n); s.thin.append(np.full(len(t),not s.occ)); s.n+=k; return s.n-k
     def pid(s,p): return s.names.index(p)
+    def calm(s,p,c,w,h,n=34,edge=4.5): # embroidery stiffens the cloth: folds behind a sewing place are eased out
+        import scipy.sparse as sp; r=s.part==s.pid(p); u=np.abs(s.uv[r]-np.asarray(c,float)); k=np.clip(1-np.maximum(u[:,0]-w,u[:,1]-h)/edge,0,1); k=k*k*(3-2*k); W=np.zeros(len(s.X)); np.maximum.at(W,s.idx[r],k); T=s.T; m=len(s.X)
+        A=sp.coo_matrix((np.ones(6*len(T)),(np.r_[T[:,0],T[:,1],T[:,2],T[:,1],T[:,2],T[:,0]],np.r_[T[:,1],T[:,2],T[:,0],T[:,0],T[:,1],T[:,2]])),(m,m)).tocsr(); A.data[:]=1; deg=np.maximum(np.asarray(A.sum(1)).ravel(),1)[:,None]; X=np.array(s.X)
+        for _ in range(n): X+=W[:,None]*.5*((A@X)/deg-X)
+        s.X=X; s.N=vnormals(X,s.T)
     def edge(s,p,e): return s.D[f'e_{p}_{e}']
     def panel(s,p,mat=CLOTH,seams=(),off=0,lines=()): # the cloth itself
         i=s.pid(p); r=np.where(s.part==i)[0]; new=np.full(len(s.part),-1); new[r]=np.arange(len(r)); t=new[s.raw[s.part[s.raw[:,0]]==i]]; u=s.uv[r]; d=np.full(len(r),9.)
@@ -40,7 +45,7 @@ class Piece:
         if ((c-u[mid])*w[mid]).sum()<0: w=-w
         q,m=s.on(p,u+w*deep); o=un(P-s.on(p,u+w*.8)[0]); U=u+[k*s.at,0]; V=u+w*deep+[k*s.at,0]; s.grid([P,P+o*th*.55-N*th*.45,P-N*th,q-m*th],[U,U,U,V],mat,[N,o,-N,-m])
     def seamline(s,p,pts,gap=.32,part=.72,lift=.03,col=0): # top stitching along a line of the pattern
-        pts=np.asarray(pts,float); L=np.r_[0,np.cumsum(np.linalg.norm(np.diff(pts,axis=0),axis=1))]; n=max(1,int(L[-1]/gap)); a=(np.arange(n)+.5-part/2)*L[-1]/n; b=(np.arange(n)+.5+part/2)*L[-1]/n; f=lambda t:np.stack([np.interp(t,L,pts[:,k]) for k in (0,1)],1); A,N=s.on(p,f(a)); B,M=s.on(p,f(b)); s.st.append(np.c_[A+N*lift,B+M*lift,un(N+M),np.full(n,col)])
+        pts=np.asarray(pts,float); L=np.r_[0,np.cumsum(np.linalg.norm(np.diff(pts,axis=0),axis=1))]; n=max(1,int(L[-1]/gap)); a=(np.arange(n)+.5-part/2)*L[-1]/n; b=(np.arange(n)+.5+part/2)*L[-1]/n; f=lambda t:np.stack([np.interp(t,L,pts[:,k]) for k in (0,1)],1); A,N=s.on(p,f(a)); B,M=s.on(p,f(b)); s.st.append(np.c_[A+N*lift,B+M*lift,un(N+M)*(-1 if lift<0 else 1),np.full(n,col)]) # a negative lift puts it on the other side of the cloth
     def along(s,p,e,inset): # the line that runs beside an edge
         u=s.uv[s.edge(p,e)]; d=np.gradient(u,axis=0); w=un(np.c_[-d[:,1],d[:,0]]); c=s.uv[s.part==s.pid(p)].mean(0); mid=len(u)//2; w=w if ((c-u[mid])*w[mid]).sum()>0 else -w; return u+w*inset
     def overlay(s,p,x0,x1,y0,y1,h=.25,step=.8,mat=CLOTH,shape=None,rim=.0,puff=None): # a second layer sewn on: placket, pocket

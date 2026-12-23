@@ -76,7 +76,7 @@ void main(){
   if(has>.5&&m==0&&!back&&abs(q1.x)<1.15&&abs(q1.y)<1.15){ // embroidery: its own small picture of strands, laid on the cloth
     vec4 k=textureGrad(tc,tt,gx,gy), z=textureGrad(tn,tt,gx,gy); float sx=sign(place.z); vec2 aw=abs(place.zw);
     vec2 ld=vec2(dot(lamp,dU)*turn.x+dot(lamp,dV)*turn.y,dot(lamp,dV)*turn.x-dot(lamp,dU)*turn.y); ld.x*=sx; float lod=log2(tex/(2.*aw.x)); // so that blur is measured in cm
-    float s=textureLod(tc,tt+ld*.035/aw,lod-4.2).a*.55+textureLod(tc,tt+ld*.10/aw,lod-2.9).a*.5; ao*=1.-.66*clamp(s,0.,1.)*(1.-k.a);
+    float s=textureLod(tc,tt+ld*.035/aw,lod-4.2).a*.55+textureLod(tc,tt+ld*.10/aw,lod-2.9).a*.5; ao*=1.-.54*clamp(s,0.,1.)*(1.-k.a);
     vec2 e=vec2(.12)/aw; float w0=lod-2.8; vec2 g=vec2(textureLod(tc,tt+vec2(e.x,0.),w0).a-textureLod(tc,tt-vec2(e.x,0.),w0).a,textureLod(tc,tt+vec2(0.,e.y),w0).a-textureLod(tc,tt-vec2(0.,e.y),w0).a); g.x*=sx; g=vec2(g.x*turn.x-g.y*turn.y,g.y*turn.x+g.x*turn.y); N=normalize(N+(dU*g.x+dV*g.y)*.38*(1.-k.a)); // the cloth is drawn in a little around it
     stitched=smoothstep(0.,.9,k.a);
     if(k.a>.004){ col=mix(col,k.rgb/k.a,stitched); vec4 y=(z/k.a)*2.-1.; vec2 v=vec2(y.x*sx,y.y); v=vec2(v.x*turn.x-v.y*turn.y,v.y*turn.x+v.x*turn.y); float an=.5*atan(y.w,y.z); vec2 d2=vec2(cos(an)*sx,sin(an)); d2=vec2(d2.x*turn.x-d2.y*turn.y,d2.y*turn.x+d2.x*turn.y);
@@ -94,7 +94,7 @@ precision highp float; layout(location=0) in vec2 q; layout(location=1) in vec3 
 uniform mat4 VP; uniform mat3 R; uniform vec3 piv, eye; uniform vec3 E[9]; uniform float K[9]; uniform float rad; out vec3 n, sd, nn, amb; out float s, t, key, side_;
 float Y(int i, vec3 d){ float x=d.x,y=d.y,z=d.z; return i==0?.282095:i==1?.488603*y:i==2?.488603*z:i==3?.488603*x:i==4?1.092548*x*y:i==5?1.092548*y*z:i==6?.315392*(3.*z*z-1.):i==7?1.092548*x*z:.546274*(x*x-y*y); }
 void main(){ vec3 p=mix(a,b,q.x); p=R*(p-piv)+piv; vec3 M=normalize(R*m), g=normalize(R*(b-a)); p+=M*(.008+.018*sin(q.x*3.14159)); vec3 e=normalize(eye-p); vec3 side=normalize(cross(g,e)); p+=side*q.y*rad*(.55+.45*sin(q.x*3.14159)); nn=normalize(cross(side,g)); if(dot(nn,e)<0.) nn=-nn; side_=smoothstep(.06,.42,dot(M,e)); sd=side; s=q.y; t=q.x; n=M;
-  float A[3]=float[3](1.,.6667,.25); amb=vec3(0.); key=0.; vec3 o=normalize(m); for(int i=0;i<9;i++){ float y=Y(i,o)*A[i==0?0:i<4?1:2]; amb+=E[i]*y; key+=K[i]*y; } key=max(key,0.); amb=max(amb,vec3(.01)); gl_Position=VP*vec4(p,1.); gl_Position.z-=.0012*gl_Position.w; }`;
+  float A[3]=float[3](1.,.6667,.25); amb=vec3(0.); key=0.; vec3 o=normalize(m); for(int i=0;i<9;i++){ float y=Y(i,o)*A[i==0?0:i<4?1:2]; amb+=E[i]*y; key+=K[i]*y; } key=max(key,0.); amb=max(amb,vec3(.01)); gl_Position=VP*vec4(p,1.); gl_Position.z-=7.6/gl_Position.w; /* 2 mm toward the viewer, so that no stitch of a lower layer shines through */ }`;
 const SFS = `#version 300 es
 precision highp float; in vec3 n, sd, nn, amb; in float s, t, key, side_; uniform vec3 lamp, lampc, tint; uniform float fade; out vec4 o;
 void main(){ vec3 N=normalize(sd*s+nn*sqrt(max(0.,1.-s*s))); float k=(max(dot(N,lamp),0.)+.1)/(max(dot(n,lamp),0.)+.1); vec3 L=tint*(amb+lampc*key*min(k,1.8))*(.6+.4*sqrt(1.-s*s))*(.75+.25*sin(t*3.14)); L*=1.03; L=mix(L,.72+.28*(1.-exp(-(L-.72)/.28)),step(.72,L)); o=vec4(pow(clamp(L,0.,1.),vec3(1./2.2)),1.)*(fade>1.5?1.:fade*side_); }`;
@@ -121,7 +121,7 @@ precision highp float; layout(location=0) in vec2 q; layout(location=1) in vec4 
 void main(){ vec2 a=ab.xy, b=ab.zw, v=b-a; l=length(v); d=v/max(l,1e-4); vec2 n=vec2(-d.y,d.x); float r=rad*(.94+.12*fract(float(gl_InstanceID)*.618)); p=vec2(q.x*(l+2.*r)-r,(q.y*2.-1.)*r)/r; l/=r; vec2 w=a+d*p.x*r+n*p.y*r; col=c.rgb*(.95+.1*fract(float(gl_InstanceID)*.7548)); id=c.a; gl_Position=vec4(w/half_,0.,1.); }`;
 const PFS = `#version 300 es
 precision highp float; in vec2 p; in float l; flat in vec3 col; flat in vec2 d; flat in float id; layout(location=0) out vec4 A; layout(location=1) out vec4 B;
-void main(){ float over=max(max(-p.x,p.x-l),0.), r2=over*over+p.y*p.y; if(r2>1.) discard; float t=clamp(p.x/l,0.,1.), z=sqrt(max(0.,1.-r2)); vec2 n=vec2(-d.y,d.x); float puff=id<.5?.62:.20, arch=(2.*t-1.); arch*=abs(arch);
+void main(){ float over=max(max(-p.x,p.x-l),0.), r2=over*over+p.y*p.y; if(r2>1.) discard; float t=clamp(p.x/l,0.,1.), z=sqrt(max(0.,1.-r2)); vec2 n=vec2(-d.y,d.x); float puff=id<.5?.47:.18, arch=(2.*t-1.); arch*=abs(arch);
   float ply=sin(p.x*1.25+p.y*2.4)*.16; vec2 N=n*(p.y*.80+ply*(1.-p.y*p.y))+d*(arch*puff+(over>0.?sign(p.x)*over*.5:0.)); float k=length(N); if(k>.97) N*=.97/k; float sh=1.-.50*p.y*p.y*abs(p.y); sh*=mix(1.,.72,smoothstep(.80,1.,abs(2.*t-1.)));
   A=vec4(col*sh,1.); vec2 c2=vec2(d.x*d.x-d.y*d.y,2.*d.x*d.y); B=vec4(N*.5+.5,c2*.5+.5); }`;
 

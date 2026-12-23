@@ -25,6 +25,6 @@ def make():
     L([[-x+.28,bot+.28],[x-.28,bot+.28]],gap=.3); L([[-x+.28,bot+2.2],[x-.28,bot+2.2]],gap=.3)
     for y in (-FD-1.6,-FD-6.9,-FD-12.2): s.button('front',[0,y])
     s.occ=True; s.dummy(keep=(57,-3)); return s
-P_=(('left','front',(10.6,-19.5),5.2,4.4),('right','front',(-10.6,-19.5),5.2,4.4),('back','back',(0,-17),14,8),('sleeve','sleeveL',(3.2,-14.5),4.4,3.4))
+P_=(('left','front',(10.6,-19.5),5.2,4.4),('right','front',(-10.6,-19.5),5.2,4.4),('back','back',(0,-17),14,8),('sleeve','sleeveR',(3.2,-14.5),4.4,3.4),('sleeveR','sleeveL',(3.2,-14.5),4.4,3.4)) # left and right as the wearer says it
 if __name__=='__main__':
     t=time.time(); s=make(); m=s.done(); print('points',len(m['P']),'faces',len(m['F']),'stitches',len(m['st'])); T=light(m); print('light',time.time()-t,T[:,0].min(),T[:,0].max()); np.savez('polo_fin.npz',**m,T=T); print(save(m,T,'polo.cloth',dict(name='polo',fab=0,rib=[1.5*s.at,3.5*s.at,round(-SL+2.6,2)],places=s.places(P_))))

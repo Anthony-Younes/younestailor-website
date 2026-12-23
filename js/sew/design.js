@@ -16,15 +16,29 @@ function pack(list, w, h) { // list: [stitches in cm, rgb, kind]
   return { st, col, w, h, n };
 }
 
+/** Lowest small letter that still sews well, in cm: below LOW the text breaks into lines, below LEAST the page says so. A cautious
+    rule of thumb, not the shop's own limit: the shop decides when it sees the text. */
+const LOW = 0.42, LEAST = 0.36;
+/** The words in n lines of about the same width. */
+function inLines(words, n, width) {
+  if (n === 1) return [words.join(' ')]; let best = null;
+  for (let i = 1; i <= words.length - n + 1; i++) { const l = [words.slice(0, i).join(' '), ...inLines(words.slice(i), n - 1, width)], w = Math.max(...l.map(width)); if (!best || w < best.w) best = { l, w }; }
+  return best.l;
+}
 export async function word(text, { look = 0, W, H, color }) {
   const ar = isAr(text), [name, weight, sp = 0] = LOOKS[look] ?? LOOKS[0], font = (s) => `${weight} ${s}px "${name}"`;
   await document.fonts.load(font(40), text); const m = paper(8, 8), R = 200; m.font = font(R); if (sp && !ar) m.letterSpacing = `${sp * R}px`; m.direction = ar ? 'rtl' : 'ltr'; m.textAlign = 'center';
-  const b = m.measureText(text), tw = b.actualBoundingBoxLeft + b.actualBoundingBoxRight, th = b.actualBoundingBoxAscent + b.actualBoundingBoxDescent; if (!(tw > 1)) return null;
-  const k = Math.min(W / tw, H / th), w = tw * k, h = th * k, pitch = thread(w), q = Math.min(Math.max(1.75 / pitch, 26), 760 / w), cw = Math.ceil(w * q) + 14, ch = Math.ceil(h * q) + 14, x = paper(cw, ch), px = R * k * q;
-  x.font = font(px); if (sp && !ar) x.letterSpacing = `${sp * px}px`; x.direction = m.direction; x.textAlign = 'center'; const e = x.measureText(text); x.fillText(text, cw / 2 + (e.actualBoundingBoxLeft - e.actualBoundingBoxRight) / 2, ch / 2 + (e.actualBoundingBoxAscent - e.actualBoundingBoxDescent) / 2);
-  const d = x.getImageData(0, 0, cw, ch).data, A = new Uint8Array(cw * ch); for (let i = 0; i < A.length; i++) A[i] = d[i * 4 + 3];
-  await breathe(); let s = await away('satin', A, cw, ch, { pitch: pitch * q, max: 0.95 * q, pull: 0.012 * q }); if (ar) s = fromRight(s); for (let i = 0; i < s.length; i += 2) { s[i] = (s[i] + 0.5 - cw / 2) / q; s[i + 1] = (s[i + 1] + 0.5 - ch / 2) / q; }
-  return { ...pack([[s, lin(color), 0]], w, h), rad: pitch * 0.585 };
+  const box = (t) => { const b = m.measureText(t); return { l: b.actualBoundingBoxLeft, r: b.actualBoundingBoxRight, a: b.actualBoundingBoxAscent, d: b.actualBoundingBoxDescent }; }, wide = (t) => { const b = box(t); return b.l + b.r; }, low = box(ar ? 'د' : /\p{Ll}/u.test(text) ? 'x' : 'H').a / (ar || /\p{Ll}/u.test(text) ? 1 : 1.4);
+  const words = text.split(/\s+/), lay = (n) => { const L = inLines(words, n, wide).map((t) => ({ t, ...box(t) })), step = Math.max(0.8 * R, ...L.slice(1).map((b, i) => L[i].d + b.a + 0.14 * R)), tw = Math.max(...L.map((b) => b.l + b.r)), th = L[0].a + step * (n - 1) + L[n - 1].d; return { L, step, tw, th, k: Math.min(W / tw, H / th) }; };
+  let o = lay(1); if (!(o.tw > 1)) return null; for (let n = 2; n <= Math.min(3, words.length) && o.k * low < LOW; n++) { const t = lay(n); if (t.k > o.k * 1.12) o = t; }
+  const { L, step, k } = o, w = o.tw * k, h = o.th * k, pitch = thread(w), q = Math.min(Math.max(1.75 / pitch, 26), 760 / w), px = R * k * q, all = [];
+  for (const [n, b] of L.entries()) { // every line on its own sheet, one after the other, as it is sewn
+    const cw = Math.ceil((b.l + b.r) * k * q) + 14, ch = Math.ceil((b.a + b.d) * k * q) + 14, x = paper(cw, ch), y0 = (L[0].a + step * n - (b.a - b.d) / 2) * k - h / 2;
+    x.font = font(px); if (sp && !ar) x.letterSpacing = `${sp * px}px`; x.direction = m.direction; x.textAlign = 'center'; const e = x.measureText(b.t); x.fillText(b.t, cw / 2 + (e.actualBoundingBoxLeft - e.actualBoundingBoxRight) / 2, ch / 2 + (e.actualBoundingBoxAscent - e.actualBoundingBoxDescent) / 2);
+    const d = x.getImageData(0, 0, cw, ch).data, A = new Uint8Array(cw * ch); for (let i = 0; i < A.length; i++) A[i] = d[i * 4 + 3];
+    await breathe(); let s = await away('satin', A, cw, ch, { pitch: pitch * q, max: 0.95 * q, pull: 0.012 * q }); if (ar) s = fromRight(s); for (let i = 0; i < s.length; i += 2) { s[i] = (s[i] + 0.5 - cw / 2) / q; s[i + 1] = (s[i + 1] + 0.5 - ch / 2) / q + y0; } all.push([s, lin(color), 0]);
+  }
+  return { ...pack(all, w, h), rad: pitch * 0.585, small: k * low < LEAST, lines: L.length };
 }
 /** Arabic is sewn from right to left. */
 function fromRight(s) { const n = s.length / 4, o = new Float32Array(s.length); for (let i = 0; i < n; i++) o.set(s.subarray((n - 1 - i) * 4, (n - i) * 4), i * 4); return o; }

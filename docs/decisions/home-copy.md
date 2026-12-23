@@ -65,6 +65,7 @@ Words in curly brackets are filled in by the page: {n} number or name, {d} date 
 | `team.pieces` | Which pieces? | أيّ قطع؟ | Quelles pièces ? |
 | `team.many` | How many? | كم قطعة؟ | Combien ? |
 | `team.by` | Needed by | التاريخ المطلوب | Pour le |
+| `team.date` | Choose a date | اختاروا التاريخ | Choisir une date |
 | `team.past` | That date has already passed. | هذا التاريخ مضى. | Cette date est déjà passée. |
 | `team.again` | Already have pieces from us? Order more of the same | لديكم قطع من عندنا؟ اطلبوا المزيد منها | Vous avez déjà des pièces de chez nous ? Commandez-en d’autres |
 | `team.send` | Ask for a team price | اطلبوا سعراً لفريقكم | Demander un prix pour l’équipe |
@@ -78,7 +79,7 @@ Words in curly brackets are filled in by the page: {n} number or name, {d} date 
 | `team.kinds.2.0` | tees | tees | tees |
 | `team.kinds.2.1` | T-shirts | تيشيرت | T-shirts |
 | `team.kinds.3.0` | hoodies | hoodies | hoodies |
-| `team.kinds.3.1` | Hoodies | هودي | Sweats |
+| `team.kinds.3.1` | Hoodies | هودي | Sweats à capuche |
 | `team.kinds.4.0` | aprons | aprons | aprons |
 | `team.kinds.4.1` | Aprons | مراييل | Tabliers |
 | `team.kinds.5.0` | jackets | jackets | jackets |
@@ -102,8 +103,8 @@ Words in curly brackets are filled in by the page: {n} number or name, {d} date 
 | `tool.pieces.1.1` | Polo | بولو | Polo |
 | `tool.pieces.1.2` | a polo | بولو | un polo |
 | `tool.pieces.2.0` | hoodie | hoodie | hoodie |
-| `tool.pieces.2.1` | Hoodie | هودي | Sweat |
-| `tool.pieces.2.2` | a hoodie | هودي | un sweat |
+| `tool.pieces.2.1` | Hoodie | هودي | Hoodie |
+| `tool.pieces.2.2` | a hoodie | هودي | un sweat à capuche |
 | `tool.pieces.3.0` | towel | towel | towel |
 | `tool.pieces.3.1` | Towel | منشفة | Serviette |
 | `tool.pieces.3.2` | a towel | منشفة | une serviette |
@@ -112,29 +113,30 @@ Words in curly brackets are filled in by the page: {n} number or name, {d} date 
 | `tool.pieces.4.2` | an apron | مريول | un tablier |
 | `tool.kind` | What do we sew? | ماذا نطرّز؟ | Que brodons-nous ? |
 | `tool.kinds.0.0` | text | text | text |
-| `tool.kinds.0.1` | A name or a text | اسم أو نصّ | Un nom ou un texte |
+| `tool.kinds.0.1` | Name or text | اسم أو نصّ | Nom ou texte |
 | `tool.kinds.1.0` | picture | picture | picture |
-| `tool.kinds.1.1` | Your own picture | صورة من عندكم | Votre image |
+| `tool.kinds.1.1` | Your logo or drawing | شعاركم أو رسمتكم | Votre logo ou dessin |
 | `tool.type` | Type a name | اكتبوا اسماً | Écrivez un nom |
 | `tool.sample` | Maya | ليلى | Élodie |
 | `tool.stand` | Your logo | شعاركم | Votre logo |
-| `tool.look` | Lettering | الخطّ | Lettres |
+| `tool.look` | Lettering | الخطّ | Style d’écriture |
 | `tool.looks.0` | Classic | كلاسيكي | Classique |
-| `tool.looks.1` | Script | يدوي | Script |
-| `tool.looks.2` | College | جامعي | Université |
+| `tool.looks.1` | Script | يدوي | Cursive |
+| `tool.looks.2` | College | جامعي | Universitaire |
 | `tool.looks.3` | Plain | بسيط | Simple |
 | `tool.looksAr.0` | Bold | عريض | Gras |
 | `tool.looksAr.1` | Ruqaa | رقعة | Ruqaa |
 | `tool.looksAr.2` | Kufi | كوفي | Koufi |
 | `tool.looksAr.3` | Naskh | نسخ | Naskh |
-| `tool.place` | Place | المكان | Emplacement |
+| `tool.place` | Placement | موضع التطريز | Emplacement |
 | `tool.places.front` | Front | الأمام | Devant |
 | `tool.places.left` | Left chest | الصدر، يساراً | Poitrine, à gauche |
 | `tool.places.right` | Right chest | الصدر، يميناً | Poitrine, à droite |
-| `tool.places.chest` | Chest | الصدر | Poitrine |
-| `tool.places.sleeve` | Sleeve | الكمّ | Manche |
+| `tool.places.chest` | Centre chest | وسط الصدر | Poitrine, au centre |
+| `tool.places.sleeve` | Left sleeve | الكمّ الأيسر | Manche gauche |
+| `tool.places.sleeveR` | Right sleeve | الكمّ الأيمن | Manche droite |
 | `tool.places.back` | Back | الظهر | Dos |
-| `tool.size` | Size | الحجم | Taille |
+| `tool.size` | Size | مقاس التطريز | Taille |
 | `tool.sizes.0.0` | s | s | s |
 | `tool.sizes.0.1` | Small | صغير | Petit |
 | `tool.sizes.1.0` | m | m | m |
@@ -142,6 +144,7 @@ Words in curly brackets are filled in by the page: {n} number or name, {d} date 
 | `tool.sizes.2.0` | l | l | l |
 | `tool.sizes.2.1` | Large | كبير | Grand |
 | `tool.about` | About {w} × {h} cm | حوالى {w} × {h} سم | Environ {w} × {h} cm |
+| `tool.tight` | These letters would be very small. Send the text as it is: we suggest the size and the place. | ستكون الأحرف صغيرة جداً. أرسلوا لنا النصّ كما هو، ونقترح عليكم المقاس والموضع. | Les lettres seraient très petites. Envoyez-nous le texte tel quel : nous vous proposons la taille et l’emplacement. |
 | `tool.cloth` | Cloth | القماش | Tissu |
 | `tool.cloths.0.0` | #1c2b52 | #1c2b52 | #1c2b52 |
 | `tool.cloths.0.1` | Navy | كحلي | bleu marine |
@@ -180,20 +183,21 @@ Words in curly brackets are filled in by the page: {n} number or name, {d} date 
 | `tool.wrong.empty` | We could not find a shape in this picture. Try one with a plain background. | لم نجد شكلاً في هذه الصورة. جرّبوا صورة بخلفية موحّدة. | Nous n’avons pas trouvé de forme dans cette image. Essayez-en une sur fond uni. |
 | `tool.turn` | Turn it around | أديروا القطعة | Tourner la pièce |
 | `tool.far` | See the whole piece | شاهدوا القطعة كاملة | Voir la pièce entière |
-| `tool.near` | Come closer | اقتربوا أكثر | S’approcher |
+| `tool.near` | Come closer | شاهدوا التطريز عن قرب | Voir de près |
 | `tool.keep` | Save the picture | احفظوا الصورة | Enregistrer l’image |
 | `tool.wait` | One moment | لحظة | Un instant |
 | `tool.send` | Ask for this on WhatsApp | اطلبوه على واتساب | Demander sur WhatsApp |
-| `tool.note` | A sketch, not the final design. We can embroider anything else you imagine too: send us a picture. We supply these pieces, or you bring your own. We confirm the size with you before stitching. | هذا رسم تقريبي وليس التصميم النهائي. ويمكننا تطريز أيّ شيء آخر تتخيّلونه: أرسلوا لنا صورة. نؤمّن هذه القطع لكم أو تحضرون قطعتكم. نؤكّد معكم المقاس قبل التطريز. | Un croquis, pas le motif final. Nous brodons aussi tout ce que vous imaginez d’autre : envoyez-nous une image. Nous fournissons ces pièces, ou vous apportez la vôtre. Nous confirmons la taille avec vous avant de broder. |
+| `tool.preview` | Computer preview. Details can differ. | معاينة بالكمبيوتر. قد تختلف التفاصيل. | Aperçu par ordinateur. Les détails peuvent varier. |
+| `tool.note` | This is a computer preview, not a photo of finished work: colours, shine and fine details can differ. We confirm the size with you before stitching. We supply the piece, or you bring your own; ask us which colours we have. We can embroider anything else you imagine too: send us a picture. | هذه معاينة بالكمبيوتر وليست صورة لعمل منجز: قد تختلف الألوان واللمعة والتفاصيل الدقيقة. نؤكّد معكم المقاس قبل التطريز. نؤمّن القطعة لكم أو تحضرون قطعتكم، واسألونا عن الألوان المتوفّرة. ويمكننا تطريز أيّ شيء آخر تتخيّلونه: أرسلوا لنا صورة. | Ceci est un aperçu par ordinateur, pas la photo d’un travail fini : les couleurs, la brillance et les petits détails peuvent varier. Nous confirmons la taille avec vous avant de broder. Nous fournissons la pièce, ou vous apportez la vôtre ; demandez-nous les couleurs disponibles. Nous brodons aussi tout ce que vous imaginez d’autre : envoyez-nous une image. |
 | `tool.alt` | {p}, {c}, with “{n}” sewn in {t} thread | {p}، {c}، مع «{n}» بخيط {t} | {p}, {c}, avec « {n} » brodé en fil {t} |
-| `tool.altPicture` | {p}, {c}, with your picture sewn on it | {p}، {c}، مع صورتكم مطرّزة عليها | {p}, {c}, avec votre image brodée |
-| `tool.say.text` | Hello, I'd like {p} with "{n}" embroidered: {w}. Lettering: {l}. Cloth: {c}. Thread: {t}. How much is it? | مرحباً، أريد {p} مع تطريز «{n}»: {w}. الخطّ: {l}. القماش: {c}. الخيط: {t}. كم السعر؟ | Bonjour, je voudrais {p} avec « {n} » brodé : {w}. Lettres : {l}. Tissu : {c}. Fil : {t}. Combien cela coûte-t-il ? |
-| `tool.say.picture` | Hello, I'd like {p} with my own picture embroidered: {w}. Cloth: {c}. I will send the picture here. How much is it? | مرحباً، أريد {p} مع تطريز صورة من عندي: {w}. القماش: {c}. سأرسل الصورة هنا. كم السعر؟ | Bonjour, je voudrais {p} avec mon image brodée : {w}. Tissu : {c}. J’envoie l’image ici. Combien cela coûte-t-il ? |
+| `tool.altPicture` | {p}, {c}, with your logo or drawing sewn on it | {p}، {c}، مع شعاركم أو رسمتكم بالخيط | {p}, {c}, avec votre logo ou dessin brodé |
+| `tool.say.text` | Hello, I'd like {p} with "{n}" embroidered: {w}. Lettering: {l}. Cloth: {c}. Thread: {t}. How much is it? | مرحباً، أريد {p} مع تطريز «{n}»: {w}. الخطّ: {l}. القماش: {c}. الخيط: {t}. كم السعر؟ | Bonjour, je voudrais {p} avec « {n} » brodé : {w}. Style d’écriture : {l}. Tissu : {c}. Fil : {t}. Combien cela coûte-t-il ? |
+| `tool.say.picture` | Hello, I'd like {p} with my logo or drawing embroidered: {w}. Cloth: {c}. I will send it here. How much is it? | مرحباً، أريد {p} مع تطريز شعاري أو رسمتي: {w}. القماش: {c}. سأرسل الصورة هنا. كم السعر؟ | Bonjour, je voudrais {p} avec mon logo ou mon dessin brodé : {w}. Tissu : {c}. Je l’envoie ici. Combien cela coûte-t-il ? |
 | `tool.say.where` | {a}, {m} | {a}، {m} | {a}, {m} |
 | `tool.say.size` | {m} | {m} | {m} |
 | `tool.say.about` | about {w} × {h} cm | حوالى {w} × {h} سم | environ {w} × {h} cm |
 | `tool.say.link` | My design: {u} | التصميم: {u} | Mon motif : {u} |
-| `tailoring.title` | Clothes you already own | ملابسكم التي تملكونها | Les vêtements que vous avez déjà |
+| `tailoring.title` | Clothes you already own | تعديل ملابسكم وتصليحها | Les vêtements que vous avez déjà |
 | `tailoring.text` | Bring the piece as it is. We check the fit on you when it needs it, and agree the price before we start. | أحضروا القطعة كما هي. نقيسها عليكم عند الحاجة، ونتّفق على السعر قبل أن نبدأ. | Apportez la pièce telle quelle. Essayage si nécessaire, puis accord sur le prix avant de commencer. |
 | `tailoring.label` | How much shorter? | كم نقصّره؟ | De combien raccourcir ? |
 | `tailoring.cm` | cm | سم | cm |
@@ -267,11 +271,12 @@ Words in curly brackets are filled in by the page: {n} number or name, {d} date 
 | `say.embroidery` | Hello, I would like something embroidered. Here is a photo: | مرحباً، أريد تطريز قطعة. هذه صورتها: | Bonjour, je voudrais faire broder une pièce. Voici une photo : |
 | `say.tailoring` | Hello, I have a piece to alter or repair. Here is a photo: | مرحباً، عندي قطعة للتعديل أو التصليح. هذه صورتها: | Bonjour, j’ai une pièce à retoucher ou à réparer. Voici une photo : |
 | `say.logo` | Hello, here is my logo. How much is it to embroider? | مرحباً، هذا شعاري. كم يكلّف تطريزه؟ | Bonjour, voici mon logo. Combien coûte la broderie ? |
+| `say.trousers` | Hello, I have trousers to shorten. Here is a photo: | مرحباً، عندي بنطال أريد تقصيره. هذه صورته: | Bonjour, j’ai un pantalon à raccourcir. Voici une photo : |
 | `say.hem` | Hello, I have trousers to shorten by about {n} cm. Here is a photo: | مرحباً، عندي بنطال أريد تقصيره حوالي {n} سم. هذه صورته: | Bonjour, j’ai un pantalon à raccourcir d’environ {n} cm. Voici une photo : |
 | `say.job` | Hello, I have a piece for this: {j}. Here is a photo: | مرحباً، عندي قطعة تحتاج إلى: {j}. هذه صورتها: | Bonjour, j’ai une pièce pour ceci : {j}. Voici une photo : |
 | `say.name` | Hello, I'd like {p} with the name "{n}" embroidered. Cloth: {c}. Thread: {t}. How much is it? | مرحباً، أريد {p} مع تطريز الاسم «{n}». القماش: {c}. الخيط: {t}. كم السعر؟ | Bonjour, je voudrais {p} avec le nom « {n} » brodé. Tissu : {c}. Fil : {t}. Combien cela coûte-t-il ? |
 | `say.again` | Hello, we have embroidered pieces from you and need more of the same. Our name: __. Pieces: __. Here is a photo: | مرحباً، لدينا قطع مطرّزة من عندكم ونريد المزيد منها. اسمنا: __. عدد القطع: __. هذه صورة: | Bonjour, nous avons déjà des pièces brodées chez vous et il nous en faut d’autres. Notre nom : __. Pièces : __. Voici une photo : |
-| `say.each` | {n} {k} | {k} ({n}) | {n} {k} |
+| `say.each` | {k} ({n}) | {k} ({n}) | {k} ({n}) |
 | `say.piece` | Hello, I'd like {p} embroidered. Cloth: {c}. Thread: {t}. What I have in mind: | مرحباً، أريد تطريز {p}. القماش: {c}. الخيط: {t}. فكرتي: | Bonjour, je voudrais faire broder {p}. Tissu : {c}. Fil : {t}. Mon idée : |
 | `say.team` | Hello, we need uniforms with our logo: {k}. {by}Can you confirm the price and the date? I will send our logo here. | مرحباً، نحتاج إلى زيّ موحّد مع شعارنا: {k}. {by}هل يمكنكم تأكيد السعر والموعد؟ سأرسل شعارنا هنا. | Bonjour, nous avons besoin d’uniformes avec notre logo : {k}. Pou{by}vez-vous confirmer le prix et le délai ? J’envoie notre logo ici. |
 | `say.by` | Needed by: {d}. | التاريخ المطلوب: {d}. | r le : {d}. Pou |

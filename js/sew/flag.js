@@ -4,7 +4,7 @@ import { clothStage } from './cloth.js';
 import { shape } from './design.js';
 
 export async function flag(canvas, { logo, mark, still, phone, ms = 2600 }) {
-  const G = clothStage(canvas, { smooth: false }); if (!G) return null; const warm = G.warm(true);
+  const G = clothStage(canvas, { smooth: false }); if (!G) return null; const warm = G.warm(true); await mark.decode?.().catch(() => {}); // its size counts, so it has to be there
   let P = null, D = null, w = 34, calm = [0, 0, 10, 4], raf = 0, last = 0, t = 0, seen = true, sewing = null, rest = 0, run = 0; const bulb = { x: -9, y: 7, tx: -9, ty: 7 }, touch = { x: 0, y: 0, z: 0, tz: 0 };
   const dpr = () => Math.min(devicePixelRatio || 1, phone() ? 1.75 : 1.5);
   function size() { const r = canvas.getBoundingClientRect(), d = dpr(); canvas.width = Math.round(r.width * d); canvas.height = Math.round(r.height * d); w = r.width / (phone() ? 27 : 42); return r; }

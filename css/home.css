@@ -37,6 +37,7 @@
   padding-top: 1.2vh;
 }
 .mark {
+  container-type: size;
   flex: 1;
   min-height: 0;
   position: relative;
@@ -47,12 +48,11 @@
 }
 .mark img {
   display: block;
-  width: auto;
+  /* its size is written down: Safari on an iPhone gave the picture its smallest width, and the logo was sewn at half its size */
+  width: 86%;
+  width: min(var(--wide, 86cqw), 100cqh * 481 / 159);
   height: auto;
-  max-width: 86%;
-  max-height: 100%;
   aspect-ratio: 481/159;
-  min-width: min(86%, 159px);
   opacity: 0.2;
   transition: opacity 1.1s;
 }
@@ -85,7 +85,7 @@
 }
 @media (max-width: 900px) {
   .mark img {
-    max-width: 90%;
+    --wide: 90cqw;
   }
   .top {
     padding-block: 10px;

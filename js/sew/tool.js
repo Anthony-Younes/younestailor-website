@@ -6,12 +6,14 @@ const ease = (t) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t)), clamp = (v,
 const isAr = (s) => /[\u0600-\u06ff]/.test(s);
 /** Whole piece in view: point looked at, height and width in cm, turn, height of the eye. */
 const FRAME = { cap: [[0, 0.6, 1.5], 30, 30, 0.5, 0.17], polo: [[0, 27.5, 0], 86, 70, 0.32, 0.03], hoodie: [[0, 25.5, 0], 95, 80, 0.3, 0.03], towel: [[0, 23, -18], 74, 68, 0, 0.02], apron: [[0, 23, 0], 100, 52, 0.28, 0.03] };
+/** Pieces and first pictures; a changed file needs a new folder, browsers keep them for a month. */
+const HOLD = '/assets/pieces/';
 const FIRST = { cap: 'front', polo: 'left', hoodie: 'chest', towel: 'front', apron: 'chest' }, SIZE = { s: 0.62, m: 0.8, l: 1 };
 
 export function tool(root, { W, lang, still, phone, chat }) {
   const q = (s) => root.querySelector(s), rtl = lang === 'ar', T = W.tool, group = (n) => [...(q(`[data-group="${n}"]`)?.querySelectorAll('button') ?? [])];
   const canvas = q('canvas'), name = q('[name=text]'), file = q('[type=file]'), send = q('.send'), far = q('.far'), turn = q('.turn'), keep = q('.keep'), wait = q('.wait'), poster = q('.poster');
-  const S = { piece: root.dataset.piece, kind: root.dataset.kind, text: '', look: 0, place: FIRST[root.dataset.piece], size: 'm', cloth: 1, thread: 0, pic: null };
+  const S = { piece: root.dataset.piece, kind: root.dataset.kind, text: '', look: 0, place: FIRST[root.dataset.piece], size: 'm', cloth: 1, thread: 0, pic: null, own: false, asked: false }; // own: the picture is the visitor's, not our sample; asked: he chose a size himself
   const V = { piece: S.piece, place: S.place }; // the piece that stands there now
   let busyWith = S.piece, G = null, D2 = null, P = null, patch = null, made = null, sized = null, run = 0, busy = 0; // sized: the measures in the message, only while they are true
 
@@ -21,12 +23,12 @@ export function tool(root, { W, lang, still, phone, chat }) {
   const measure = () => (sized ? fill(T.about, { w: num(sized.w), h: num(sized.h) }) : ''), low = (t) => (rtl ? t : t.charAt(0).toLowerCase() + t.slice(1));
   const link = () => `${location.origin}${location.pathname}#sew=${[S.piece, S.cloth, S.thread, S.look, S.place, S.size, encodeURIComponent(S.text)].join(',')}`;
   function write() {
-    const place = low(T.places[S.place]), m = sized ? fill(T.say.about, { w: num(sized.w), h: num(sized.h) }) : '', o = { p: at('piece').dataset.say, n: S.text, c: low(at('cloth').title), t: low(at('thread').title), l: low(group('look').find((b) => !b.hidden && b.dataset.v === String(S.look))?.dataset.name ?? '') };
+    const place = low(T.places[S.place]), m = sized ? fill(T.say.about, { w: num(sized.w), h: num(sized.h) }) : S.asked ? low(at('size').textContent) : '', o = { p: at('piece').dataset.say, n: S.text, c: low(at('cloth').title), t: low(at('thread').title), l: low(group('look').find((b) => !b.hidden && b.dataset.v === String(S.look))?.dataset.name ?? '') };
     o.w = m ? fill(PLACES[S.piece].length > 1 ? T.say.where : T.say.size, { a: place, m }) : place;
     chat(send, S.kind === 'picture' ? fill(T.say.picture, o) : !S.text ? fill(W.say.piece, o) : G ? `${fill(T.say.text, o)}\n${fill(T.say.link, { u: link() })}` : fill(W.say.name, o));
     q('.measure').textContent = measure(); canvas.setAttribute('aria-label', fill(S.kind === 'picture' ? T.altPicture : T.alt, { ...o, p: at('piece').textContent, n: shown() }));
   }
-  const PLACES = { cap: ['front'], polo: ['left', 'right', 'sleeve', 'back'], hoodie: ['chest', 'left', 'right', 'sleeve', 'back'], towel: ['front'], apron: ['chest'] };
+  const PLACES = { cap: ['front'], polo: ['left', 'right', 'sleeve', 'sleeveR', 'back'], hoodie: ['chest', 'left', 'right', 'sleeve', 'sleeveR', 'back'], towel: ['front'], apron: ['chest'] };
 
   /* the camera: a goal, and a spring that carries it there */
   const cam = { yaw: 0, pitch: 0.1, dist: 300, x: 0, y: 25, z: 0, lx: 0 }, goal = { ...cam }, vel = {}; let close = false, raf = 0, last = 0, drag = null, seen = false, sewing = null, back = false;
@@ -38,7 +40,7 @@ export function tool(root, { W, lang, still, phone, chat }) {
     if (!P) return;
     close = to; const as = canvas.width / canvas.height, [t, h, w, yaw, pitch] = FRAME[V.piece], p = spot(), f = face(p); far.textContent = close ? T.far : T.near;
     if (close && made) { const lean = V.place === 'back' ? 0.12 : -Math.sign(p.n[0] || 1) * 0.02 - 0.1; goal.yaw = nearest(f + lean, cam.yaw); [goal.x, goal.y, goal.z] = around(goal.yaw, p.at); goal.dist = clamp(Math.max(made.w * (phone() ? 1.32 : 1.75) / (2 * tanF * as), made.h * 2.3 / (2 * tanF)), 26, 210) + 4; goal.pitch = V.piece === 'cap' ? 0.2 : 0.07; }
-    else { const b = back ? Math.PI : 0, turned = V.place === 'back' && !back ? Math.PI : b; goal.yaw = nearest((V.place === 'sleeve' && !b ? f * 0.62 : yaw * (V.place === 'right' ? 1 : -1)) + turned, cam.yaw); [goal.x, goal.y, goal.z] = t; goal.dist = Math.max(h / (2 * tanF), w / (2 * tanF * as)) * 1.03; goal.pitch = pitch; }
+    else { const b = back ? Math.PI : 0, turned = V.place === 'back' && !back ? Math.PI : b; goal.yaw = nearest((V.place.startsWith('sleeve') && !b ? f * 0.62 : yaw * (V.place === 'right' ? 1 : -1)) + turned, cam.yaw); [goal.x, goal.y, goal.z] = t; goal.dist = Math.max(h / (2 * tanF), w / (2 * tanF * as)) * 1.03; goal.pitch = pitch; }
     if (jump || still) for (const k of KEYS) { cam[k] = goal[k]; vel[k] = 0; } wake();
   }
   const wake = () => { if (!raf && G && P) { last = 0; raf = requestAnimationFrame(tick); } };
@@ -64,13 +66,13 @@ export function tool(root, { W, lang, still, phone, chat }) {
   async function make(how = 'sew') { // 'sew': watch it being sewn; 'at once'
     const me = ++run; sized = null; write(); if (!P || busyWith !== V.piece) return; V.place = P.places[S.place] ? S.place : FIRST[V.piece]; const p = spot(), k = SIZE[S.size]; let d = null; const { word, picture } = await import('./design.js');
     try { d = S.kind === 'picture' ? (S.pic ? await picture(S.pic, { W: p.w * 2 * k, H: p.h * 2 * k }) : await word(T.stand, { look: 0, W: p.w * 2 * k, H: p.h * 2 * k, color: at('thread').dataset.c })) : await word(shown(), { look: S.look, W: p.w * 2 * k, H: p.h * 2 * k, color: at('thread').dataset.c }); } catch { d = null; }
-    if (me !== run) return; made = sized = d; patch?.free(); patch = null; if (!d) { write(); wake(); return; }
+    if (me !== run) return; made = d; sized = d && !d.small && (S.kind === 'text' || S.own) ? d : null; q('.fit').hidden = !(S.kind === 'text' && d?.small); patch?.free(); patch = null; if (!d) { write(); wake(); return; }
     patch = G.patch(d.w / 2 + 0.35, d.h / 2 + 0.35, phone() ? 1024 : 2048); patch.set(d.st, d.col, d.rad); G.cover(P, spot(), d); write();
     if (how === 'sew' && !still && seen) sewing = { t0: 0, delay: how.delay ?? 0, ms: clamp(d.n * 0.9, 900, 2800) }; else { sewing = null; patch.sew(d.n); root.dataset.sewn = d.n; } aim(close); wake();
   }
   const shelf = new Map();
   async function dress(piece, how = 'sew') {
-    const me = ++busy; busyWith = piece; wait.hidden = false; const { readCloth } = await import('./cloth.js'); if (!shelf.has(piece)) shelf.set(piece, readCloth(`/assets/cloth/${piece}.cloth`).then((c) => G.load(c)));
+    const me = ++busy; busyWith = piece; wait.hidden = false; const { readCloth } = await import('./cloth.js'); if (!shelf.has(piece)) shelf.set(piece, readCloth(`${HOLD}${piece}.cloth`).then((c) => G.load(c)));
     let p; try { p = await shelf.get(piece); } catch { shelf.delete(piece); wait.hidden = true; return; } if (me !== busy) return; wait.hidden = true; const first = !P; P = p; V.piece = piece; V.place = P.places[S.place] ? S.place : FIRST[piece]; patch?.free(); patch = null; made = null; sewing = null; back = false;
     if (first) { aim(false, true); root.classList.add('live'); } else { aim(false); cam.yaw = goal.yaw + (still ? 0 : rtl ? 1.1 : -1.1); } await make(how); setTimeout(() => { if (me === busy && !drag && !back) aim(true); }, still ? 0 : first ? 500 : 1100);
   }
@@ -81,14 +83,22 @@ export function tool(root, { W, lang, still, phone, chat }) {
     q('[data-for=text]').hidden = S.kind !== 'text'; q('[data-for=picture]').hidden = S.kind !== 'picture'; q('[data-row=thread]').hidden = S.kind !== 'text'; name.dir = (S.text ? isAr(S.text) : rtl) ? 'rtl' : 'ltr';
   }
   const later = (() => { let t; return (f, ms) => { clearTimeout(t); t = setTimeout(f, ms); }; })();
-  const go = { piece: (v) => { S.piece = v; sized = null; fit(); write(); D2 ? D2.dress() : dress(v); }, kind: (v) => { S.kind = v; fit(); make(); if (v === 'text') name.focus({ preventScroll: true }); }, look: (v) => { S.look = +v; fit(); make(); close || aim(true); }, place: (v) => { S.place = v; back = false; fit(); make(); aim(true); }, size: (v) => { S.size = v; make(); aim(true); }, cloth: (v) => { S.cloth = +v; write(); D2 ? D2.dress(0) : wake(); }, thread: (v) => { S.thread = +v; D2 ? D2.dress() : make(); } };
+  const go = { piece: (v) => { S.piece = v; sized = null; fit(); write(); D2 ? D2.dress() : dress(v); }, kind: (v) => { S.kind = v; fit(); make(); if (v === 'text') name.focus({ preventScroll: true }); }, look: (v) => { S.look = +v; fit(); make(); close || aim(true); }, place: (v) => { S.place = v; back = false; fit(); make(); aim(true); }, size: (v) => { S.size = v; S.asked = true; make(); aim(true); }, cloth: (v) => { S.cloth = +v; write(); D2 ? D2.dress(0) : wake(); }, thread: (v) => { S.thread = +v; D2 ? D2.dress() : make(); } };
   for (const n in go) group(n).forEach((b) => b.addEventListener('click', () => { if (b.getAttribute('aria-pressed') === 'true' && n !== 'kind') return; group(n).forEach((o) => o.setAttribute('aria-pressed', o === b)); go[n](b.dataset.v); }));
   name.addEventListener('input', () => { S.text = name.value.trim(); fit(); sized = null; write(); later(() => { D2 ? D2.dress() : make(); close || aim(true); }, 260); }); q('form').addEventListener('submit', (e) => { e.preventDefault(); name.blur(); });
   far.addEventListener('click', () => { if (D2) return D2.step(); back = false; aim(!close); }); turn.addEventListener('click', () => { back = !back; close = false; aim(false); });
-  file.addEventListener('change', () => take(file.files[0])); q('.sample').addEventListener('click', async () => { const r = await fetch('/assets/sewn/drawing.webp').catch(() => null); if (r?.ok) take(new File([await r.blob()], 'drawing.webp', { type: 'image/webp' })); });
-  async function take(f) { const say = q('.pic-note'); if (!f) return; wait.hidden = false; try { const { readPicture } = await import('./design.js'); S.pic = await readPicture(f); say.textContent = fill(T.colours, { n: S.pic.order.length }); q('.choose span').textContent = T.other; await make(); aim(true); } catch (e) { say.textContent = T.wrong[e.message] ?? T.wrong.type; } wait.hidden = true; file.value = ''; }
+  file.addEventListener('change', () => take(file.files[0])); q('.sample').addEventListener('click', async () => { const r = await fetch('/assets/sewn/drawing.webp').catch(() => null); if (r?.ok) take(new File([await r.blob()], 'drawing.webp', { type: 'image/webp' }), false); });
+  async function take(f, own = true) { const say = q('.pic-note'); if (!f) return; wait.hidden = false; try { const { readPicture } = await import('./design.js'); S.pic = await readPicture(f); S.own = own; say.textContent = fill(T.colours, { n: S.pic.order.length }); q('.choose span').textContent = T.other; await make(); aim(true); } catch (e) { say.textContent = T.wrong[e.message] ?? T.wrong.type; } wait.hidden = true; file.value = ''; }
+  /** The saved picture says whose it is and what it is. */
+  const mark = new Image(); mark.src = '/assets/sewn/logo-white.svg';
+  function stamp() {
+    const w = canvas.width, h = canvas.height, s = Math.round(Math.max(56, w * 0.085)), c = Object.assign(document.createElement('canvas'), { width: w, height: h + s }), x = c.getContext('2d'); x.drawImage(canvas, 0, 0); x.fillStyle = '#1a1516'; x.fillRect(0, h, w, s);
+    const lh = s * 0.66, lw = lh * 481 / 159, p = s * 0.34, from = (v, l) => (rtl ? w - v - l : v); if (mark.complete && mark.naturalWidth) x.drawImage(mark, from(p, lw), h + (s - lh) / 2, lw, lh);
+    x.fillStyle = '#fff'; x.direction = rtl ? 'rtl' : 'ltr'; x.textAlign = rtl ? 'left' : 'right'; x.textBaseline = 'middle'; const max = w - lw - p * 3; let f = s * 0.25; const set = (b) => { x.font = `${b} ${f}px ${getComputedStyle(root).fontFamily}`; }; set(600); while (f > 9 && x.measureText(T.preview).width > max) { f *= 0.94; set(600); }
+    const e = rtl ? p : w - p; x.fillText('younestailor.com', e, h + s * 0.34); set(400); x.fillText(T.preview, e, h + s * 0.68); return c;
+  }
   keep.addEventListener('click', async () => {
-    if (!G || !P) return; sewing = null; patch?.sew(patch.n); const w = canvas.width, h = canvas.height; paint(); const blob = await new Promise((r) => canvas.toBlob(r, 'image/jpeg', 0.92)); wake(); const f = new File([blob], `younes-tailor-${S.piece}.jpg`, { type: 'image/jpeg' });
+    if (!G || !P) return; sewing = null; patch?.sew(patch.n); paint(); const out = await stamp(), blob = await new Promise((r) => out.toBlob(r, 'image/jpeg', 0.92)); wake(); const f = new File([blob], `younes-tailor-${S.piece}.jpg`, { type: 'image/jpeg' });
     if (navigator.canShare?.({ files: [f] }) && matchMedia('(pointer:coarse)').matches) { try { await navigator.share({ files: [f] }); } catch { /* closed again */ } return; } const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: f.name }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
   });
 
@@ -111,7 +121,7 @@ export function tool(root, { W, lang, still, phone, chat }) {
   const start = async () => {
     if (!sent && document.readyState !== 'complete') await new Promise((r) => { addEventListener('load', r, { once: true }); }); // the page itself comes first
     const { clothStage, canDraw } = await import('./cloth.js'); G = canDraw() ? clothStage(canvas) : null; if (!G) return flat(); const warm = G.warm(); new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) wake(); }, { threshold: 0.05 }).observe(canvas); seen = true;
-    canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); cancelAnimationFrame(raf); G = null; root.classList.remove('live'); }); shelf.set(S.piece, import('./cloth.js').then((m) => m.readCloth(`/assets/cloth/${S.piece}.cloth`)).then((c) => G.load(c))); await warm; await dress(S.piece, sent ? 'at once' : 'sew'); new ResizeObserver(() => { if (P) aim(close, !drag); }).observe(canvas);
+    canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); cancelAnimationFrame(raf); G = null; root.classList.remove('live'); }); shelf.set(S.piece, import('./cloth.js').then((m) => m.readCloth(`${HOLD}${S.piece}.cloth`)).then((c) => G.load(c))); await warm; await dress(S.piece, sent ? 'at once' : 'sew'); new ResizeObserver(() => { if (P) aim(close, !drag); }).observe(canvas);
   };
   async function flat() { // no WebGL 2: the drawn window of before, with piece, word and colours
     root.classList.add('flat'); const { shopWindow } = await import('./window.js'); await document.fonts.load('700 40px "Sew 0"', 'Aé نور'); const c = canvas.cloneNode(); canvas.replaceWith(c); const w = shopWindow(c, { still, phone }), s = () => ({ item: S.piece, cloth: at('cloth').dataset.c, thread: at('thread').dataset.c, text: shown() }); let f = false; root.classList.add('live');

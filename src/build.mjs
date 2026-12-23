@@ -281,7 +281,7 @@ const CSS = { home: css('fonts', 'site', 'tools', 'home', 'visit'), visit: css('
 const TOOLS = ['tool', 'order', 'hem'], has = (page, t) => page.sections.some((s) => s.t === t), hasTools = (page) => TOOLS.some((t) => has(page, t));
 const hasVisit = (page) => page.sections.some((s) => s.t === 'visit' || s.t === 'visitfull');
 /** Only the words that the tools on this page need. */
-function pageWords(lang, page) { const { say, tailoring } = HOME[lang], out = { say: {} }; if (has(page, 'tool')) { out.tool = toolWords(lang); Object.assign(out.say, { name: say.name, piece: say.piece }); } if (has(page, 'order')) Object.assign(out.say, { team: say.team, each: say.each, by: say.by }); if (has(page, 'hem')) { out.cm = tailoring.cm; Object.assign(out.say, { hem: say.hem, tailoring: say.tailoring }); } return out; }
+function pageWords(lang, page) { const { say, tailoring } = HOME[lang], out = { say: {} }; if (has(page, 'tool')) { out.tool = toolWords(lang); Object.assign(out.say, { name: say.name, piece: say.piece }); } if (has(page, 'order')) Object.assign(out.say, { team: say.team, each: say.each, by: say.by }); if (has(page, 'hem')) { out.cm = tailoring.cm; Object.assign(out.say, { hem: say.hem, trousers: say.trousers }); } return out; }
 const json = (o) => JSON.stringify(o).replace(/</g, '\\u003c');
 
 function head(key, lang, page) {

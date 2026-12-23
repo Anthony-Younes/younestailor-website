@@ -7,7 +7,7 @@ export function order(form, { W, lang, chat }) {
   const plain = send.href, field = (r) => r.querySelector('input'), num = (r) => Math.max(1, Math.min(999, Math.round(+field(r).value) || 1));
   const today = new Date(Date.now() + 7200000).toISOString().slice(0, 10); by.min = today; // Beirut
   function write() {
-    const v = by.value, past = !!v && v < today; late.hidden = !past; by.setAttribute('aria-invalid', past);
+    const v = by.value, past = !!v && v < today; by.parentElement.classList.toggle('set', !!v); late.hidden = !past; by.setAttribute('aria-invalid', past);
     const chosen = rows.filter((r) => !r.hidden).map((r) => fill(W.say.each, { n: num(r), k: lang === 'ar' ? r.dataset.k : r.dataset.k.toLowerCase() }));
     const d = v && !past ? new Date(v + 'T12:00').toLocaleDateString({ en: 'en-GB', ar: 'ar-LB-u-nu-latn', fr: 'fr-FR' }[lang], { day: 'numeric', month: 'long', year: 'numeric' }) : '';
     if (!chosen.length && !d) { send.href = plain; return; }

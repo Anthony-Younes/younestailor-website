@@ -88,20 +88,20 @@ const CROSS = {
 /** Embroidery page: name, text, link and what the link puts in the shop window (piece,kind,place). */
 const SORTS = {
   en: { h2: 'Names, logos, caps and towels', items: [
-    ['Names and initials', 'One name on one piece is enough. Latin or Arabic letters, in the lettering you choose.', 'Try a name', 'hoodie,text,chest'],
-    ['Logo embroidery', 'Send the file or a clear photo. We prepare it for the machine here, and the price includes it.', 'See your logo sewn', 'polo,picture,left'],
+    ['Names and initials', 'We embroider single pieces too. Latin or Arabic letters, in the lettering you choose.', 'Try a name', 'hoodie,text,chest'],
+    ['Logo embroidery', 'Send the file or a clear photo. We prepare it for the machine here, and the price includes it.', 'Try your logo', 'polo,picture,left'],
     ['Cap embroidery', 'On the front. One cap for you, or one for everyone on the team.', 'Try it on a cap', 'cap,text,front'],
     ['Towel embroidery', 'A name for a gift, initials for home, a logo for work.', 'Try it on a towel', 'towel,text,front'],
   ] },
   ar: { h2: 'أسماء وشعارات وقبّعات ومناشف', items: [
-    ['تطريز الأسماء', 'اسم واحد على قطعة واحدة يكفي. بأحرف عربية أو لاتينية، وبالخطّ الذي تختارونه.', 'جرّبوا اسماً', 'hoodie,text,chest'],
-    ['تطريز الشعارات', 'أرسلوا الملف أو صورة واضحة. نجهّز الشعار للماكينة في المحل، والسعر يشمل ذلك.', 'شاهدوا شعاركم مطرّزاً', 'polo,picture,left'],
+    ['تطريز الأسماء', 'نطرّز قطعة واحدة أيضاً. بأحرف عربية أو لاتينية، وبالخطّ الذي تختارونه.', 'جرّبوا اسماً', 'hoodie,text,chest'],
+    ['تطريز الشعارات', 'أرسلوا الملف أو صورة واضحة. نجهّز الشعار للماكينة في المحل، والسعر يشمل ذلك.', 'جرّبوا شعاركم', 'polo,picture,left'],
     ['تطريز القبّعات', 'على مقدّمة القبّعة. قبّعة واحدة لكم، أو واحدة لكلّ شخص في الفريق.', 'جرّبوا على قبّعة', 'cap,text,front'],
     ['تطريز المناشف', 'اسم لهدية، أو أحرف أولى للبيت، أو شعار للعمل.', 'جرّبوا على منشفة', 'towel,text,front'],
   ] },
   fr: { h2: 'Noms, logos, casquettes et serviettes', items: [
-    ['Noms et initiales', 'Un seul nom sur une seule pièce suffit. En lettres latines ou arabes, dans le style de votre choix.', 'Essayer un nom', 'hoodie,text,chest'],
-    ['Broderie de logos', 'Envoyez le fichier ou une photo nette. Nous le préparons pour la machine sur place, et c’est compris dans le prix.', 'Voir votre logo brodé', 'polo,picture,left'],
+    ['Noms et initiales', 'Nous brodons aussi une seule pièce. En lettres latines ou arabes, dans le style de votre choix.', 'Essayer un nom', 'hoodie,text,chest'],
+    ['Broderie de logos', 'Envoyez le fichier ou une photo nette. Nous le préparons pour la machine sur place, et c’est compris dans le prix.', 'Essayer votre logo', 'polo,picture,left'],
     ['Casquettes brodées', 'Sur le devant. Une casquette pour vous, ou une pour chaque personne de l’équipe.', 'Essayer sur une casquette', 'cap,text,front'],
     ['Serviettes brodées', 'Un prénom pour un cadeau, des initiales pour la maison, un logo pour le travail.', 'Essayer sur une serviette', 'towel,text,front'],
   ] },

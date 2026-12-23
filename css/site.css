@@ -30,6 +30,11 @@ body {
   color: #fff;
   overflow-x: clip;
 }
+/* and nothing inside may either: Safari on an iPhone shrinks the whole page to show what sticks out */
+main,
+footer {
+  overflow-x: clip;
+}
 h1,
 h2,
 h3,

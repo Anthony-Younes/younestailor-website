@@ -85,7 +85,7 @@ export const questions = (title, items, ground = 'cotton') =>
   `<section class="ask ${ground} light w pad" id="questions"><h2>${esc(title)}</h2><div class="q">${items.map(([q, a]) => `<div><h3>${esc(q)}</h3><p>${esc(a)}</p></div>`).join('')}</div></section>`;
 
 const option = (v, label, on, extra = '') => `<button type="button" data-v="${esc(v)}" aria-pressed="${on}"${extra}>${label}</button>`;
-const PLACED = { cap: ['front'], polo: ['left', 'right', 'sleeve', 'back'], hoodie: ['chest', 'left', 'right', 'sleeve', 'back'], towel: ['front'], apron: ['chest'] };
+const PLACED = { cap: ['front'], polo: ['left', 'right', 'sleeve', 'sleeveR', 'back'], hoodie: ['chest', 'left', 'right', 'sleeve', 'sleeveR', 'back'], towel: ['front'], apron: ['chest'] };
 
 /** The shop window: a piece to turn around, a word or a picture to sew on it. piece, kind: what stands there first. */
 export function toolScene(lang, { piece = 'cap', kind = 'text', level = 2 } = {}) {
@@ -93,15 +93,16 @@ export function toolScene(lang, { piece = 'cap', kind = 'text', level = 2 } = {}
   const row = (key, label, inner, cls = 'picks', extra = '') => `<div class="row-${key}" data-row="${key}"${extra}><span class="lab" id="l-${key}">${esc(label)}</span><div class="${cls}" data-group="${key}" role="group" aria-labelledby="l-${key}">${inner}</div></div>`;
   return `<section class="tool" id="tool" data-piece="${piece}" data-kind="${kind}">
 <div class="a"><h${level}>${esc(Z.title)}</h${level}><div class="tabs" data-group="piece" role="group" aria-label="${esc(Z.piece)}">${Z.pieces.map(([k, t, say]) => option(k, esc(t), k === piece, ` data-say="${esc(say)}"`)).join('')}</div></div>
-<div class="glass"><img class="poster" src="/assets/cloth/${piece}.webp" alt="" width="1000" height="900" loading="lazy" decoding="async"><canvas id="win" role="img" aria-label="${esc(Z.pieces.find((x) => x[0] === piece)[1])}"></canvas><p class="wait" role="status" hidden>${esc(Z.wait)}</p>
+<div class="glass"><img class="poster" src="/assets/pieces/${piece}.webp" alt="" width="1000" height="900" loading="lazy" decoding="async"><canvas id="win" role="img" aria-label="${esc(Z.pieces.find((x) => x[0] === piece)[1])}"></canvas><p class="only">${esc(Z.preview)}</p><p class="wait" role="status" hidden>${esc(Z.wait)}</p>
 <div class="turns"><button class="btn turn" type="button">${esc(Z.turn)}</button><button class="btn far" type="button">${esc(Z.near)}</button></div></div>
 <form class="try">
 <div class="tabs" data-group="kind" role="group" aria-label="${esc(Z.kind)}">${Z.kinds.map(([k, t]) => option(k, esc(t), k === kind)).join('')}</div>
-<div data-for="text"${kind === 'text' ? '' : ' hidden'}><label for="name">${esc(Z.type)}</label><input id="name" name="text" maxlength="24" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="${esc(Z.sample)}" dir="auto">
+<div data-for="text"${kind === 'text' ? '' : ' hidden'}><label for="name">${esc(Z.type)}</label><input id="name" name="text" maxlength="60" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="${esc(Z.sample)}" dir="auto">
 ${row('look', Z.look, [0, 1].map((ar) => (ar ? Z.looksAr : Z.looks).map((t, i) => option(i, `<b aria-hidden="true">${ar ? 'أبجد' : 'Aa'}</b><span>${esc(t)}</span>`, i === 0 && ar === (lang === 'ar' ? 1 : 0), ` data-ar="${ar}" data-name="${esc(t)}"${ar === (lang === 'ar' ? 1 : 0) ? '' : ' hidden'}`)).join('')).join(''), 'looks')}</div>
 <div data-for="picture"${kind === 'picture' ? '' : ' hidden'}><label class="btn choose"><span>${esc(Z.choose)}</span><input type="file" accept="image/png,image/jpeg,image/webp"></label><button class="seam sample" type="button">${esc(Z.try)}</button><p class="note pic-note" aria-live="polite">${esc(Z.pick)}</p></div>
 ${row('place', Z.place, Object.entries(Z.places).map(([k, t]) => option(k, esc(t), k === (PLACED[piece].includes('chest') ? 'chest' : PLACED[piece][0]), PLACED[piece].includes(k) ? '' : ' hidden')).join(''), 'picks', PLACED[piece].length > 1 ? '' : ' hidden')}
 ${row('size', Z.size, Z.sizes.map(([k, t]) => option(k, esc(t), k === 'm')).join('') + '<output class="measure"></output>')}
+<p class="note fit" role="status" hidden>${esc(Z.tight)}</p>
 <div class="dyes">${row('cloth', Z.cloth, swatch(Z.cloths, { cap: 1, polo: 0, hoodie: 3, towel: 4, apron: 3 }[piece]), 'sw')}${row('thread', Z.thread, swatch(Z.threads, piece === 'towel' ? 3 : piece === 'hoodie' ? 1 : 0), 'sw', kind === 'text' ? '' : ' hidden')}</div>
 <div class="ask-for"><a class="btn send" id="send" ${wa(lang, 'embroidery')}>${esc(Z.send)}</a><button class="keep seam" type="button">${esc(Z.keep)}</button></div>
 <p class="note">${esc(Z.note)}</p>
@@ -109,7 +110,7 @@ ${row('size', Z.size, Z.sizes.map(([k, t]) => option(k, esc(t), k === 'm')).join
 </section>`;
 }
 /** What js/sew/tool.js needs to know. */
-export const toolWords = (lang) => { const { sample, stand, about, places, colours, other, wrong, far, near, alt, altPicture, say } = HOME[lang].tool; return { sample, stand, about, places, colours, other, wrong, far, near, alt, altPicture, say }; };
+export const toolWords = (lang) => { const { sample, stand, about, preview, places, colours, other, wrong, far, near, alt, altPicture, say } = HOME[lang].tool; return { sample, stand, about, preview, places, colours, other, wrong, far, near, alt, altPicture, say }; };
 
 /** The order for a team. */
 export function orderForm(lang) {
@@ -117,7 +118,7 @@ export function orderForm(lang) {
   return `<form id="order">
 <fieldset><legend>${esc(T.pieces)}</legend><div class="picks" id="kinds">${T.kinds.map(([k, t]) => option(k, esc(t), false)).join('')}</div></fieldset>
 <div class="counts" role="group" aria-label="${esc(T.many)}">${T.kinds.map(([k, t]) => `<div hidden data-k="${esc(t)}"><label for="n-${k}">${esc(t)}</label><div class="step"><button type="button" aria-label="${esc(`${t}: ${T.fewer}`)}">−</button><input id="n-${k}" type="number" inputmode="numeric" min="1" max="999" value="1"><button type="button" aria-label="${esc(`${t}: ${T.more}`)}">+</button></div></div>`).join('')}</div>
-<div><label for="by">${esc(T.by)}</label><input id="by" type="date" aria-describedby="late"><p class="late" id="late" role="alert" hidden>${esc(T.past)}</p></div>
+<div><label for="by">${esc(T.by)}</label><div class="date" data-empty="${esc(T.date)}"><input id="by" type="date" aria-describedby="late"></div><p class="late" id="late" role="alert" hidden>${esc(T.past)}</p></div>
 <a class="btn" id="team-send" ${wa(lang, 'uniforms')}>${esc(T.send)}</a>
 <p class="note">${esc(T.note)}</p>
 <p class="again"><a class="seam" ${wa(lang, 'again')}>${esc(T.again)}</a></p>
@@ -133,6 +134,6 @@ export function hemScene(lang, head) {
   return `<div class="w g">
 <div class="a">${head}</div>
 <div class="hem"><canvas id="hem" aria-hidden="true"></canvas></div>
-<form class="cut" id="cut"><label for="cm">${esc(A.label)}</label><output id="cmout" for="cm">4 ${esc(A.cm)}</output><div class="tape"><ol aria-hidden="true">${Array.from({ length: 13 }, (_, i) => `<li>${i}</li>`).join('')}</ol><input type="range" id="cm" min="0" max="12" step="0.5" value="4"></div><a class="btn" id="cut-send" ${wa(lang, '', fill(h.say.hem, { n: 4 }))}>${esc(A.send)}</a><p class="note">${esc(A.note)}</p></form>
+<form class="cut" id="cut"><label for="cm">${esc(A.label)}</label><output id="cmout" for="cm">4 ${esc(A.cm)}</output><div class="tape"><ol aria-hidden="true">${Array.from({ length: 13 }, (_, i) => `<li>${i}</li>`).join('')}</ol><input type="range" id="cm" min="0" max="12" step="0.5" value="4"></div><a class="btn" id="cut-send" ${wa(lang, 'trousers')}>${esc(A.send)}</a><p class="note">${esc(A.note)}</p></form>
 </div>`;
 }
