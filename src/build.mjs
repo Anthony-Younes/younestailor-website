@@ -228,7 +228,7 @@ function business(lang) {
       '@type': 'Offer',
       itemOffered: { '@type': 'Service', '@id': abs(k, lang) + '#service', name: u.schemaServices[k], url: abs(k, lang) },
     })),
-    paymentAccepted: 'Cash',
+    paymentAccepted: 'Cash, Whish Money',
     amenityFeature: [{ '@type': 'LocationFeatureSpecification', name: 'Parking', value: true }],
     sameAs: FACTS.social.map((n) => n.url),
   };

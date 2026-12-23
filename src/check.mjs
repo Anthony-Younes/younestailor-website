@@ -65,7 +65,7 @@ for (const { url, lang, html, text, key } of pages) {
   if (['home', 'visit', 'about', 'uniforms'].includes(key)) for (const s of [v.near, v.pay]) if (!text.includes(s)) fail(`${url}: "${s}" missing`);
   let g; try { g = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph']; } catch { fail(`${url}: structured data does not parse`); continue; }
   const b = g[0], h = b.openingHoursSpecification[0];
-  if (JSON.stringify(b['@type']) !== '["LocalBusiness","ProfessionalService"]' || b['@id'] !== SITE + '/#business' || b.name !== FACTS.name || b.telephone !== FACTS.phoneE164 || b.email !== FACTS.email || b.paymentAccepted !== 'Cash') fail(`${url}: business data`);
+  if (JSON.stringify(b['@type']) !== '["LocalBusiness","ProfessionalService"]' || b['@id'] !== SITE + '/#business' || b.name !== FACTS.name || b.telephone !== FACTS.phoneE164 || b.email !== FACTS.email || b.paymentAccepted !== 'Cash, Whish Money') fail(`${url}: business data`);
   if (h.opens !== '09:00' || h.closes !== '19:00' || h.dayOfWeek.length !== 6 || h.dayOfWeek.includes('Sunday')) fail(`${url}: hours in the data`);
   if ((b.specialOpeningHoursSpecification ?? []).length !== FACTS.closed.length) fail(`${url}: closed days in the data`);
   if (b.makesOffer.length !== 4 || JSON.stringify(b.sameAs) !== JSON.stringify(FACTS.social.map((x) => x.url))) fail(`${url}: services or social links in the data`);
